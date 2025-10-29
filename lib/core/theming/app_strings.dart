@@ -15,15 +15,18 @@ class AppStrings {
   // ============= REGISTER SCREEN =============
   
   static const String userNameLabel = "User name";
-  static const String userNameHint = "Enter your name";
+  static const String userNameHint = "Enter your user name";
   static const String firstNameLabel = "First name";
   static const String firstNameHint = "Enter your first name";
   static const String lastNameLabel = "Last name";
   static const String lastNameHint = "Enter your last name";
   static const String enterPasswordLabel = "Enter password";
   static const String confirmPasswordHint = "Confirm password";
+  static const String newPasswordHint = "New password";
  static const String phoneLabel = "Phone number";
  static const String phoneHint = "Enter your phone number";
+   static const String alreadyHaveAccount = "Already have an account? ";
+
   
   // ============= FORGET PASSWORD SCREEN =============
   
@@ -35,8 +38,7 @@ class AppStrings {
   // ============= RESET PASSWORD SCREEN =============
   
   static const String resetPasswordTitle = "Reset password";
-  static const String newPasswordLabel = "New password";
-  
+  static const String resetPasswordSubTitle = "Password must not be empty and must contain 6 characters with upper case letter and one number at least ";
   // ============= VERIFICATION CODE SCREEN =============
   
   static const String emailVerification = "Email Verification ";
@@ -44,6 +46,7 @@ class AppStrings {
       "please enter your code that send to your email address ";
   static const String didntReceiveCode = "Didn't receive the code? ";
   static const String resend = "Resend";
+  static const String invalidCode = "Invalid Code";
   
   // ============= VALIDATION MESSAGES =============
   
