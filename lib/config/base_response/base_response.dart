@@ -7,9 +7,7 @@ class SuccessResponse<T> extends BaseResponse<T> {
 }
 
 class ErrorResponse<T> extends BaseResponse<T> {
-  final Exception error;
-  String message = "something went wrong";
-  ErrorResponse({required this.error}) {
-    message = "dfljkghdkjf";
-  }
+  
+  final String errorMessage;
+  ErrorResponse({required this.errorMessage});
 }

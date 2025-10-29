@@ -1,4 +1,4 @@
-import 'package:exams_app/core/Networking/api_constants.dart';
+import 'package:exams_app/core/constants/api_constants.dart';
 import 'package:injectable/injectable.dart';
 import 'package:dio/dio.dart';
 
