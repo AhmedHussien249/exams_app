@@ -1,32 +1,29 @@
 class AppStrings {
   // ============= LOGIN SCREEN =============
   
-  static const String loginTitle = "Sign in";
+  
   static const String emailLabel = "Email";
-  static const String emailHint = "enter your email";
+  static const String emailHint = "Enter your email";
   static const String passwordLabel = "Password";
-  static const String passwordHint = "enter your password";
+  static const String passwordHint = "Enter your password";
   static const String forgetPassword = "Forget password?";
-  static const String loginButton = "Sign in";
   static const String dontHaveAccount = "Don't have an account? ";
-  static const String signUp = "Sign up";
+  static const String login = "Login";
+  static const String signUp = "Sginup";
+  static const String rememberMe="Remember Me";
   
   // ============= REGISTER SCREEN =============
   
-  static const String registerTitle = "Create Account";
   static const String userNameLabel = "User name";
-  static const String userNameHint = "enter your name";
+  static const String userNameHint = "Enter your name";
   static const String firstNameLabel = "First name";
-  static const String firstNameHint = "enter your first name";
+  static const String firstNameHint = "Enter your first name";
   static const String lastNameLabel = "Last name";
-  static const String lastNameHint = "enter your last name";
-  static const String phoneLabel = "Phone number";
-  static const String phoneHint = "enter your phone number";
-  static const String confirmPasswordLabel = "Confirm password";
-  static const String confirmPasswordHint = "Re-enter your password";
-  static const String registerButton = "Create Account";
-  static const String alreadyHaveAccount = "Already have account? ";
-  static const String login = "Login";
+  static const String lastNameHint = "Enter your last name";
+  static const String enterPasswordLabel = "Enter password";
+  static const String confirmPasswordHint = "Confirm password";
+ static const String phoneLabel = "Phone number";
+ static const String phoneHint = "Enter your phone number";
   
   // ============= FORGET PASSWORD SCREEN =============
   
@@ -39,17 +36,12 @@ class AppStrings {
   
   static const String resetPasswordTitle = "Reset password";
   static const String newPasswordLabel = "New password";
-  static const String newPasswordHint = "enter your new password";
-  static const String confirmNewPasswordLabel = "Confirm new password";
-  static const String confirmNewPasswordHint = "Re-enter your new password";
-  static const String resetButton = "Reset Password";
   
   // ============= VERIFICATION CODE SCREEN =============
   
-  static const String verificationTitle = "Verification code";
+  static const String emailVerification = "Email Verification ";
   static const String verificationInstruction = 
-      "We have sent a verification code to your email";
-  static const String verifyButton = "Verify";
+      "please enter your code that send to your email address ";
   static const String didntReceiveCode = "Didn't receive the code? ";
   static const String resend = "Resend";
   
