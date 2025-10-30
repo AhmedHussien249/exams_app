@@ -1,5 +1,6 @@
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,12 +11,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Exams App',
-      theme: ThemeData(
-       
+    return ScreenUtilInit(
+      designSize: const Size(375, 812),
+      splitScreenMode: true,
+    minTextAdapt: true,
+      builder: (context, child) =>
+       MaterialApp.router(
+        title: 'Exams App',
+        theme: ThemeData(
+         
+        ),
+        routerConfig: AppRouter.router,
       ),
-      routerConfig: AppRouter.router,
     );
   }
 }
