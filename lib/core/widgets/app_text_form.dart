@@ -40,10 +40,10 @@ class AppTextFormField extends StatelessWidget {
       decoration: InputDecoration(
         isDense: true,
         contentPadding: contentPadding ??
-            EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
+            EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
 
         labelText: labelText,
-        labelStyle: TextStyles.font12GrayDark,
+        labelStyle: TextStyles.font14GrayLight.copyWith(color: ColorsManager.textGrayDark),
         floatingLabelBehavior: FloatingLabelBehavior.always,
 
         focusedBorder: focusedBorder ??
