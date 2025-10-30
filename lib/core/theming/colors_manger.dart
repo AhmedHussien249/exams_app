@@ -1,0 +1,9 @@
+import 'package:flutter/material.dart';
+class ColorsManager {
+  static const Color mainBlue = Color(0xFF02369C);
+  static const Color textGrayLight  = Color(0xff878787);
+  static const Color textBlack = Color(0xff0F0F0F);
+  static const Color textWhite = Colors.white;
+  static const Color textGrayDark =Color(0xff535353);
+  
+}
