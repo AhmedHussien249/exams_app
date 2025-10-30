@@ -30,6 +30,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   bool _isPasswordObscure = true;
   bool _isConfirmPasswordObscure = true;
+  bool _isFormValid = false;
 
   @override
   void dispose() {
@@ -43,9 +44,52 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
+  bool _isDataValid() {
+   
+    
+    final isUsernameValid = SignupValidators.validateRequired(
+            _userNameController.text, 'error') ==
+        null;
+    final isFirstNameValid = SignupValidators.validateRequired(
+            _firstNameController.text, 'error') ==
+        null;
+    final isLastNameValid = SignupValidators.validateRequired(
+            _lastNameController.text, 'error') ==
+        null;
+    final isEmailValid =
+        SignupValidators.validateEmail(_emailController.text) == null;
+    final isPhoneValid =
+        SignupValidators.validatePhone(_phoneController.text) == null;
+    final isPasswordValid =
+        SignupValidators.validatePassword(_passwordController.text) == null;
+    final isConfirmPasswordValid =
+        SignupValidators.validateConfirmPassword(
+                _confirmPasswordController.text, _passwordController.text) ==
+            null;
+
+   
+    return isUsernameValid &&
+        isFirstNameValid &&
+        isLastNameValid &&
+        isEmailValid &&
+        isPhoneValid &&
+        isPasswordValid &&
+        isConfirmPasswordValid;
+  }
+
+   
   void _handleSignUp() {
+    
     if (_formKey.currentState!.validate()) {
+    
       log('Sign up successful');
+    } else {
+      
+      log('Sign up failed, errors displayed.');
+     
+      setState(() {
+        _isFormValid = false;
+      });
     }
   }
 
@@ -58,8 +102,16 @@ class _SignupScreenState extends State<SignupScreen> {
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Form(
             key: _formKey,
+            
+           onChanged: () {
+              setState(() {
+                
+                _isFormValid = _isDataValid();
+              });
+            },
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+
               children: [
                 CustomAppBar(),
                 verticalSpace(24),
@@ -84,7 +136,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   },
                 ),
                 verticalSpace(48),
-                SignupButton(onPressed: _handleSignUp),
+                SignupButton(onPressed: _handleSignUp, isValid: _isFormValid),
                 verticalSpace(16),
                 const AlreadyHaveAccountText(),
               ],
