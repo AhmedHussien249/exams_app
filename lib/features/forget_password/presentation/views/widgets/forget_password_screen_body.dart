@@ -1,3 +1,4 @@
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -7,6 +8,7 @@ import 'package:exams_app/core/widgets/app_text_form.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class ForgetPasswordScreenBody extends StatelessWidget {
   const ForgetPasswordScreenBody({super.key});
@@ -31,7 +33,7 @@ class ForgetPasswordScreenBody extends StatelessWidget {
               verticalSpace(32),
               AppTextFormField(hintText: AppStrings.emailHint, validator: (data){},labelText: AppStrings.emailLabel ,contentPadding: EdgeInsets.symmetric(horizontal: 18.w,vertical: 18.h),),
               verticalSpace(48),
-              AppTextButton(buttonText: AppStrings.continueButton, textStyle: TextStyles.font16White, onPressed: (){},borderRadius:32 ,)
+              AppTextButton(buttonText: AppStrings.continueButton, textStyle: TextStyles.font16White, onPressed: (){GoRouter.of(context).pushNamed(Routes.verificationEmailName);},borderRadius:32 ,)
 
             ],
           ),
