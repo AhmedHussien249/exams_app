@@ -1,5 +1,7 @@
-// ============= Form Fields Widget =============
+// lib/features/sign_up/presentation/views/widgets/signup_form_fields.dart
+
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/features/sign_up/presentation/data/password_field_model.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/email_field.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/name_fields_row.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/password_field_row.dart';
@@ -12,13 +14,8 @@ class SignupFormFields extends StatelessWidget {
   final TextEditingController firstNameController;
   final TextEditingController lastNameController;
   final TextEditingController emailController;
-  final TextEditingController passwordController;
-  final TextEditingController confirmPasswordController;
   final TextEditingController phoneController;
-  final bool isPasswordObscure;
-  final bool isConfirmPasswordObscure;
-  final VoidCallback onPasswordVisibilityToggle;
-  final VoidCallback onConfirmPasswordVisibilityToggle;
+  final PasswordFieldData passwordData;
 
   const SignupFormFields({
     super.key,
@@ -26,13 +23,8 @@ class SignupFormFields extends StatelessWidget {
     required this.firstNameController,
     required this.lastNameController,
     required this.emailController,
-    required this.passwordController,
-    required this.confirmPasswordController,
     required this.phoneController,
-    required this.isPasswordObscure,
-    required this.isConfirmPasswordObscure,
-    required this.onPasswordVisibilityToggle,
-    required this.onConfirmPasswordVisibilityToggle,
+    required this.passwordData,
   });
 
   @override
@@ -48,14 +40,7 @@ class SignupFormFields extends StatelessWidget {
         verticalSpace(24),
         EmailField(controller: emailController),
         verticalSpace(24),
-        PasswordFieldsRow(
-          passwordController: passwordController,
-          confirmPasswordController: confirmPasswordController,
-          isPasswordObscure: isPasswordObscure,
-          isConfirmPasswordObscure: isConfirmPasswordObscure,
-          onPasswordVisibilityToggle: onPasswordVisibilityToggle,
-          onConfirmPasswordVisibilityToggle: onConfirmPasswordVisibilityToggle,
-        ),
+        PasswordFieldsRow(data: passwordData),
         verticalSpace(24),
         PhoneField(controller: phoneController),
       ],

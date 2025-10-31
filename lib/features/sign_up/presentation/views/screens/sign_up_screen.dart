@@ -1,9 +1,9 @@
 import 'dart:developer';
 
-import 'package:exams_app/core/helpers/app_regex.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
+import 'package:exams_app/features/sign_up/presentation/data/password_field_model.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/already_have_account_text.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_button.dart';
@@ -30,10 +30,47 @@ class _SignupScreenState extends State<SignupScreen> {
 
   bool _isPasswordObscure = true;
   bool _isConfirmPasswordObscure = true;
-  bool _isFormValid = false;
+  bool _isButtonEnabled = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _userNameController.addListener(_updateButtonState);
+    _firstNameController.addListener(_updateButtonState);
+    _lastNameController.addListener(_updateButtonState);
+    _emailController.addListener(_updateButtonState);
+    _passwordController.addListener(_updateButtonState);
+    _confirmPasswordController.addListener(_updateButtonState);
+    _phoneController.addListener(_updateButtonState);
+  }
+
+  void _updateButtonState() {
+    final bool allFieldsFilled =
+        _userNameController.text.isNotEmpty &&
+        _firstNameController.text.isNotEmpty &&
+        _lastNameController.text.isNotEmpty &&
+        _emailController.text.isNotEmpty &&
+        _passwordController.text.isNotEmpty &&
+        _confirmPasswordController.text.isNotEmpty &&
+        _phoneController.text.isNotEmpty;
+
+    if (allFieldsFilled != _isButtonEnabled) {
+      setState(() {
+        _isButtonEnabled = allFieldsFilled;
+      });
+    }
+  }
 
   @override
   void dispose() {
+    _userNameController.removeListener(_updateButtonState);
+    _firstNameController.removeListener(_updateButtonState);
+    _lastNameController.removeListener(_updateButtonState);
+    _emailController.removeListener(_updateButtonState);
+    _passwordController.removeListener(_updateButtonState);
+    _confirmPasswordController.removeListener(_updateButtonState);
+    _phoneController.removeListener(_updateButtonState);
     _userNameController.dispose();
     _firstNameController.dispose();
     _lastNameController.dispose();
@@ -44,52 +81,14 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
-  bool _isDataValid() {
-   
-    
-    final isUsernameValid = SignupValidators.validateRequired(
-            _userNameController.text, 'error') ==
-        null;
-    final isFirstNameValid = SignupValidators.validateRequired(
-            _firstNameController.text, 'error') ==
-        null;
-    final isLastNameValid = SignupValidators.validateRequired(
-            _lastNameController.text, 'error') ==
-        null;
-    final isEmailValid =
-        SignupValidators.validateEmail(_emailController.text) == null;
-    final isPhoneValid =
-        SignupValidators.validatePhone(_phoneController.text) == null;
-    final isPasswordValid =
-        SignupValidators.validatePassword(_passwordController.text) == null;
-    final isConfirmPasswordValid =
-        SignupValidators.validateConfirmPassword(
-                _confirmPasswordController.text, _passwordController.text) ==
-            null;
-
-   
-    return isUsernameValid &&
-        isFirstNameValid &&
-        isLastNameValid &&
-        isEmailValid &&
-        isPhoneValid &&
-        isPasswordValid &&
-        isConfirmPasswordValid;
-  }
-
-   
   void _handleSignUp() {
-    
+    if (!_isButtonEnabled) return;
+
     if (_formKey.currentState!.validate()) {
-    
       log('Sign up successful');
+      // TODO: Navigate or call your signup logic
     } else {
-      
       log('Sign up failed, errors displayed.');
-     
-      setState(() {
-        _isFormValid = false;
-      });
     }
   }
 
@@ -102,41 +101,41 @@ class _SignupScreenState extends State<SignupScreen> {
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Form(
             key: _formKey,
-            
-           onChanged: () {
-              setState(() {
-                
-                _isFormValid = _isDataValid();
-              });
-            },
+
+            autovalidateMode: AutovalidateMode.disabled,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-
               children: [
-                CustomAppBar(),
+                CustomAppBar(title: AppStrings.signUp),
                 verticalSpace(24),
                 SignupFormFields(
                   userNameController: _userNameController,
                   firstNameController: _firstNameController,
                   lastNameController: _lastNameController,
                   emailController: _emailController,
-                  passwordController: _passwordController,
-                  confirmPasswordController: _confirmPasswordController,
                   phoneController: _phoneController,
-                  isPasswordObscure: _isPasswordObscure,
-                  isConfirmPasswordObscure: _isConfirmPasswordObscure,
-                  onPasswordVisibilityToggle: () {
-                    setState(() => _isPasswordObscure = !_isPasswordObscure);
-                  },
-                  onConfirmPasswordVisibilityToggle: () {
-                    setState(
-                      () => _isConfirmPasswordObscure =
-                          !_isConfirmPasswordObscure,
-                    );
-                  },
+                  passwordData: PasswordFieldData(
+                    passwordController: _passwordController,
+                    confirmPasswordController: _confirmPasswordController,
+                    isPasswordObscure: _isPasswordObscure,
+                    isConfirmPasswordObscure: _isConfirmPasswordObscure,
+                    onPasswordVisibilityToggle: () {
+                      setState(() => _isPasswordObscure = !_isPasswordObscure);
+                    },
+                    onConfirmPasswordVisibilityToggle: () {
+                      setState(
+                        () => _isConfirmPasswordObscure =
+                            !_isConfirmPasswordObscure,
+                      );
+                    },
+                  ),
                 ),
                 verticalSpace(48),
-                SignupButton(onPressed: _handleSignUp, isValid: _isFormValid),
+                SignupButton(
+                  onPressed: _handleSignUp,
+
+                  isEnabled: _isButtonEnabled,
+                ),
                 verticalSpace(16),
                 const AlreadyHaveAccountText(),
               ],
@@ -145,58 +144,5 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
       ),
     );
-  }
-}
-
-// ============= Validators Class =============
-class SignupValidators {
-  static String? validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return AppStrings.emailRequired;
-    }
-    if (!AppRegex.isEmailValid(value)) {
-      return AppStrings.emailInvalid;
-    }
-    return null;
-  }
-
-  static String? validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return AppStrings.passwordRequired;
-    }
-    if (!AppRegex.hasMinLength(value)) {
-      return AppStrings.passwordTooShort;
-    }
-    if (!AppRegex.isPasswordValid(value)) {
-      return AppStrings.passwordWeak;
-    }
-    return null;
-  }
-
-  static String? validateConfirmPassword(String? value, String password) {
-    if (value == null || value.isEmpty) {
-      return AppStrings.passwordRequired;
-    }
-    if (value != password) {
-      return AppStrings.passwordMismatch;
-    }
-    return null;
-  }
-
-  static String? validatePhone(String? value) {
-    if (value == null || value.isEmpty) {
-      return AppStrings.phoneRequired;
-    }
-    if (!AppRegex.isPhoneNumberValid(value)) {
-      return AppStrings.phoneInvalid;
-    }
-    return null;
-  }
-
-  static String? validateRequired(String? value, String errorMessage) {
-    if (value == null || value.isEmpty) {
-      return errorMessage;
-    }
-    return null;
   }
 }

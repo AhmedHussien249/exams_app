@@ -1,7 +1,8 @@
-// ============= Phone Field =============
+// lib/features/sign_up/presentation/views/widgets/phone_field.dart
+
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
-import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
+import 'package:exams_app/features/sign_up/core/form_validators.dart';
 import 'package:flutter/material.dart';
 
 class PhoneField extends StatelessWidget {
@@ -15,7 +16,7 @@ class PhoneField extends StatelessWidget {
       controller: controller,
       hintText: AppStrings.phoneHint,
       labelText: AppStrings.phoneLabel,
-      validator: SignupValidators.validatePhone,
+      validator: FormValidators.validatePhone,
     );
   }
 }

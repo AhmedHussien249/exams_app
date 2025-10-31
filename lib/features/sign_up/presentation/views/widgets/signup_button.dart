@@ -1,4 +1,5 @@
-// ============= Signup Button =============
+// lib/features/sign_up/presentation/views/widgets/signup_button.dart
+
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
@@ -8,18 +9,26 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SignupButton extends StatelessWidget {
   final VoidCallback onPressed;
-final bool isValid;
-  const SignupButton({super.key, required this.onPressed, required this.isValid, });
+  final bool isEnabled;
+
+  const SignupButton({
+    super.key,
+    required this.onPressed,
+    required this.isEnabled,
+  });
 
   @override
   Widget build(BuildContext context) {
     return AppTextButton(
       buttonText: AppStrings.signUp,
-      textStyle: TextStyles.font16White,
-      onPressed: onPressed,
+      textStyle: TextStyles.font16White.copyWith(
+        color: isEnabled ? ColorsManager.textWhite : ColorsManager.textWhite,
+      ),
+      onPressed: isEnabled ? onPressed : () {},
       borderRadius: 24.r,
       buttonHeight: 48.h,
-      backgroundColor: isValid ? ColorsManager.mainBlue : ColorsManager.textGrayLight,
+      backgroundColor:
+          isEnabled ? ColorsManager.mainBlue : ColorsManager.textGrayLight,
     );
   }
 }

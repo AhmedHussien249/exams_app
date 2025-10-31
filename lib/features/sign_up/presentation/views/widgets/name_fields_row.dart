@@ -2,7 +2,7 @@
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
-import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
+import 'package:exams_app/features/sign_up/core/form_validators.dart';
 import 'package:flutter/material.dart';
 
 class NameFieldsRow extends StatelessWidget {
@@ -24,7 +24,7 @@ class NameFieldsRow extends StatelessWidget {
             controller: firstNameController,
             hintText: AppStrings.firstNameHint,
             labelText: AppStrings.firstNameLabel,
-            validator: (value) => SignupValidators.validateRequired(
+            validator: (value) => FormValidators.validateRequired(
               value,
               AppStrings.firstNameRequired,
             ),
@@ -36,7 +36,7 @@ class NameFieldsRow extends StatelessWidget {
             controller: lastNameController,
             hintText: AppStrings.lastNameHint,
             labelText: AppStrings.lastNameLabel,
-            validator: (value) => SignupValidators.validateRequired(
+            validator: (value) => FormValidators.validateRequired(
               value,
               AppStrings.lastNameRequired,
             ),
