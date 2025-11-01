@@ -1,42 +1,28 @@
 import 'package:exams_app/features/login/data/repo/login_repository_impl.dart';
-import 'package:exams_app/features/login/domain/models/user_model.dart';
 import 'package:exams_app/features/login/domain/usecases/login_usecase.dart';
 import 'package:exams_app/features/login/presentation/view_model/login_viewmodel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 
-class LoginScreen extends StatefulWidget {
-  @override
-  _LoginScreenState createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  final LoginViewModel _viewModel = LoginViewModel(
-    LoginUseCase(
-      repository: LoginRepositoryImpl(), 
-    ),
-  );
-  
+class LoginScreen extends StatelessWidget {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _rememberMe = false;
   String? _emailError;
 
   void _validateEmail(String value) {
-    setState(() {
-      if (value.isEmpty || !value.contains('@')) {
-        _emailError = AppStrings.emailInvalid;
-      } else {
-        _emailError = null;
-      }
-    });
+    if (value.isEmpty || !value.contains('@')) {
+      _emailError = AppStrings.emailInvalid;
+    } else {
+      _emailError = null;
+    }
   }
 
-  void _login() async {
-    
+  void _login(BuildContext context) {
     if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -44,14 +30,13 @@ class _LoginScreenState extends State<LoginScreen> {
             'Please fill all fields',
             style: TextStyles.font16White,
           ),
-          backgroundColor: Colors.red, 
+          backgroundColor: Colors.red,
           duration: Duration(seconds: 3),
         ),
       );
       return;
     }
 
-    
     if (_emailError != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -66,211 +51,219 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    try {
-      UserModel user = await _viewModel.login(_emailController.text, _passwordController.text);
-      print('Login successful: ${user.name}');
-      
-      GoRouter.of(context).go('/home');
-      
-    } catch (e) {
-      print('Login failed: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppStrings.errorInvalidCredentials,
-            style: TextStyles.font16White,
-          ),
-          backgroundColor: Colors.red, 
-          duration: Duration(seconds: 3),
-          behavior: SnackBarBehavior.floating, 
-          margin: EdgeInsets.all(20), 
-        ),
-      );
-    }
+    context.read<LoginViewModel>().login(_emailController.text, _passwordController.text);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ColorsManager.textWhite,
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // كلمة Login في الأعلى
-              SizedBox(height: 40),
-              Text(
-                AppStrings.login,
-                style: TextStyles.font14GrayLight.copyWith(
-                  fontWeight: FontWeight.bold,
+    return BlocProvider(
+      create: (context) => LoginViewModel(
+        loginUseCase: LoginUseCase(
+          repository: LoginRepositoryImpl(),
+        ),
+      ),
+      child: BlocListener<LoginViewModel, LoginState>(
+        listener: (context, state) {
+          if (state is LoginSuccess) {
+            print('Login successful: ${state.message}');
+            GoRouter.of(context).go('/home');
+          }
+          if (state is LoginError) {
+            print('Login failed: ${state.error}');
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  AppStrings.errorInvalidCredentials,
+                  style: TextStyles.font16White,
                 ),
+                backgroundColor: Colors.red,
+                duration: Duration(seconds: 3),
+                behavior: SnackBarBehavior.floating,
+                margin: EdgeInsets.all(20),
               ),
-              SizedBox(height: 30),
-              
-              // Email Field
-              Text(
-                AppStrings.emailLabel,
-                style: TextStyles.font14GrayLight,
-              ),
-              SizedBox(height: 8),
-              Container(
-                width: double.infinity,
-                height: 56,
-                child: TextField(
-                  controller: _emailController,
-                  decoration: InputDecoration(
-                    hintText: AppStrings.emailHint,
-                    hintStyle: TextStyles.font14GrayLight,
-                    errorText: _emailError,
-                    errorStyle: TextStyles.font12GrayDark,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4),
-                      borderSide: BorderSide(
-                        color: ColorsManager.textGrayLight,
-                        width: 1,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4),
-                      borderSide: BorderSide(
-                        color: ColorsManager.mainBlue,
-                        width: 1,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4),
-                      borderSide: BorderSide(
-                        color: ColorsManager.textGrayLight,
-                        width: 1,
-                      ),
-                    ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                  ),
-                  onChanged: _validateEmail,
-                ),
-              ),
-              SizedBox(height: 20),
-              
-              // Password Field
-              Text(
-                AppStrings.passwordLabel,
-                style: TextStyles.font12GrayDark,
-              ),
-              SizedBox(height: 8),
-              Container(
-                width: double.infinity,
-                height: 56,
-                child: TextField(
-                  controller: _passwordController,
-                  obscureText: true,
-                  decoration: InputDecoration(
-                    hintText: AppStrings.passwordHint,
-                    hintStyle: TextStyles.font14GrayLight,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4),
-                      borderSide: BorderSide(
-                        color: ColorsManager.textGrayLight,
-                        width: 1,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4),
-                      borderSide: BorderSide(
-                        color: ColorsManager.mainBlue,
-                        width: 1,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4),
-                      borderSide: BorderSide(
-                        color: ColorsManager.textGrayLight,
-                        width: 1,
-                      ),
-                    ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                  ),
-                ),
-              ),
-              SizedBox(height: 20),
-              
-              // Remember me & Forget password
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            );
+          }
+        },
+        child: Scaffold(
+          backgroundColor: ColorsManager.textWhite,
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Checkbox(
-                        value: _rememberMe,
-                        onChanged: (value) {
-                          setState(() {
-                            _rememberMe = value!;
-                          });
-                        },
-                        activeColor: ColorsManager.mainBlue,
+                  SizedBox(height: 40),
+                  Text(
+                    AppStrings.login,
+                    style: TextStyles.font14GrayLight.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 30),
+                  
+                  Text(
+                    AppStrings.emailLabel,
+                    style: TextStyles.font14GrayLight,
+                  ),
+                  SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    height: 56,
+                    child: TextField(
+                      controller: _emailController,
+                      decoration: InputDecoration(
+                        hintText: AppStrings.emailHint,
+                        hintStyle: TextStyles.font14GrayLight,
+                        errorText: _emailError,
+                        errorStyle: TextStyles.font12GrayDark,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4),
+                          borderSide: BorderSide(
+                            color: ColorsManager.textGrayLight,
+                            width: 1,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4),
+                          borderSide: BorderSide(
+                            color: ColorsManager.mainBlue,
+                            width: 1,
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4),
+                          borderSide: BorderSide(
+                            color: ColorsManager.textGrayLight,
+                            width: 1,
+                          ),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                       ),
-                      Text(
-                        AppStrings.rememberMe,
-                        style: TextStyles.font14GrayLight,
+                      onChanged: (value) => _validateEmail(value),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  
+                  Text(
+                    AppStrings.passwordLabel,
+                    style: TextStyles.font12GrayDark,
+                  ),
+                  SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    height: 56,
+                    child: TextField(
+                      controller: _passwordController,
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        hintText: AppStrings.passwordHint,
+                        hintStyle: TextStyles.font14GrayLight,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4),
+                          borderSide: BorderSide(
+                            color: ColorsManager.textGrayLight,
+                            width: 1,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4),
+                          borderSide: BorderSide(
+                            color: ColorsManager.mainBlue,
+                            width: 1,
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4),
+                          borderSide: BorderSide(
+                            color: ColorsManager.textGrayLight,
+                            width: 1,
+                          ),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Checkbox(
+                            value: _rememberMe,
+                            onChanged: (value) {
+                              _rememberMe = value!;
+                            },
+                            activeColor: ColorsManager.mainBlue,
+                          ),
+                          Text(
+                            AppStrings.rememberMe,
+                            style: TextStyles.font14GrayLight,
+                          ),
+                        ],
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          GoRouter.of(context).go('/forget-password');
+                        },
+                        child: Text(
+                          AppStrings.forgetPassword,
+                          style: TextStyles.font14GrayLight.copyWith(
+                            color: ColorsManager.mainBlue,
+                          ),
+                        ),
                       ),
                     ],
                   ),
-                  TextButton(
-                    onPressed: () {
-                      GoRouter.of(context).go('/forget-password');
+                  SizedBox(height: 20),
+                  
+                  BlocBuilder<LoginViewModel, LoginState>(
+                    builder: (context, state) {
+                      return ElevatedButton(
+                        onPressed: state is LoginLoading ? null : () => _login(context),
+                        child: state is LoginLoading 
+                            ? CircularProgressIndicator(color: Colors.white)
+                            : Text(
+                                AppStrings.login,
+                                style: TextStyles.font16White,
+                              ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: ColorsManager.mainBlue,
+                          foregroundColor: ColorsManager.textWhite,
+                          minimumSize: Size(double.infinity, 50),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                      );
                     },
-                    child: Text(
-                      AppStrings.forgetPassword,
-                      style: TextStyles.font14GrayLight.copyWith(
-                        color: ColorsManager.mainBlue,
+                  ),
+                  SizedBox(height: 20),
+                  
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppStrings.dontHaveAccount,
+                        style: TextStyles.font14GrayLight,
                       ),
-                    ),
+                      TextButton(
+                        onPressed: () {
+                          GoRouter.of(context).go('/signup');
+                        },
+                        child: Text(
+                          AppStrings.signUp,
+                          style: TextStyles.font14GrayLight.copyWith(
+                            color: ColorsManager.mainBlue,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-              SizedBox(height: 20),
-              
-              // Login Button
-              ElevatedButton(
-                onPressed: _login,
-                child: Text(
-                  AppStrings.login,
-                  style: TextStyles.font16White,
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: ColorsManager.mainBlue,
-                  foregroundColor: ColorsManager.textWhite,
-                  minimumSize: Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-              ),
-              SizedBox(height: 20),
-              
-              // Sign up link
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    AppStrings.dontHaveAccount,
-                    style: TextStyles.font14GrayLight,
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      GoRouter.of(context).go('/signup');
-                    },
-                    child: Text(
-                      AppStrings.signUp,
-                      style: TextStyles.font14GrayLight.copyWith(
-                        color: ColorsManager.mainBlue,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
         ),
       ),
