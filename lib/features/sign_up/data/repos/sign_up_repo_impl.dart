@@ -1,6 +1,8 @@
 // lib/features/sign_up/data/repos/sign_up_repo_impl.dart
 
 import 'package:exams_app/config/base_response/base_response.dart';
+import 'package:exams_app/core/constants/api_constants.dart';
+import 'package:exams_app/core/constants/api_errors_constants';
 import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/sign_up/data/data_source/sign_up_remote_datasource_contract.dart';
 import 'package:exams_app/features/sign_up/data/models/sign_up_request.dart';
@@ -27,7 +29,7 @@ class SignUpRepoImpl implements SignUpRepoContract {
 
         if (userData == null || signUpData.token == null) {
           return ErrorResponse<UserEntity>(
-            errorMessage: "User data or token is missing",
+            errorMessage: ApiErrorsConstants.userError,
           );
         }
 
@@ -39,7 +41,7 @@ class SignUpRepoImpl implements SignUpRepoContract {
           await _appPreferences.setUserEmail(userData.email ?? '');
         } catch (e) {
           return ErrorResponse<UserEntity>(
-            errorMessage: "Failed to save user session: $e",
+            errorMessage: "${ApiErrorsConstants.userSessionError} $e",
           );
         }
 
