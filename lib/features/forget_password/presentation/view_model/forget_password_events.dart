@@ -1,0 +1,19 @@
+sealed class ForgetPasswordEvent {}
+class SubmitEmailEvent extends ForgetPasswordEvent {
+  final String email;
+
+  SubmitEmailEvent(this.email);
+}
+class VerifyCodeEvent extends ForgetPasswordEvent {
+  final String email;
+  final String code;
+
+  VerifyCodeEvent(this.email, this.code);
+}
+class ResetPasswordEvent extends ForgetPasswordEvent {
+  final String email;
+  final String newPassword;
+  final String confirmPassword;
+
+  ResetPasswordEvent(this.email, this.newPassword, this.confirmPassword);
+}

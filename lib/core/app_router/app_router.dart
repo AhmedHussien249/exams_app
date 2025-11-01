@@ -21,7 +21,7 @@ class Routes {
   static const String signupName = 'signup';
   static const String forgetPasswordName = 'forgetPassword';
   static const String verificationEmailName = 'verificationEmail';
-    static const String resetPasswordName = 'resetPassword';
+  static const String resetPasswordName = 'resetPassword';
 
 
 }
