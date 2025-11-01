@@ -36,7 +36,8 @@ class PasswordFieldData {
           isConfirmPasswordObscure ?? this.isConfirmPasswordObscure,
       onPasswordVisibilityToggle:
           onPasswordVisibilityToggle ?? this.onPasswordVisibilityToggle,
-      onConfirmPasswordVisibilityToggle: onConfirmPasswordVisibilityToggle ??
+      onConfirmPasswordVisibilityToggle:
+          onConfirmPasswordVisibilityToggle ??
           this.onConfirmPasswordVisibilityToggle,
     );
   }

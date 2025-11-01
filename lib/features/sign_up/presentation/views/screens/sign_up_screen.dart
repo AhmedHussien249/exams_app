@@ -1,146 +1,110 @@
+// lib/features/sign_up/presentation/views/signup_screen.dart
+
 import 'dart:developer';
 
+import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
-import 'package:exams_app/features/sign_up/presentation/data/password_field_model.dart';
+import 'package:exams_app/features/sign_up/data/models/password_field_model.dart';
+import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_events.dart';
+import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_states.dart';
+import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_view_model.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/already_have_account_text.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_button.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_form_fields.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class SignupScreen extends StatefulWidget {
+class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
 
   @override
-  State<SignupScreen> createState() => _SignupScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => getIt<SignUpViewModel>(),
+      child: const _SignupScreenView(),
+    );
+  }
 }
 
-class _SignupScreenState extends State<SignupScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _userNameController = TextEditingController();
-  final _firstNameController = TextEditingController();
-  final _lastNameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _confirmPasswordController = TextEditingController();
-  final _phoneController = TextEditingController();
-
-  bool _isPasswordObscure = true;
-  bool _isConfirmPasswordObscure = true;
-  bool _isButtonEnabled = false;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _userNameController.addListener(_updateButtonState);
-    _firstNameController.addListener(_updateButtonState);
-    _lastNameController.addListener(_updateButtonState);
-    _emailController.addListener(_updateButtonState);
-    _passwordController.addListener(_updateButtonState);
-    _confirmPasswordController.addListener(_updateButtonState);
-    _phoneController.addListener(_updateButtonState);
-  }
-
-  void _updateButtonState() {
-    final bool allFieldsFilled =
-        _userNameController.text.isNotEmpty &&
-        _firstNameController.text.isNotEmpty &&
-        _lastNameController.text.isNotEmpty &&
-        _emailController.text.isNotEmpty &&
-        _passwordController.text.isNotEmpty &&
-        _confirmPasswordController.text.isNotEmpty &&
-        _phoneController.text.isNotEmpty;
-
-    if (allFieldsFilled != _isButtonEnabled) {
-      setState(() {
-        _isButtonEnabled = allFieldsFilled;
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _userNameController.removeListener(_updateButtonState);
-    _firstNameController.removeListener(_updateButtonState);
-    _lastNameController.removeListener(_updateButtonState);
-    _emailController.removeListener(_updateButtonState);
-    _passwordController.removeListener(_updateButtonState);
-    _confirmPasswordController.removeListener(_updateButtonState);
-    _phoneController.removeListener(_updateButtonState);
-    _userNameController.dispose();
-    _firstNameController.dispose();
-    _lastNameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
-    _confirmPasswordController.dispose();
-    _phoneController.dispose();
-    super.dispose();
-  }
-
-  void _handleSignUp() {
-    if (!_isButtonEnabled) return;
-
-    if (_formKey.currentState!.validate()) {
-      log('Sign up successful');
-      // TODO: Navigate or call your signup logic
-    } else {
-      log('Sign up failed, errors displayed.');
-    }
-  }
+class _SignupScreenView extends StatelessWidget {
+  const _SignupScreenView();
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.read<SignUpViewModel>();
+
     return Scaffold(
       backgroundColor: ColorsManager.textWhite,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Form(
-            key: _formKey,
+        child: BlocConsumer<SignUpViewModel, SignUpStates>(
+          listener: (context, state) {
+            final signUpState = state.signUpState;
 
-            autovalidateMode: AutovalidateMode.disabled,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomAppBar(title: AppStrings.signUp),
-                verticalSpace(24),
-                SignupFormFields(
-                  userNameController: _userNameController,
-                  firstNameController: _firstNameController,
-                  lastNameController: _lastNameController,
-                  emailController: _emailController,
-                  phoneController: _phoneController,
-                  passwordData: PasswordFieldData(
-                    passwordController: _passwordController,
-                    confirmPasswordController: _confirmPasswordController,
-                    isPasswordObscure: _isPasswordObscure,
-                    isConfirmPasswordObscure: _isConfirmPasswordObscure,
-                    onPasswordVisibilityToggle: () {
-                      setState(() => _isPasswordObscure = !_isPasswordObscure);
-                    },
-                    onConfirmPasswordVisibilityToggle: () {
-                      setState(
-                        () => _isConfirmPasswordObscure =
-                            !_isConfirmPasswordObscure,
-                      );
-                    },
-                  ),
-                ),
-                verticalSpace(48),
-                SignupButton(
-                  onPressed: _handleSignUp,
+            if (signUpState?.isLoading == true) {
+              log("Showing loading dialog...");
+            }
 
-                  isEnabled: _isButtonEnabled,
+            if (signUpState?.data != null) {
+              log("Sign up successful: ${signUpState?.data?.username}");
+              // TODO: Navigate to home screen
+            }
+
+            if (signUpState?.errorMessage != null) {
+              log("Sign up error: ${signUpState?.errorMessage}");
+              // TODO: Show error snackbar
+            }
+          },
+          builder: (context, state) {
+            return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Form(
+                key: viewModel.formKey,
+                autovalidateMode: AutovalidateMode.disabled,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomAppBar(title: AppStrings.signUp),
+                    verticalSpace(24),
+                    SignupFormFields(
+                      userNameController: viewModel.userNameController,
+                      firstNameController: viewModel.firstNameController,
+                      lastNameController: viewModel.lastNameController,
+                      emailController: viewModel.emailController,
+                      phoneController: viewModel.phoneController,
+
+                      passwordData: PasswordFieldData(
+                        passwordController: viewModel.passwordController,
+                        confirmPasswordController:
+                            viewModel.confirmPasswordController,
+                        isPasswordObscure: state.isPasswordObscure,
+                        isConfirmPasswordObscure:
+                            state.isConfirmPasswordObscure,
+                        onPasswordVisibilityToggle: () {
+                          viewModel.doIntent(TogglePasswordVisibility());
+                        },
+                        onConfirmPasswordVisibilityToggle: () {
+                          viewModel.doIntent(ToggleConfirmPasswordVisibility());
+                        },
+                      ),
+                    ),
+                    verticalSpace(48),
+                    SignupButton(
+                      onPressed: () {
+                        viewModel.doIntent(ValidateAndSubmit());
+                      },
+                      isEnabled: state.isButtonEnabled,
+                    ),
+                    verticalSpace(16),
+                    const AlreadyHaveAccountText(),
+                  ],
                 ),
-                verticalSpace(16),
-                const AlreadyHaveAccountText(),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
