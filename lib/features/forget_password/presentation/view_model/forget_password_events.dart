@@ -17,3 +17,9 @@ class ResetPasswordEvent extends ForgetPasswordEvent {
 
   ResetPasswordEvent(this.email, this.newPassword, this.confirmPassword);
 }
+class UpdateButtonState extends ForgetPasswordEvent {}
+
+class ToggleNewPasswordVisibilityEvent extends ForgetPasswordEvent {}
+
+class ToggleConfirmPasswordVisibilityEvent extends ForgetPasswordEvent {}
+
