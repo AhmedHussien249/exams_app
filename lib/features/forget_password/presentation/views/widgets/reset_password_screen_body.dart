@@ -17,7 +17,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class ResetPasswordScreenBody extends StatelessWidget {
   final VoidCallback? onBack;
   final VoidCallback? onSuccess;
-  ResetPasswordScreenBody({super.key, this.onBack, this.onSuccess});
+  const ResetPasswordScreenBody({super.key, this.onBack, this.onSuccess});
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +76,12 @@ class ResetPasswordScreenBody extends StatelessWidget {
                         textHint: AppStrings.newPasswordHint,
                         textLabel: AppStrings.passwordLabel,
                         validator: FormValidators.validatePassword,
+                        isObscureText: true,
+                        onToggleVisibility: () {
+                          viewModel.doIntent(
+                            ToggleNewPasswordVisibilityEvent(),
+                          );
+                        },
                       ),
                       verticalSpace(20),
                       PasswordField(
@@ -89,6 +95,12 @@ class ResetPasswordScreenBody extends StatelessWidget {
                             viewModel.passwordController.text,
                           );
                         },
+                        isObscureText: state.isConfirmPasswordObscure,
+                        onToggleVisibility: () {
+                          viewModel.doIntent(
+                            ToggleConfirmPasswordVisibilityEvent(),
+                          );
+                        },
                       ),
                       verticalSpace(48),
                       ContinueButton(
@@ -98,9 +110,9 @@ class ResetPasswordScreenBody extends StatelessWidget {
                             // لو الـ validation نجح، ابعت الريكويست
                             viewModel.doIntent(
                               ResetPasswordEvent(
-                                 viewModel.userEmail ?? "",
-                                 viewModel.passwordController.text,
-                                 viewModel.confirmPasswordController.text
+                                viewModel.userEmail ?? "",
+                                viewModel.passwordController.text,
+                                viewModel.confirmPasswordController.text,
                               ),
                             );
                           }
