@@ -93,6 +93,7 @@ class AppTextFormField extends StatelessWidget {
       validator: (value) {
         return validator(value);
       },
+      autovalidateMode: AutovalidateMode.onUserInteraction,
     );
   }
 }

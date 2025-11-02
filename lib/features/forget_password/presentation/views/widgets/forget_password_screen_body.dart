@@ -1,99 +1,134 @@
-import 'package:exams_app/core/app_router/app_router.dart';
-import 'package:exams_app/core/helpers/app_regex.dart';
+import 'dart:developer';
+
+import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
-import 'package:exams_app/core/theming/colors_manger.dart';
-import 'package:exams_app/core/theming/styles.dart';
-import 'package:exams_app/core/widgets/app_text_button.dart';
-import 'package:exams_app/core/widgets/app_text_form.dart';
+import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_events.dart';
+import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_states.dart';
+import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_view_model.dart';
+import 'package:exams_app/features/forget_password/presentation/views/widgets/containue_button.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/custom_app_bar.dart';
+import 'package:exams_app/features/forget_password/presentation/views/widgets/email_field.dart';
+import 'package:exams_app/features/forget_password/presentation/views/widgets/password_sub_tittle_text.dart';
+import 'package:exams_app/features/forget_password/presentation/views/widgets/password_title_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ForgetPasswordScreenBody extends StatefulWidget {
-  const ForgetPasswordScreenBody({super.key});
-
-  @override
-  State<ForgetPasswordScreenBody> createState() =>
-      _ForgetPasswordScreenBodyState();
-}
-
-class _ForgetPasswordScreenBodyState extends State<ForgetPasswordScreenBody> {
-  final TextEditingController _emailController = TextEditingController();
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  @override
-  void dispose() {
-    _emailController.dispose();
-    super.dispose();
-  }
+class ForgetPasswordScreenBody extends StatelessWidget {
+  final VoidCallback? onNext;
+  const ForgetPasswordScreenBody({super.key, this.onNext});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ColorsManager.textWhite,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 8, top: 16),
-                  child: CustomAppBar(),
-                ),
-                verticalSpace(40),
-                Text(
-                  AppStrings.forgetPasswordTitle,
-                  style: TextStyles.font18Black,
-                ),
-                verticalSpace(16),
-                Text(
-                  AppStrings.forgetPasswordInstruction,
-                  style: TextStyles.font14GrayLight.copyWith(
-                    color: ColorsManager.textGrayDark,
+    log("ForgetPasswordScreenBody build called");
+    final viewModel = context.read<ForgetPasswordViewModel>();
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: BlocConsumer<ForgetPasswordViewModel, ForgetPasswordStates>(
+          listener: (context, state) {
+            final forgetPasswordState = state.forgetPasswordState;
+
+            if (forgetPasswordState?.isLoading ?? false) {
+              log("📤 Showing loading dialog...");
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (_) => Center(child: CircularProgressIndicator()),
+              );
+            }
+
+            if (forgetPasswordState?.data != null) {
+              log("✅ Success: ${forgetPasswordState?.data!.info}");
+
+              
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              }
+
+             
+            
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      forgetPasswordState!.data!.info ??
+                          'Verification code sent to your email',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    backgroundColor: Colors.green,
+                    duration: Duration(seconds: 3),
+                    behavior: SnackBarBehavior.floating,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                verticalSpace(32),
-                AppTextFormField(
-                  hintText: AppStrings.emailHint,
-                  labelText: AppStrings.emailLabel,
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 18.w,
-                    vertical: 18.h,
+                );
+              
+              onNext?.call();
+            }
+
+            if (forgetPasswordState?.errorMessage != null) {
+              log(" Error: ${forgetPasswordState?.errorMessage}");
+
+              
+
+             
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      forgetPasswordState!.errorMessage!,
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    backgroundColor: Colors.red,
+                    duration: Duration(seconds: 4),
+                    behavior: SnackBarBehavior.floating,
+                    action: SnackBarAction(
+                      label: 'Retry',
+                      textColor: Colors.white,
+                      onPressed: () {
+                        final form = viewModel.formKey.currentState!;
+                        if (form.validate()) {
+                          viewModel.doIntent(ValidateEmailEvent());
+                        }
+                      },
+                    ),
                   ),
-                  controller: _emailController,
-                  validator: (data) {
-                    if (data == null || data.isEmpty) {
-                      return AppStrings.emailRequired;
-                    } else if (!AppRegex.isEmailValid(data.trim())) {
-                      return AppStrings.emailInvalid;
-                    }
-                    return null;
-                  },
+                );
+            
+            }
+          },
+          builder: (context, state) {
+            return SingleChildScrollView(
+              child: Form(
+                key: viewModel.formKey,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8, top: 16),
+                      child: CustomAppBar(),
+                    ),
+                    verticalSpace(40),
+                    const PasswordTitleText(),
+                    verticalSpace(16),
+                    const PasswordSubTittleText(),
+                    verticalSpace(32),
+                    EmailField(
+                      validator: FormValidators.validateEmail,
+                      textLabel: AppStrings.emailLabel,
+                      textHint: AppStrings.emailHint,
+                      controller: viewModel.emailController,
+                    ),
+                    verticalSpace(48),
+                    ContinueButton(
+                      onPressed: () {
+                        final form = viewModel.formKey.currentState!;
+                        if (form.validate()) {
+                          viewModel.doIntent(ValidateEmailEvent());
+                        }
+                      },
+                    ),
+                  ],
                 ),
-                verticalSpace(48),
-                AppTextButton(
-                  buttonText: AppStrings.continueButton,
-                  textStyle: TextStyles.font16White,
-                  onPressed: () {
-                    FocusScope.of(context).unfocus();
-                    if (_formKey.currentState!.validate()) {
-                      final email = _emailController.text.trim();
-                       GoRouter.of(
-                      context,
-                    ).pushNamed(Routes.verificationEmailName);
-                      debugPrint('Email entered: $email');
-                    }
-                   
-                  },
-                  borderRadius: 32,
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
       ),
     );

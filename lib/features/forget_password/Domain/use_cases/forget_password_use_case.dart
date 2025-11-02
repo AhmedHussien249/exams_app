@@ -6,7 +6,8 @@ import 'package:exams_app/features/forget_password/Domain/repo/forget_password_r
 import 'package:exams_app/features/forget_password/data/models/forget_password/forget_password_request.dart';
 import 'package:exams_app/features/forget_password/data/models/reset_password/reset_password_request.dart';
 import 'package:exams_app/features/forget_password/data/models/verify_reset_code/verify_reset_code_request.dart';
-
+import 'package:injectable/injectable.dart';
+@injectable
 class ForgetPasswordUseCase {
 final ForgetPasswordRepoContract _forgetPasswordRepoContract;
 

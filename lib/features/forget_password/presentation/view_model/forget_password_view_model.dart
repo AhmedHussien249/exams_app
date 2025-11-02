@@ -1,18 +1,23 @@
 import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/config/base_state/base_state.dart';
-import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/forget_password/Domain/entities/forget_password_entity.dart';
 import 'package:exams_app/features/forget_password/Domain/entities/reset_password_entity.dart';
 import 'package:exams_app/features/forget_password/Domain/entities/verifiy_reset_code_entity.dart';
 import 'package:exams_app/features/forget_password/Domain/use_cases/forget_password_use_case.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_events.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_states.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:injectable/injectable.dart';
+@injectable
 class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
   final ForgetPasswordUseCase _forgetPasswordUseCase;
-  
-
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController verifyCodeController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
+  String? userEmail;
   ForgetPasswordViewModel(this._forgetPasswordUseCase) : super(ForgetPasswordStates());
 
   void doIntent(ForgetPasswordEvent event) {
@@ -29,7 +34,13 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
         _toggleConfirmPasswordVisibility();
       case UpdateButtonState():
         emit(state.copyWith());
-    
+      case ValidateEmailEvent():
+        userEmail = emailController.text.trim();
+        _validateEmail();      
+      case ValidateCodeEvent():
+       _validateCode();
+      case ValidateNewPasswordEvent():
+         _validateNewPassword();
     }
   }
 
@@ -60,32 +71,9 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
   }
 
   Future<void> _verifyResetCode(VerifyCodeEvent event) async {
-  if (state.currentEmail == null) {
-    emit(state.copyWith(
-      verifyResetCodeState: BaseState<VerifyResetCodeEntity>(
-        isLoading: false,
-        errorMessage: AppStrings.errorUserNotFound,
-      ),
-    ));
-    return;
-  }
-
-  
-  if (event.code.isEmpty) {
-    emit(state.copyWith(
-      verifyResetCodeState: BaseState<VerifyResetCodeEntity>(
-        isLoading: false,
-        errorMessage: AppStrings.invalidCode,
-      ),
-    ));
-    return;
-  }
-
-  // Continue with API call
   emit(state.copyWith(
-    verifyResetCodeState: BaseState<VerifyResetCodeEntity>(isLoading: true)
-  ));
-  
+      verifyResetCodeState: BaseState<VerifyResetCodeEntity>(isLoading: true)
+    ));
   final response = await _forgetPasswordUseCase.callVerifyResetCode(event.code);
   
   switch (response) {
@@ -145,9 +133,39 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
       isConfirmPasswordObscure: !state.isConfirmPasswordObscure,
     ));
   }
-  
-
-
+  void _validateEmail() {
+  if (formKey.currentState?.validate() ?? false) {
+    final event = SubmitEmailEvent(emailController.text.trim());
+    _forgetPassword(event);
+  }
+}
+void _validateCode() {
+    if (formKey.currentState?.validate() ?? false) {
+      final event = VerifyCodeEvent(
+        state.currentEmail ?? '',
+        verifyCodeController.text.trim(),
+      );
+      _verifyResetCode(event);
+    }
+  }
+void _validateNewPassword() {
+    if (formKey.currentState?.validate() ?? false) {
+      final event = ResetPasswordEvent(
+        state.currentEmail ?? '',
+        passwordController.text,
+        confirmPasswordController.text,
+      );
+      _resetPassword(event);
+    }
+  }
+ @override
+  Future<void> close() {
+    emailController.dispose();
+    verifyCodeController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    return super.close();
+  }
   
   
 }

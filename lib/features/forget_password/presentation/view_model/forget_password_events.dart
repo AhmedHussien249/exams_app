@@ -22,4 +22,6 @@ class UpdateButtonState extends ForgetPasswordEvent {}
 class ToggleNewPasswordVisibilityEvent extends ForgetPasswordEvent {}
 
 class ToggleConfirmPasswordVisibilityEvent extends ForgetPasswordEvent {}
-
+class ValidateEmailEvent extends ForgetPasswordEvent{}
+class ValidateCodeEvent extends ForgetPasswordEvent{}
+class ValidateNewPasswordEvent extends ForgetPasswordEvent{}

@@ -6,13 +6,15 @@ import 'package:exams_app/features/forget_password/data/models/reset_password/re
 import 'package:exams_app/features/forget_password/data/models/reset_password/reset_password_response.dart';
 import 'package:exams_app/features/forget_password/data/models/verify_reset_code/verify_reset_code_request.dart';
 import 'package:exams_app/features/forget_password/data/models/verify_reset_code/verify_reset_code_response.dart';
+import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_client.g.dart';
-
-@RestApi(baseUrl: ApiConstants.apiBaseUrl)
+@lazySingleton
+@RestApi()
 abstract class ApiClient {
-  factory ApiClient(Dio dio,{String? baseUrl}) = _ApiClient;
+   @factoryMethod
+  factory ApiClient(Dio dio,) = _ApiClient;
 
   @POST(ApiConstants.forgetPassword)
   Future<ForgetPasswordResponse> forgetPassword(
