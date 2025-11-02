@@ -24,4 +24,6 @@ class ApiErrorsConstants {
   static const String badCertificateError = "Security certificate error.";
   static const String networkError = "Network error occurred. Please try again.";
   static const String serviceUnavailableError = "Service unavailable. Please try again later.";
+  static const String userError = "User data or token is missing.";
+  static const String userSessionError = "Failed to save user session:";
 }

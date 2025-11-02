@@ -38,6 +38,7 @@ class AppTextFormField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       decoration: InputDecoration(
+        errorMaxLines: 5,
         isDense: true,
         contentPadding: contentPadding ??
             EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
@@ -93,6 +94,7 @@ class AppTextFormField extends StatelessWidget {
       validator: (value) {
         return validator(value);
       },
+      autovalidateMode: AutovalidateMode.onUserInteraction,
     );
   }
 }
