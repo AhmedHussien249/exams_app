@@ -1,5 +1,6 @@
 import 'package:exams_app/config/base_state/base_state.dart';
 import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -15,6 +16,7 @@ import 'package:exams_app/features/login/presentation/views/widgets/login_button
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -50,7 +52,9 @@ class _LoginScreenBody extends StatelessWidget {
       ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!)));
     } else if (loginState.data != null) {
       Navigator.of(context, rootNavigator: true).pop();
-      // TODO: Navigate to home screen
+      GoRouter.of(context).pushReplacement(
+                AppRouter.router.namedLocation(Routes.homeName),
+              );
     }
   }
 

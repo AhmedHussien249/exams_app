@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 
 class DioFactory {
@@ -29,7 +31,7 @@ class DioFactory {
         responseBody: true,
         error: true,
         logPrint: (object) {
-          print('🌐 Dio Log: $object');
+          log('🌐 Dio Log: $object');
         },
       ),
     );

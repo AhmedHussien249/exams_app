@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +15,7 @@ class BuildPinPut extends StatelessWidget {
      return Pinput(
       controller: controller,
     length: 6,
-    onCompleted: (pin) => print(pin),
+    onCompleted: (pin) => log(pin),
     separatorBuilder: (index) =>  horizontalSpace(30),
     defaultPinTheme: PinTheme(
       width: 74.h,

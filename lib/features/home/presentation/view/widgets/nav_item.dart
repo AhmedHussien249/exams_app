@@ -8,13 +8,13 @@ class NavItem extends StatelessWidget {
   final VoidCallback onTap;
 
   const NavItem({
-    Key? key,
+    super.key,
     required this.icon,
     required this.activeIcon,
     required this.label,
     required this.isActive,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

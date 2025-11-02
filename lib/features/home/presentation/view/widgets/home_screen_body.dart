@@ -5,7 +5,7 @@ import 'package:exams_app/features/home/presentation/view/widgets/custom_bottom_
 import 'package:flutter/material.dart';
 
 class HomeScreenBody extends StatefulWidget {
-  const HomeScreenBody({Key? key}) : super(key: key);
+  const HomeScreenBody({super.key});
 
   @override
   State<HomeScreenBody> createState() => _HomeScreenBodyState();

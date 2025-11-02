@@ -4,6 +4,8 @@ import 'package:exams_app/features/forget_password/presentation/views/widgets/re
 import 'package:flutter/material.dart';
 
 class ForgetPasswordPageViewBody extends StatefulWidget {
+  const ForgetPasswordPageViewBody({super.key});
+
   @override
   _ForgetPasswordPageViewBodyState createState() => _ForgetPasswordPageViewBodyState();
 }

@@ -1,6 +1,7 @@
 // lib/core/routing/app_router.dart
 
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
+import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +15,9 @@ class Routes {
   static const String loginName = 'login';
   static const String signupName = 'signup';
   static const String forgetPasswordFlowName = 'forgetPasswordFlow';
+
+  static const String homePath = '/home';
+  static const String homeName = 'home';
 }
 
 /// ====== Main App Router ======

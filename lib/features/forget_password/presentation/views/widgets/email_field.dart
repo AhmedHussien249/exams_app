@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EmailField extends StatelessWidget {
-   EmailField ({super.key, required this.controller, required this.textHint, required this.textLabel, required this.validator});
+   const EmailField ({super.key, required this.controller, required this.textHint, required this.textLabel, required this.validator});
   final TextEditingController controller ;
   final String textHint;
   final String textLabel;
