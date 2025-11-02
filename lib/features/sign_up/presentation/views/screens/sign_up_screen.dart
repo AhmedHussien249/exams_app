@@ -52,10 +52,13 @@ class _SignupScreenView extends StatelessWidget {
               log("Sign up successful: ${signUpState?.data?.username}");
               // TODO: Navigate to home screen
             }
+            final errorMessage = signUpState?.errorMessage;
 
-            if (signUpState?.errorMessage != null) {
-              log("Sign up error: ${signUpState?.errorMessage}");
-              // TODO: Show error snackbar
+            if (errorMessage != null) {
+              log("Sign up error: $errorMessage");
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(errorMessage)));
             }
           },
           builder: (context, state) {
