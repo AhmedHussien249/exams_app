@@ -1,4 +1,5 @@
 import 'package:exams_app/core/app_router/app_router.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -16,12 +17,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
   return ScreenUtilInit(
-      designSize: const Size(375, 812), // حط المقاس الأساسي لتصميمك
+      designSize: const Size(375, 812), 
       minTextAdapt: true,
       builder: (context, child) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'Exams App',
+      title: AppStrings.appTitle,
       theme: ThemeData(
        
       ),

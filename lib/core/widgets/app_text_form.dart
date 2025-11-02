@@ -38,12 +38,13 @@ class AppTextFormField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       decoration: InputDecoration(
+        errorMaxLines: 5,
         isDense: true,
         contentPadding: contentPadding ??
-            EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
 
         labelText: labelText,
-        labelStyle: TextStyles.font14GrayLight.copyWith(color: ColorsManager.textGrayDark),
+        labelStyle: TextStyles.font12GrayDark,
         floatingLabelBehavior: FloatingLabelBehavior.always,
 
         focusedBorder: focusedBorder ??

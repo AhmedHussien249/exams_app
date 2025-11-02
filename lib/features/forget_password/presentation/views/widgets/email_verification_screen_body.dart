@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -11,7 +13,6 @@ import 'package:exams_app/features/forget_password/presentation/views/widgets/di
 import 'package:exams_app/features/forget_password/presentation/views/widgets/pin_put.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'dart:developer';
 
 class EmailVerificationScreenBody extends StatelessWidget {
   final VoidCallback? onNext;
@@ -41,14 +42,16 @@ class EmailVerificationScreenBody extends StatelessWidget {
 
               if (verifyResetCodeState?.data != null) {
                 log(" Code verified: ${verifyResetCodeState?.data!.status}");
- if (Navigator.canPop(context)) {
-                Navigator.pop(context);
-              }
+                if (Navigator.canPop(context)) {
+                  Navigator.pop(context);
+                }
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(" Code verified: ${verifyResetCodeState?.data!.status}",
-                      
+                    content: Text(
+                      AppStrings.codeVerified +
+                          (verifyResetCodeState?.data!.status ?? ''),
+
                       style: TextStyle(color: Colors.white),
                     ),
                     backgroundColor: Colors.green,
@@ -74,9 +77,6 @@ class EmailVerificationScreenBody extends StatelessWidget {
                   ),
                 );
               }
-
-           
-           
             },
             builder: (context, state) {
               return SingleChildScrollView(
@@ -111,7 +111,7 @@ class EmailVerificationScreenBody extends StatelessWidget {
                         if (email.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text('Email not found'),
+                              content: Text(AppStrings.errorEmailNotFound),
                               backgroundColor: Colors.red,
                             ),
                           );
@@ -134,7 +134,7 @@ class EmailVerificationScreenBody extends StatelessWidget {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                "Please enter complete 6-digit code",
+                                AppStrings.validationEnterCompleteCode,
                               ),
                               backgroundColor: Colors.orange,
                             ),

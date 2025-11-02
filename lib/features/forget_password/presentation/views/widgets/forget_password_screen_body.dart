@@ -41,57 +41,50 @@ class ForgetPasswordScreenBody extends StatelessWidget {
             if (forgetPasswordState?.data != null) {
               log("✅ Success: ${forgetPasswordState?.data!.info}");
 
-              
               if (Navigator.canPop(context)) {
                 Navigator.pop(context);
               }
 
-             
-            
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      forgetPasswordState!.data!.info ??
-                          'Verification code sent to your email',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    backgroundColor: Colors.green,
-                    duration: Duration(seconds: 3),
-                    behavior: SnackBarBehavior.floating,
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    forgetPasswordState!.data!.info ??
+                        AppStrings.successCodeSent,
+                    style: TextStyle(color: Colors.white),
                   ),
-                );
-              
+                  backgroundColor: Colors.green,
+                  duration: Duration(seconds: 3),
+                  behavior: SnackBarBehavior.floating,
+                ),
+              );
+
               onNext?.call();
             }
 
             if (forgetPasswordState?.errorMessage != null) {
               log(" Error: ${forgetPasswordState?.errorMessage}");
 
-              
-
-             
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      forgetPasswordState!.errorMessage!,
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    backgroundColor: Colors.red,
-                    duration: Duration(seconds: 4),
-                    behavior: SnackBarBehavior.floating,
-                    action: SnackBarAction(
-                      label: 'Retry',
-                      textColor: Colors.white,
-                      onPressed: () {
-                        final form = viewModel.formKey.currentState!;
-                        if (form.validate()) {
-                          viewModel.doIntent(ValidateEmailEvent());
-                        }
-                      },
-                    ),
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    forgetPasswordState!.errorMessage!,
+                    style: TextStyle(color: Colors.white),
                   ),
-                );
-            
+                  backgroundColor: Colors.red,
+                  duration: Duration(seconds: 4),
+                  behavior: SnackBarBehavior.floating,
+                  action: SnackBarAction(
+                    label: AppStrings.retry,
+                    textColor: Colors.white,
+                    onPressed: () {
+                      final form = viewModel.formKey.currentState!;
+                      if (form.validate()) {
+                        viewModel.doIntent(ValidateEmailEvent());
+                      }
+                    },
+                  ),
+                ),
+              );
             }
           },
           builder: (context, state) {

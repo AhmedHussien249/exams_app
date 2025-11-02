@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/core/handle_error/handle_error.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/forget_password/api/api_client/api_client.dart';
 import 'package:exams_app/features/forget_password/data/data_sources/forget_password_remot_data_source_contract.dart';
 import 'package:exams_app/features/forget_password/data/models/forget_password/forget_password_request.dart';
@@ -47,7 +48,7 @@ class ForgetPasswordRemoteDatasourceImple
       return ErrorResponse(errorMessage: errorMessage);
     } catch (e, stackTrace) {
       log('[StackTrace] $stackTrace');
-      return ErrorResponse(errorMessage: 'Unexpected error occurred');
+      return ErrorResponse(errorMessage: AppStrings.errorUnknown);
     }
   }
 
