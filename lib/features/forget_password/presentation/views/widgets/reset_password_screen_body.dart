@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
@@ -13,6 +14,7 @@ import 'package:exams_app/features/forget_password/presentation/views/widgets/cu
 import 'package:exams_app/features/forget_password/presentation/views/widgets/password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ResetPasswordScreenBody extends StatelessWidget {
   final VoidCallback? onBack;
@@ -35,8 +37,11 @@ class ResetPasswordScreenBody extends StatelessWidget {
               }
               if (resetPasswordState?.data != null) {
                 log("${resetPasswordState?.data!.message}");
-                onSuccess?.call(); // انتقل لصفحة النجاح
+                onSuccess?.call();
               }
+              GoRouter.of(context).pushReplacement(
+                AppRouter.router.namedLocation(Routes.loginName),
+              );
               if (resetPasswordState?.errorMessage != null) {
                 log("Error: ${resetPasswordState?.errorMessage}");
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -50,7 +55,7 @@ class ResetPasswordScreenBody extends StatelessWidget {
             builder: (context, state) {
               return SingleChildScrollView(
                 child: Form(
-                  key: viewModel.formKey, // مهم جداً!
+                  key: viewModel.formKey,
                   child: Column(
                     children: [
                       Padding(
@@ -89,7 +94,6 @@ class ResetPasswordScreenBody extends StatelessWidget {
                         textHint: AppStrings.confirmPasswordHint,
                         textLabel: AppStrings.confirmPasswordHint,
                         validator: (value) {
-                          // هنا بنعمل validation للـ confirm password
                           return FormValidators.validateConfirmPassword(
                             value,
                             viewModel.passwordController.text,
@@ -107,7 +111,6 @@ class ResetPasswordScreenBody extends StatelessWidget {
                         onPressed: () {
                           final form = viewModel.formKey.currentState!;
                           if (form.validate()) {
-                            // لو الـ validation نجح، ابعت الريكويست
                             viewModel.doIntent(
                               ResetPasswordEvent(
                                 viewModel.userEmail ?? "",
