@@ -4,8 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'config/di/di.dart';
 
-void main() {
-   configureDependencies();
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+ await configureDependencies();
   runApp(const MyApp());
 }
 

@@ -19,7 +19,7 @@ class Routes {
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.forgetPasswordFlowPath, // أو غيرها حسب البداية اللي عايزها
+    initialLocation: Routes.forgetPasswordFlowPath, 
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
