@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(375, 812), // حط الـ design size بتاع الفيجما
+      designSize: const Size(375, 812), 
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
@@ -22,10 +22,10 @@ class MyApp extends StatelessWidget {
           theme: ThemeData(
             primarySwatch: Colors.blue,
           ),
-          home: child, // أو الـ home screen بتاعك
+          home: child, 
         );
       },
-      child: const HomeScreen(), // حط الـ screen الأولى هنا
+      child: const HomeScreen(), 
     );
   }
 }
