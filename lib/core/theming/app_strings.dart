@@ -111,3 +111,8 @@ class AppStrings {
   static const String skip = "Skip";
   static const String done = "Done";
 }
+class NavStrings {
+  static const String explore = 'Explore';
+  static const String result = 'Result';
+  static const String profile = 'Profile';
+}
