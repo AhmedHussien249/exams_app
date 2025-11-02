@@ -1,9 +1,9 @@
 import 'package:exams_app/features/login/domain/entity/user_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-part 'login_response.g.dart'; // <-- التعديل الأول والأساسي هنا
+part 'login_response.g.dart';
 
-@JsonSerializable(explicitToJson: true) // <-- التعديل التاني (مُستحسن)
+@JsonSerializable(explicitToJson: true)
 class LoginResponse {
   @JsonKey(name: "message")
   String? message;
@@ -12,11 +12,7 @@ class LoginResponse {
   @JsonKey(name: "user")
   User? user;
 
-  LoginResponse({
-    this.message,
-    this.token,
-    this.user,
-  });
+  LoginResponse({this.message, this.token, this.user});
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) =>
       _$LoginResponseFromJson(json);
@@ -24,7 +20,7 @@ class LoginResponse {
   Map<String, dynamic> toJson() => _$LoginResponseToJson(this);
 }
 
-@JsonSerializable() // مش محتاج explicitToJson هنا لأنه لا يحتوي كائنات مُركبة
+@JsonSerializable()
 class User {
   @JsonKey(name: "_id")
   String? id;
@@ -43,7 +39,7 @@ class User {
   @JsonKey(name: "isVerified")
   bool? isVerified;
   @JsonKey(name: "createdAt")
-  DateTime? createdAt; // json_serializable بيعرف يتعامل مع DateTime لو جاية كـ String (ISO 8601)
+  DateTime? createdAt; 
 
   User({
     this.id,
@@ -61,7 +57,7 @@ class User {
 
   Map<String, dynamic> toJson() => _$UserToJson(this);
 
-  // Added toDomain method for consistency
+  
   UserEntity toDomain() {
     return UserEntity(
       username: username ?? '',
