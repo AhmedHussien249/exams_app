@@ -51,9 +51,7 @@ class _LoginScreenBody extends StatelessWidget {
       ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!)));
     } else if (loginState.data != null) {
       Navigator.of(context, rootNavigator: true).pop();
-      Navigator.of(context, rootNavigator: true).pushReplacement(
-        MaterialPageRoute(builder: (context) => const HomeScreen()),
-      );
+      // TODO: Navigate to home screen
     }
   }
 
