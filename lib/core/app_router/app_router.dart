@@ -41,6 +41,11 @@ class AppRouter {
         name: Routes.forgetPasswordFlowName,
         builder: (context, state) => const ForgetPasswordPageView(),
       ),
+      GoRoute(
+        path: Routes.homePath,    
+        name: Routes.homeName,     
+        builder: (context, state) => const HomeScreen(),
+      ),
     ],
   );
 }
