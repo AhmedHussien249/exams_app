@@ -7,7 +7,6 @@ import 'package:exams_app/features/login/domain/entity/user_entity.dart';
 import 'package:exams_app/features/login/presentation/view_model/login_event.dart';
 import 'package:exams_app/features/login/presentation/view_model/login_states.dart';
 import 'package:exams_app/features/login/presentation/view_model/login_viewmodel.dart';
-import 'package:exams_app/features/login/presentation/views/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/dont_have_account.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/email_and_password_fields.dart';
