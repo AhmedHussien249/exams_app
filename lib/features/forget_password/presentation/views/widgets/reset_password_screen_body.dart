@@ -37,11 +37,17 @@ class ResetPasswordScreenBody extends StatelessWidget {
               }
               if (resetPasswordState?.data != null) {
                 log("${resetPasswordState?.data!.message}");
-                onSuccess?.call();
-              }
-              GoRouter.of(context).pushReplacement(
+                GoRouter.of(context).pushReplacement(
                 AppRouter.router.namedLocation(Routes.loginName),
               );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(resetPasswordState!.data!.message),
+                    backgroundColor: Colors.green,
+                  ),
+                );
+              }
+              
               if (resetPasswordState?.errorMessage != null) {
                 log("Error: ${resetPasswordState?.errorMessage}");
                 ScaffoldMessenger.of(context).showSnackBar(
