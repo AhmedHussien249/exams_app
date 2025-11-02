@@ -30,8 +30,8 @@ class CustomBottomNavBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           NavItem(
-            icon: Icons.explore_outlined,
-            activeIcon: Icons.explore,
+            icon: Icons.home,
+            activeIcon: Icons.home,
             label:NavStrings.explore,
             isActive: currentIndex == 0,
             onTap: () => onTap(0),
