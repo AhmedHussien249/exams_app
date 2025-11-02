@@ -1,37 +1,30 @@
-// lib/features/login/presentation/view_model/login_viewmodel.dart
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../domain/usecases/login_usecase.dart';
+import 'package:exams_app/config/base_state/base_state.dart';
+import 'package:exams_app/features/login/domain/entity/user_entity.dart';
 
-@immutable
-abstract class LoginState {}
+class LoginStates {
+  final BaseState<UserEntity>? loginState;
+  final bool isPasswordObscure;
+  final bool isRememberMe;
+  final bool isButtonEnabled;
 
-class LoginInitial extends LoginState {}
+  LoginStates({
+    this.loginState,
+    this.isPasswordObscure = true,
+    this.isRememberMe = false,
+    this.isButtonEnabled = false,
+  });
 
-class LoginLoading extends LoginState {}
-
-class LoginSuccess extends LoginState {
-  final String message;
-  LoginSuccess(this.message);
-}
-
-class LoginError extends LoginState {
-  final String error;
-  LoginError(this.error);
-}
-
-class LoginViewModel extends Cubit<LoginState> {
-  final LoginUseCase loginUseCase;
-
-  LoginViewModel({required this.loginUseCase}) : super(LoginInitial());
-
-  Future<void> login(String email, String password) async {
-    emit(LoginLoading());
-    try {
-      final user = await loginUseCase.call(email, password);
-      emit(LoginSuccess('مرحباً ${user.name}!'));
-    } catch (e) {
-      emit(LoginError(e.toString()));
-    }
+  LoginStates copyWith({
+    BaseState<UserEntity>? loginState,
+    bool? isPasswordObscure,
+    bool? isRememberMe,
+    bool? isButtonEnabled,
+  }) {
+    return LoginStates(
+      loginState: loginState ?? this.loginState,
+      isPasswordObscure: isPasswordObscure ?? this.isPasswordObscure,
+      isRememberMe: isRememberMe ?? this.isRememberMe,
+      isButtonEnabled: isButtonEnabled ?? this.isButtonEnabled,
+    );
   }
 }

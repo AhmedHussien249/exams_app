@@ -1,34 +1,56 @@
-// lib/features/login/api/datasources/login_remote_datasource_impl.dart
-import '../../domain/models/login_model.dart';
-import '../api_client/api_client.dart';
-import '../../data/datasources/login_remote_datasource_contract.dart';
-import '../../data/models/login_response_dto.dart';
+import 'dart:io';
 
-class LoginRemoteDataSourceImpl implements LoginRemoteDataSourceContract {
-  final RestClient apiClient;
+import 'package:dio/dio.dart';
+import 'package:exams_app/config/base_response/base_response.dart';
+import 'package:exams_app/core/constants/api_errors_constants';
+import 'package:exams_app/core/handle_error/handle_error.dart';
+import 'package:exams_app/features/login/api/api_client/login_api_service.dart';
+import 'package:exams_app/features/login/data/datasources/login_remote_datasource_contract.dart';
+import 'package:exams_app/features/login/data/models/login_request.dart';
+import 'package:exams_app/features/login/data/models/login_response.dart';
+import 'package:injectable/injectable.dart';
 
-  LoginRemoteDataSourceImpl({required this.apiClient});
+@Injectable(as: LoginRemoteDatasourceContract)
+class LoginRemoteDatasourceImpl implements LoginRemoteDatasourceContract {
+  final LoginApiClient loginApiClient;
+
+  LoginRemoteDatasourceImpl(this.loginApiClient);
 
   @override
-  Future<LoginResponseDto> login(LoginModel loginModel) async {
+  @override
+  Future<BaseResponse<LoginResponse>> login(LoginRequest request) async {
     try {
-      final response = await apiClient.signin(
-        LoginRequest(
-          email: loginModel.email,
-          password: loginModel.password,
-        ),
+      final response = await loginApiClient.login(request);
+
+      if (response.token != null && response.user != null) {
+        return SuccessResponse<LoginResponse>(data: response);
+      }
+
+      return ErrorResponse<LoginResponse>(
+        errorMessage: response.message ?? ApiErrorsConstants.unknownError,
       );
-      
-      return LoginResponseDto(
-        token: response.token,
-        user: UserDto(
-          id: response.user.id,
-          name: response.user.name,
-          email: response.user.email,
-        ),
+    } on DioException catch (dioError) {
+      if (dioError.response?.data != null &&
+          dioError.response!.data is Map<String, dynamic>) {
+        final Map<String, dynamic> errorData = dioError.response!.data;
+
+        if (errorData.containsKey('message')) {
+          return ErrorResponse<LoginResponse>(
+            errorMessage: errorData['message'],
+          );
+        }
+      }
+
+      final message = ErrorHandler.handleError(dioError);
+      return ErrorResponse<LoginResponse>(errorMessage: message);
+    } on SocketException {
+      return ErrorResponse<LoginResponse>(
+        errorMessage: ApiErrorsConstants.noInternetError,
       );
     } catch (e) {
-      throw Exception('Login failed: $e');
+      return ErrorResponse<LoginResponse>(
+        errorMessage: ApiErrorsConstants.defaultError,
+      );
     }
   }
 }

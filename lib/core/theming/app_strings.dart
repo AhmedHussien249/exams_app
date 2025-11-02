@@ -9,7 +9,7 @@ class AppStrings {
   static const String forgetPassword = "Forget password?";
   static const String dontHaveAccount = "Don't have an account? ";
   static const String login = "Login";
-  static const String signUp = "Sginup";
+  static const String signUp = "Sign Up";
   static const String rememberMe="Remember Me";
   
   // ============= REGISTER SCREEN =============
@@ -60,7 +60,7 @@ class AppStrings {
   static const String firstNameRequired = "First name is required";
   static const String lastNameRequired = "Last name is required";
   static const String phoneRequired = "Phone number is required";
-  static const String phoneInvalid = "Please enter a valid Egyptian phone number";
+  static const String phoneInvalid = "Please enter a valid phone number";
   
   // ============= PASSWORD REQUIREMENTS =============
   

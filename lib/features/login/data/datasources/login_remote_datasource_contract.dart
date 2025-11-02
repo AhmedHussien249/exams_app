@@ -1,7 +1,7 @@
-// lib/features/login/data/datasources/login_remote_datasource_contract.dart
-import '../../domain/models/login_model.dart';
-import '../models/login_response_dto.dart';
+import 'package:exams_app/config/base_response/base_response.dart';
+import 'package:exams_app/features/login/data/models/login_request.dart';
+import 'package:exams_app/features/login/data/models/login_response.dart';
 
-abstract class LoginRemoteDataSourceContract {
-  Future<LoginResponseDto> login(LoginModel loginModel);
+abstract class LoginRemoteDatasourceContract {
+  Future<BaseResponse<LoginResponse>> login(LoginRequest request);
 }

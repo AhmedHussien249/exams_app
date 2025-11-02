@@ -1,14 +1,20 @@
-import '../models/user_model.dart';
-import '../models/login_model.dart';
-import '../repos/login_repo_contract.dart';
+import 'package:exams_app/config/base_response/base_response.dart';
+import 'package:exams_app/features/login/data/models/login_request.dart';
+import 'package:exams_app/features/login/domain/entity/user_entity.dart';
+import 'package:exams_app/features/login/domain/repos/login_repo_contract.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class LoginUseCase {
-  final LoginRepoContract repository;
+  final LoginRepoContract _repo;
 
-  LoginUseCase({required this.repository});
+  LoginUseCase(this._repo);
 
-  Future<UserModel> call(String email, String password) async {
-    final loginModel = LoginModel(email: email, password: password);
-    return await repository.login(loginModel);
+  Future<BaseResponse<UserEntity>> call({
+    required String email,
+    required String password,
+  }) async {
+    final request = LoginRequest(email: email, password: password);
+    return await _repo.login(request);
   }
 }

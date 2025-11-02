@@ -60,12 +60,12 @@ class AppPreferences {
   }
 
   // 🔹 Save user's ID
-  Future<void> setUserId(int id) async {
-    await _prefs.setInt(_keyUserId, id);
+  Future<void> setUserId(String id) async {
+    await _prefs.setString(_keyUserId, id);
   }
 
-  int? getUserId() {
-    return _prefs.getInt(_keyUserId);
+  String? getUserId() {
+    return _prefs.getString(_keyUserId);
   }
 
   // 🔹 Save user's email

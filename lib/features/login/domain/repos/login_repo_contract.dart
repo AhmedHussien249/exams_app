@@ -1,8 +1,7 @@
-import '../models/user_model.dart';
-import '../models/login_model.dart';
+import 'package:exams_app/config/base_response/base_response.dart';
+import 'package:exams_app/features/login/data/models/login_request.dart';
+import 'package:exams_app/features/login/domain/entity/user_entity.dart';
 
 abstract class LoginRepoContract {
-  Future<UserModel> login(LoginModel loginModel);
-  Future<void> logout();
-  Future<bool> isLoggedIn();
+  Future<BaseResponse<UserEntity>> login(LoginRequest request);
 }
