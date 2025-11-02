@@ -58,7 +58,8 @@ class _SignupScreenView extends StatelessWidget {
               log("Sign up error: $errorMessage");
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(SnackBar(content: Text(errorMessage)));
+              ).showSnackBar(SnackBar(content: Text(errorMessage),
+                  backgroundColor: Colors.red));
             }
           },
           builder: (context, state) {
