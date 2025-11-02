@@ -17,7 +17,7 @@ class LoginRemoteDatasourceImpl implements LoginRemoteDatasourceContract {
   LoginRemoteDatasourceImpl(this.loginApiClient);
 
   @override
-  @override
+  
   Future<BaseResponse<LoginResponse>> login(LoginRequest request) async {
     try {
       final response = await loginApiClient.login(request);

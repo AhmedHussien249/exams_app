@@ -59,8 +59,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i427.LoginApiClient>(
       () => _i427.LoginApiClient(gh<_i361.Dio>()),
     );
+    gh.factory<_i523.SignUpApiClient>(
+      () => _i523.SignUpApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i549.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
+    );
+    gh.factory<_i588.SignUpRemoteDatasourceContract>(
+      () => _i45.SignUpRemoteDatasourceImpl(gh<_i523.SignUpApiClient>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
@@ -70,17 +76,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i420.LoginUseCase>(
       () => _i420.LoginUseCase(gh<_i909.LoginRepoContract>()),
-    );
-    gh.factory<_i421.LoginViewModel>(
-      () => _i421.LoginViewModel(
-        gh<_i420.LoginUseCase>(),
-        gh<_i59.AppPreferences>(),
-      ),
-    gh.factory<_i523.SignUpApiClient>(
-      () => _i523.SignUpApiClient(gh<_i361.Dio>()),
-    );
-    gh.factory<_i588.SignUpRemoteDatasourceContract>(
-      () => _i45.SignUpRemoteDatasourceImpl(gh<_i523.SignUpApiClient>()),
     );
     gh.factory<_i208.SignUpRepoContract>(
       () => _i27.SignUpRepoImpl(
@@ -93,6 +88,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i553.SignUpViewModel>(
       () => _i553.SignUpViewModel(gh<_i743.SignUpUseCase>()),
+    );
+    gh.factory<_i421.LoginViewModel>(
+      () => _i421.LoginViewModel(
+        gh<_i420.LoginUseCase>(),
+        gh<_i59.AppPreferences>(),
+      ),
     );
     return this;
   }

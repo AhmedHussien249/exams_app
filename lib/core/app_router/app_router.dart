@@ -22,7 +22,7 @@ class Routes {
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.signupPath,
+    initialLocation: Routes.loginPath,
     routes: [
       GoRoute(
         path: Routes.loginPath,              // '/login'
