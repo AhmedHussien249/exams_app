@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await configureDependencies();
+   await configureDependencies();
 
   runApp(const MyApp());
 }
@@ -30,4 +30,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

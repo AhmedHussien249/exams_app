@@ -27,7 +27,7 @@ class AppRouter {
       GoRoute(
         path: Routes.loginPath,              // '/login'
         name: Routes.loginName,              // 'login'
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) =>  LoginScreen(),
       ),
       GoRoute(
         path: Routes.signupPath,             // '/signup'
