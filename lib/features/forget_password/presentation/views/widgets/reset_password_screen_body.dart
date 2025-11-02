@@ -86,8 +86,13 @@ class ResetPasswordScreenBody extends StatelessWidget {
                         controller: viewModel.passwordController,
                         textHint: AppStrings.newPasswordHint,
                         textLabel: AppStrings.passwordLabel,
-                        validator: FormValidators.validatePassword,
-                        isObscureText: true,
+                        validator: (value) {
+                          return FormValidators.validateConfirmPassword(
+                            value,
+                            viewModel.passwordController.text,
+                          );
+                        },
+                        isObscureText: state.isNewPasswordObscure,
                         onToggleVisibility: () {
                           viewModel.doIntent(
                             ToggleNewPasswordVisibilityEvent(),
