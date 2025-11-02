@@ -22,7 +22,8 @@ class TextStyles {
   static TextStyle font16White = TextStyle(
     fontSize: 16.sp,
     fontWeight: FontWeightHelper.medium,
-    color: ColorsManager.textWhite
+    color: ColorsManager.textWhite,
+  
     
   );
   static TextStyle font16Black = TextStyle(

@@ -1,0 +1,131 @@
+import 'dart:developer';
+
+import 'package:exams_app/core/form_validator/form_validators.dart';
+import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
+import 'package:exams_app/core/theming/colors_manger.dart';
+import 'package:exams_app/core/theming/styles.dart';
+import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_events.dart';
+import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_states.dart';
+import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_view_model.dart';
+import 'package:exams_app/features/forget_password/presentation/views/widgets/containue_button.dart';
+import 'package:exams_app/features/forget_password/presentation/views/widgets/custom_app_bar.dart';
+import 'package:exams_app/features/forget_password/presentation/views/widgets/password_field.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class ResetPasswordScreenBody extends StatelessWidget {
+  final VoidCallback? onBack;
+  final VoidCallback? onSuccess;
+  const ResetPasswordScreenBody({super.key, this.onBack, this.onSuccess});
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.read<ForgetPasswordViewModel>();
+    return Scaffold(
+      backgroundColor: ColorsManager.textWhite,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: BlocConsumer<ForgetPasswordViewModel, ForgetPasswordStates>(
+            listener: (context, state) {
+              final resetPasswordState = state.resetPasswordState;
+              if (resetPasswordState?.isLoading ?? false) {
+                log("Showing loading dialog...");
+              }
+              if (resetPasswordState?.data != null) {
+                log("${resetPasswordState?.data!.message}");
+                onSuccess?.call(); // انتقل لصفحة النجاح
+              }
+              if (resetPasswordState?.errorMessage != null) {
+                log("Error: ${resetPasswordState?.errorMessage}");
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(resetPasswordState!.errorMessage!),
+                    backgroundColor: Colors.red,
+                  ),
+                );
+              }
+            },
+            builder: (context, state) {
+              return SingleChildScrollView(
+                child: Form(
+                  key: viewModel.formKey, // مهم جداً!
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8, top: 16),
+                        child: CustomAppBar(),
+                      ),
+                      verticalSpace(40),
+                      Text(
+                        AppStrings.resetPasswordTitle,
+                        style: TextStyles.font18Black,
+                      ),
+                      verticalSpace(16),
+                      Text(
+                        AppStrings.resetPasswordSubTitle,
+                        style: TextStyles.font14GrayLight.copyWith(
+                          color: ColorsManager.textGrayDark,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      verticalSpace(32),
+                      PasswordField(
+                        controller: viewModel.passwordController,
+                        textHint: AppStrings.newPasswordHint,
+                        textLabel: AppStrings.passwordLabel,
+                        validator: FormValidators.validatePassword,
+                        isObscureText: true,
+                        onToggleVisibility: () {
+                          viewModel.doIntent(
+                            ToggleNewPasswordVisibilityEvent(),
+                          );
+                        },
+                      ),
+                      verticalSpace(20),
+                      PasswordField(
+                        controller: viewModel.confirmPasswordController,
+                        textHint: AppStrings.confirmPasswordHint,
+                        textLabel: AppStrings.confirmPasswordHint,
+                        validator: (value) {
+                          // هنا بنعمل validation للـ confirm password
+                          return FormValidators.validateConfirmPassword(
+                            value,
+                            viewModel.passwordController.text,
+                          );
+                        },
+                        isObscureText: state.isConfirmPasswordObscure,
+                        onToggleVisibility: () {
+                          viewModel.doIntent(
+                            ToggleConfirmPasswordVisibilityEvent(),
+                          );
+                        },
+                      ),
+                      verticalSpace(48),
+                      ContinueButton(
+                        onPressed: () {
+                          final form = viewModel.formKey.currentState!;
+                          if (form.validate()) {
+                            // لو الـ validation نجح، ابعت الريكويست
+                            viewModel.doIntent(
+                              ResetPasswordEvent(
+                                viewModel.userEmail ?? "",
+                                viewModel.passwordController.text,
+                                viewModel.confirmPasswordController.text,
+                              ),
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
