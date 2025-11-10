@@ -13,7 +13,7 @@ class InActiveItem extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Icon(icon, color: ColorsManager.textGrayLight),
-         verticalSpace(4),
+        verticalSpace(4),
         Text(name, style: TextStyles.font14GrayLight.copyWith(fontSize: 12)),
       ],
     );

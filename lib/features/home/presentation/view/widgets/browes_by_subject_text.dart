@@ -9,4 +9,3 @@ class TextBrowseBySubject extends StatelessWidget {
     return Text("Browse by subject", style: TextStyles.font18Black);
   }
 }
-

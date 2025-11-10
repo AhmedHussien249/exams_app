@@ -1,15 +1,16 @@
 import 'package:exams_app/features/home/domain/entities/buttom_navigation_bar_entity.dart';
 import 'package:exams_app/features/home/presentation/view/widgets/navigation_bar_item.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class CustomButtomNavigationBar extends StatefulWidget {
   const CustomButtomNavigationBar({super.key});
 
   @override
-  State<CustomButtomNavigationBar> createState() => _CustomButtomNavigationBarState();
+  State<CustomButtomNavigationBar> createState() =>
+      _CustomButtomNavigationBarState();
 }
-int selectedIndex=0;
+
+int selectedIndex = 0;
 
 class _CustomButtomNavigationBarState extends State<CustomButtomNavigationBar> {
   @override
@@ -28,27 +29,24 @@ class _CustomButtomNavigationBarState extends State<CustomButtomNavigationBar> {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: ButtonNavigationBarItems.asMap().entries.map((e)
-        {
-          var index=e.key;
-          var entity=e.value;
+        children: ButtonNavigationBarItems.asMap().entries.map((e) {
+          var index = e.key;
+          var entity = e.value;
           return Expanded(
             child: GestureDetector(
-              onTap: ()
-              {
+              onTap: () {
                 setState(() {
-                  selectedIndex=index;
+                  selectedIndex = index;
                 });
               },
-              child: NavigationBarItem(isSelected: index==selectedIndex, buttomNavigationBarEntity: entity)),
+              child: NavigationBarItem(
+                isSelected: index == selectedIndex,
+                buttomNavigationBarEntity: entity,
+              ),
+            ),
           );
-        }).toList()
+        }).toList(),
       ),
     );
   }
 }
-
-
-
-
-

@@ -24,15 +24,13 @@ class ActiveItem extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: ColorsManager.mainBlue.withOpacity(
-                  0.1,
-                ),
-                shape: BoxShape.circle, 
+                color: ColorsManager.mainBlue.withOpacity(0.1),
+                shape: BoxShape.circle,
               ),
-    
+
               child: Icon(icon, color: ColorsManager.mainBlue),
             ),
-             verticalSpace(4),
+            verticalSpace(4),
             Text(
               name,
               style: TextStyles.font14GrayLight.copyWith(

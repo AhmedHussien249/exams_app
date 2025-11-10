@@ -120,12 +120,11 @@ class AppStrings {
   static const String loadingResettingPassword = "Resetting password...";
 
   // ============= GENERAL =============
-  
-
 }
+
 class HomeStrings {
   static const String explore = 'Explore';
   static const String result = 'Result';
   static const String profile = 'Profile';
-  static const String logo='Survey';
+  static const String logo = 'Survey';
 }

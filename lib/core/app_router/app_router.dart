@@ -23,13 +23,13 @@ class Routes {
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.homePath, 
+    initialLocation: Routes.homePath,
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
-        path: Routes.loginPath,              // '/login'
-        name: Routes.loginName,              // 'login'
-        builder: (context, state) =>  LoginScreen(),
+        path: Routes.loginPath, // '/login'
+        name: Routes.loginName, // 'login'
+        builder: (context, state) => LoginScreen(),
       ),
 
       /// ====== SIGN UP SCREEN ======
@@ -46,8 +46,8 @@ class AppRouter {
         builder: (context, state) => const ForgetPasswordPageView(),
       ),
       GoRoute(
-        path: Routes.homePath,    
-        name: Routes.homeName,     
+        path: Routes.homePath,
+        name: Routes.homeName,
         builder: (context, state) => const HomeScreen(),
       ),
     ],

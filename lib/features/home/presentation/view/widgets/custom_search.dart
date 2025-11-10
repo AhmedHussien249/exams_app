@@ -11,10 +11,10 @@ class CustomSearch extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppTextFormField(
       hintText: AppStrings.search,
-    hintStyle: TextStyles.font14GrayLight,
+      hintStyle: TextStyles.font14GrayLight,
       validator: (data) {},
       prefixIcon: Padding(
-        padding:  EdgeInsets.only(left:16.w),
+        padding: EdgeInsets.only(left: 16.w),
         child: Icon(Icons.search, size: 20.sp),
       ),
       borderRadius: BorderRadius.circular(20.r),

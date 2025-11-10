@@ -28,6 +28,16 @@ import '../../features/forget_password/Domain/use_cases/forget_password_use_case
     as _i334;
 import '../../features/forget_password/presentation/view_model/forget_password_view_model.dart'
     as _i416;
+import '../../features/home/api/api_client/api_client.dart' as _i970;
+import '../../features/home/api/data_sources/home_remot_datasource_impe.dart'
+    as _i746;
+import '../../features/home/data/data_sources/home_remote_datasource_contract.dart'
+    as _i480;
+import '../../features/home/data/repo/home_repo_imple.dart' as _i14;
+import '../../features/home/domain/repo/home_repo_contract.dart' as _i396;
+import '../../features/home/domain/use_case/home_use_case.dart' as _i353;
+import '../../features/home/presentation/view_model/home_view_model.dart'
+    as _i77;
 import '../../features/login/api/api_client/login_api_service.dart' as _i427;
 import '../../features/login/api/darasources/login_remote_datasource_impl.dart'
     as _i549;
@@ -70,6 +80,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
+    gh.lazySingleton<_i970.ApiClient>(() => _i970.ApiClient(gh<_i361.Dio>()));
     gh.factory<_i427.LoginApiClient>(
       () => _i427.LoginApiClient(gh<_i361.Dio>()),
     );
@@ -83,6 +94,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i880.ForgetPasswordRepoImple(
         gh<_i447.ForgetPasswordRemoteDataSourceContract>(),
       ),
+    );
+    gh.factory<_i480.HomeRemoteDatasourceContract>(
+      () => _i746.HomeRemotDatasourceImpe(gh<_i970.ApiClient>()),
+    );
+    gh.factory<_i396.HomeRepoContract>(
+      () => _i14.HomeRepoImple(gh<_i480.HomeRemoteDatasourceContract>()),
     );
     gh.factory<_i334.ForgetPasswordUseCase>(
       () => _i334.ForgetPasswordUseCase(gh<_i880.ForgetPasswordRepoContract>()),
@@ -102,12 +119,21 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i59.AppPreferences>(),
       ),
     );
+    gh.factory<_i353.HomeUseCase>(
+      () => _i353.HomeUseCase(gh<_i396.HomeRepoContract>()),
+    );
     gh.factory<_i420.LoginUseCase>(
       () => _i420.LoginUseCase(gh<_i909.LoginRepoContract>()),
     );
     gh.factory<_i208.SignUpRepoContract>(
       () => _i27.SignUpRepoImpl(
         gh<_i588.SignUpRemoteDatasourceContract>(),
+        gh<_i59.AppPreferences>(),
+      ),
+    );
+    gh.factory<_i77.HomeViewModel>(
+      () => _i77.HomeViewModel(
+        gh<_i353.HomeUseCase>(),
         gh<_i59.AppPreferences>(),
       ),
     );

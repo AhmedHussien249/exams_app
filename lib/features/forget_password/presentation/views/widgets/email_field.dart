@@ -4,8 +4,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EmailField extends StatelessWidget {
-   const EmailField ({super.key, required this.controller, required this.textHint, required this.textLabel, required this.validator});
-  final TextEditingController controller ;
+  const EmailField({
+    super.key,
+    required this.controller,
+    required this.textHint,
+    required this.textLabel,
+    required this.validator,
+  });
+  final TextEditingController controller;
   final String textHint;
   final String textLabel;
   final dynamic Function(String?) validator;
@@ -13,14 +19,11 @@ class EmailField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppTextFormField(
-                  hintText: textHint,
-                  labelText:textLabel,
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 18.w,
-                    vertical: 18.h,
-                  ),
-                  controller: controller,
-                  validator: FormValidators.validateEmail,
-                );
+      hintText: textHint,
+      labelText: textLabel,
+      contentPadding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 18.h),
+      controller: controller,
+      validator: FormValidators.validateEmail,
+    );
   }
 }
