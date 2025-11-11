@@ -4,10 +4,10 @@ import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
-import 'package:exams_app/features/questions/presentation/views/widgets/questions_app_bar.dart';
-import 'package:exams_app/features/questions/presentation/views/widgets/questions_navigation_button.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/question_page_view.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/question_progress_indicator.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/questions_app_bar.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/questions_navigation_button.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/time_out_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -153,10 +153,18 @@ class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
 
   void submitExam() {
     _timer?.cancel();
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Exam Finished! Calculating score...")),
+    final int correctAnswers = 18;
+    final int incorrectAnswers = 2;
+    final int scorePercentage = 80;
+
+    context.pushNamed(
+      Routes.examScoreName,
+      extra: <String, dynamic>{
+        'scorePercentage': scorePercentage,
+        'correctAnswers': correctAnswers,
+        'incorrectAnswers': incorrectAnswers,
+      },
     );
-    context.goNamed(Routes.homeName);
   }
 
   void _showTimeoutDialog(BuildContext context) {

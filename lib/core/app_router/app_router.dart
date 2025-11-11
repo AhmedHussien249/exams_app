@@ -3,6 +3,7 @@
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
 import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
+import 'package:exams_app/features/questions/presentation/views/screens/exam_score.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +23,9 @@ class Routes {
 
   static const examPath = '/exam';
   static const examName = 'exam';
+
+  static const String examScorePath = '/exam-score';
+  static const String examScoreName = 'exam-score';
 }
 
 /// ====== Main App Router ======
@@ -61,6 +65,20 @@ class AppRouter {
         name: Routes.examName,
         builder: (context, state) => const QuestionsScreen(),
       ),
+      GoRoute(
+        path: Routes.examScorePath,
+        name: Routes.examScoreName,
+        builder: (context, state) {
+          // We get the results passed as 'extra'
+          final results = state.extra as Map<String, dynamic>;
+          return ExamScoreScreen(
+            scorePercentage: results['scorePercentage'] as int,
+            correctAnswers: results['correctAnswers'] as int,
+            incorrectAnswers: results['incorrectAnswers'] as int,
+          );
+        },
+      ),
     ],
   );
+  
 }
