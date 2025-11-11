@@ -118,6 +118,19 @@ class AppStrings {
   static const String loadingVerifying = "Verifying...";
   static const String loadingResettingPassword = "Resetting password...";
 
+  // ============= Exam =============
+
+  static const String selectTheCorrectlysentence = "Select the correctly punctuated sentence.";
+ 
+  static const String finish = "Finish";
+
+  static const String viewScore = "View score";
+  static const String yourScore = "Your Score";
+  static const String correct = "correct";
+  static const String incorrect = "Incorrect";
+  static const String showResults = "Show results";
+  static const String startAgain = "Start again";
+
   // ============= GENERAL =============
   
 

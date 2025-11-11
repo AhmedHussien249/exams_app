@@ -6,5 +6,7 @@ class ColorsManager {
   static const Color textWhite = Colors.white;
   static const Color textGrayDark =Color(0xff535353);
   static const Color pintPutColor =Color(0xffDFE7F7);
+  static const Color green = Color(0xff11CE19);
+  static const Color red = Color(0xffCC1010);
   
 }

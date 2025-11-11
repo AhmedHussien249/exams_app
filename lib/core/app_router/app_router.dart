@@ -1,5 +1,6 @@
 // lib/core/routing/app_router.dart
 
+import 'package:exams_app/features/exam/presentation/views/screens/exam_screen.dart';
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
 import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
@@ -18,12 +19,15 @@ class Routes {
 
   static const String homePath = '/home';
   static const String homeName = 'home';
+
+  static const examPath = '/exam';
+  static const examName = 'exam';
 }
 
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.loginPath, 
+    initialLocation: Routes.examPath, 
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
@@ -50,6 +54,13 @@ class AppRouter {
         name: Routes.homeName,     
         builder: (context, state) => const HomeScreen(),
       ),
+
+      /// ====== EXAM SCREEN ======
+       GoRoute(
+         path: Routes.examPath,
+         name: Routes.examName,
+         builder: (context, state) => const ExamScreen(),
+       ),
     ],
   );
 }
