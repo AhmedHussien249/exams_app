@@ -2,7 +2,7 @@
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
-import 'package:exams_app/features/exam/presentation/views/screens/exam_screen.dart';
+import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,11 +12,11 @@ class QuestionWidget extends StatelessWidget {
   final Function(dynamic) onAnswerSelected;
 
   const QuestionWidget({
-    Key? key,
+    super.key,
     required this.question,
     required this.selectedAnswer,
     required this.onAnswerSelected,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

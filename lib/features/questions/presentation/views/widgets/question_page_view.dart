@@ -1,6 +1,6 @@
 
-import 'package:exams_app/features/exam/presentation/views/screens/exam_screen.dart';
-import 'package:exams_app/features/exam/presentation/views/widgets/question_widget.dart';
+import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/question_widget.dart';
 import 'package:flutter/material.dart';
 
 class QuestionPageView extends StatelessWidget {
@@ -10,12 +10,12 @@ class QuestionPageView extends StatelessWidget {
   final Function(String, dynamic) onAnswerSelected;
 
   const QuestionPageView({
-    Key? key,
+    super.key,
     required this.pageController,
     required this.questions,
     required this.userAnswers,
     required this.onAnswerSelected,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class QuestionPageView extends StatelessWidget {
       child: PageView.builder(
         controller: pageController,
         itemCount: questions.length,
-        physics: const NeverScrollableScrollPhysics(), // لمنع السحب
+        physics: const NeverScrollableScrollPhysics(), 
         itemBuilder: (context, index) {
           final question = questions[index];
           return QuestionWidget(

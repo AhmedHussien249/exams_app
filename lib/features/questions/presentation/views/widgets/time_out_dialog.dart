@@ -11,9 +11,9 @@ class TimeoutDialog extends StatelessWidget {
   final VoidCallback onViewScore;
 
   const TimeoutDialog({
-    Key? key,
+    super.key,
     required this.onViewScore,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class TimeoutDialog extends StatelessWidget {
               color: ColorsManager.mainBlue, size: 60.sp),
           verticalSpace(16),
           Text(
-            "Time out !!", // (من صورة Time out.png)
+            "Time out !!", 
             style: TextStyles.font20Black.copyWith(color: ColorsManager.red),
           ),
           verticalSpace(24),

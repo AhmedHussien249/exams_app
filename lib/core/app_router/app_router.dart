@@ -1,9 +1,9 @@
 // lib/core/routing/app_router.dart
 
-import 'package:exams_app/features/exam/presentation/views/screens/exam_screen.dart';
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
 import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
+import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,13 +27,13 @@ class Routes {
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.examPath, 
+    initialLocation: Routes.examPath,
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
-        path: Routes.loginPath,              // '/login'
-        name: Routes.loginName,              // 'login'
-        builder: (context, state) =>  LoginScreen(),
+        path: Routes.loginPath, // '/login'
+        name: Routes.loginName, // 'login'
+        builder: (context, state) => LoginScreen(),
       ),
 
       /// ====== SIGN UP SCREEN ======
@@ -50,17 +50,17 @@ class AppRouter {
         builder: (context, state) => const ForgetPasswordPageView(),
       ),
       GoRoute(
-        path: Routes.homePath,    
-        name: Routes.homeName,     
+        path: Routes.homePath,
+        name: Routes.homeName,
         builder: (context, state) => const HomeScreen(),
       ),
 
       /// ====== EXAM SCREEN ======
-       GoRoute(
-         path: Routes.examPath,
-         name: Routes.examName,
-         builder: (context, state) => const ExamScreen(),
-       ),
+      GoRoute(
+        path: Routes.examPath,
+        name: Routes.examName,
+        builder: (context, state) => const QuestionsScreen(),
+      ),
     ],
   );
 }

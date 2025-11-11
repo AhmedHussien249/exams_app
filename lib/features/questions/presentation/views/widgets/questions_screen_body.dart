@@ -3,61 +3,33 @@ import 'dart:async';
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
-import 'package:exams_app/features/exam/presentation/views/widgets/exam_app_bar.dart';
-import 'package:exams_app/features/exam/presentation/views/widgets/exam_navigation_button.dart';
-import 'package:exams_app/features/exam/presentation/views/widgets/question_page_view.dart';
-import 'package:exams_app/features/exam/presentation/views/widgets/question_progress_indicator.dart';
-import 'package:exams_app/features/exam/presentation/views/widgets/time_out_dialog.dart';
+import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/questions_app_bar.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/questions_navigation_button.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/question_page_view.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/question_progress_indicator.dart';
+import 'package:exams_app/features/questions/presentation/views/widgets/time_out_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-enum QuestionType { singleChoice, multiChoice }
-
-class Question {
-  final String id;
-  final String questionText;
-  final List<String> options;
-  final QuestionType type;
-
-  Question({
-    required this.id,
-    required this.questionText,
-    required this.options,
-    required this.type,
-  });
-}
-
-// --- 4. شاشة الامتحان (الواجهة) ---
-
-class ExamScreen extends StatelessWidget {
-  const ExamScreen({Key? key}) : super(key: key);
+class QuestionsScreenBody extends StatefulWidget {
+  const QuestionsScreenBody({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const _ExamScreenBody();
-  }
+  State<QuestionsScreenBody> createState() => _QuestionsScreenBodyState();
 }
 
-class _ExamScreenBody extends StatefulWidget {
-  const _ExamScreenBody({Key? key}) : super(key: key);
-
-  @override
-  State<_ExamScreenBody> createState() => _ExamScreenBodyState();
-}
-
-class _ExamScreenBodyState extends State<_ExamScreenBody> {
+class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
   Timer? _timer;
   final PageController pageController = PageController();
 
-  // --- إدارة الحالة المحلية (بدلاً من Cubit) ---
   bool isLoading = true;
   List<Question> questions = [];
   int currentPage = 0;
-  Map<String, dynamic> userAnswers = {}; // <QuestionID, Answer>
+  Map<String, dynamic> userAnswers = {};
   int timeLeftInSeconds = 0;
   String timerText = "";
-  // ---
 
   @override
   void initState() {
@@ -77,14 +49,11 @@ class _ExamScreenBodyState extends State<_ExamScreenBody> {
     super.dispose();
   }
 
-  // --- منطق الحالة (State Logic) ---
-
   void loadExam() {
     setState(() {
       isLoading = true;
     });
 
-    // بيانات وهمية للامتحان
     final mockQuestions = [
       Question(
         id: "q1",
@@ -93,13 +62,14 @@ class _ExamScreenBodyState extends State<_ExamScreenBody> {
           "It's going to rain today.",
           "Its going to rain today.",
           "Its' going to rain today.",
-          "It s going to rain today."
+          "It s going to rain today.",
         ],
         type: QuestionType.singleChoice,
       ),
       Question(
         id: "q2",
-        questionText: "Which of the following are planets? (Select all that apply)",
+        questionText:
+            "Which of the following are planets? (Select all that apply)",
         options: ["Earth", "Moon", "Mars", "Sun"],
         type: QuestionType.multiChoice,
       ),
@@ -189,8 +159,6 @@ class _ExamScreenBodyState extends State<_ExamScreenBody> {
     context.goNamed(Routes.homeName);
   }
 
-  // --- نهاية منطق الحالة ---
-
   void _showTimeoutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -208,8 +176,8 @@ class _ExamScreenBodyState extends State<_ExamScreenBody> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      // --- 1. استخدام ExamAppBar ---
-      appBar: ExamAppBar(
+
+      appBar: QuestionsAppBar(
         timerText: timerText,
         timeLeftInSeconds: timeLeftInSeconds,
       ),
@@ -220,13 +188,13 @@ class _ExamScreenBodyState extends State<_ExamScreenBody> {
               child: Column(
                 children: [
                   verticalSpace(16),
-                  // --- 2. استخدام QuestionProgressIndicator ---
+
                   QuestionProgressIndicator(
                     currentPage: currentPage,
                     totalQuestions: questions.length,
                   ),
                   verticalSpace(24),
-                  // --- 3. استخدام QuestionPageView ---
+
                   QuestionPageView(
                     pageController: pageController,
                     questions: questions,
@@ -234,8 +202,8 @@ class _ExamScreenBodyState extends State<_ExamScreenBody> {
                     onAnswerSelected: answerQuestion,
                   ),
                   verticalSpace(24),
-                  // --- 4. استخدام ExamNavigationButtons ---
-                  ExamNavigationButtons(
+
+                  QuestionsNavigationButtons(
                     currentPage: currentPage,
                     totalQuestions: questions.length,
                     onPrevPage: prevPage,

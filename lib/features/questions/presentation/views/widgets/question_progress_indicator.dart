@@ -9,10 +9,10 @@ class QuestionProgressIndicator extends StatelessWidget {
   final int totalQuestions;
 
   const QuestionProgressIndicator({
-    Key? key,
+    super.key,
     required this.currentPage,
     required this.totalQuestions,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

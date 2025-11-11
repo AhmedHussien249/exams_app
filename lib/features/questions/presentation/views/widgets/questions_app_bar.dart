@@ -1,4 +1,3 @@
-
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
@@ -6,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class ExamAppBar extends StatelessWidget implements PreferredSizeWidget {
+class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String timerText;
   final int timeLeftInSeconds;
 
-  const ExamAppBar({
+  const QuestionsAppBar({
     super.key,
     required this.timerText,
     required this.timeLeftInSeconds,
@@ -18,14 +17,19 @@ class ExamAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final timerColor =
-        timeLeftInSeconds <= 1320 ? ColorsManager.red : ColorsManager.green;
+    final timerColor = timeLeftInSeconds <= 1320
+        ? ColorsManager.red
+        : ColorsManager.green;
 
     return AppBar(
       backgroundColor: Colors.white,
       elevation: 0,
       leading: IconButton(
-        icon: Icon(Icons.arrow_back_ios, color: ColorsManager.textBlack, size: 20.sp),
+        icon: Icon(
+          Icons.arrow_back_ios,
+          color: ColorsManager.textBlack,
+          size: 20.sp,
+        ),
         onPressed: () => context.pop(),
       ),
       title: Text("Exam", style: TextStyles.font20Black),

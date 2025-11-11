@@ -1,4 +1,3 @@
-
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -7,19 +6,19 @@ import 'package:exams_app/core/widgets/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ExamNavigationButtons extends StatelessWidget {
+class QuestionsNavigationButtons extends StatelessWidget {
   final int currentPage;
   final int totalQuestions;
   final VoidCallback onPrevPage;
   final VoidCallback onNextOrSubmit;
 
-  const ExamNavigationButtons({
-    Key? key,
+  const QuestionsNavigationButtons({
+    super.key,
     required this.currentPage,
     required this.totalQuestions,
     required this.onPrevPage,
     required this.onNextOrSubmit,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +27,6 @@ class ExamNavigationButtons extends StatelessWidget {
 
     return Row(
       children: [
-        // زر "الخلف"
         Expanded(
           child: Opacity(
             opacity: isFirstPage ? 0.5 : 1.0,
@@ -46,7 +44,7 @@ class ExamNavigationButtons extends StatelessWidget {
           ),
         ),
         horizontalSpace(16),
-        // زر "التالي" أو "إنهاء"
+
         Expanded(
           child: AppTextButton(
             buttonText: isLastPage ? AppStrings.finish : AppStrings.next,
