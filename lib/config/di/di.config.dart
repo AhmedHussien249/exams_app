@@ -16,6 +16,18 @@ import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../core/storage/app_preferences.dart' as _i59;
 import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
+import '../../features/exam_tab/api/data_sources/get_all_exams_remote_datasource_imple.dart'
+    as _i343;
+import '../../features/exam_tab/data/data_sources/get_all_exams_remote_datasource_contract.dart'
+    as _i155;
+import '../../features/exam_tab/data/repo/get_all_exams_repo_imple.dart'
+    as _i178;
+import '../../features/exam_tab/domain/repo/get_all_exams_repo_contract.dart'
+    as _i109;
+import '../../features/exam_tab/domain/use_cases/get_all_exams_use_case.dart'
+    as _i798;
+import '../../features/exam_tab/presentation/view_model/exams_view_model.dart'
+    as _i875;
 import '../../features/forget_password/api/api_client/api_client.dart' as _i421;
 import '../../features/forget_password/api/data_sources/forget_password_remot_datasource_imple.dart'
     as _i742;
@@ -98,6 +110,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i416.ForgetPasswordViewModel>(
       () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
     );
+    gh.factory<_i155.GetAllExamsRemoteDataSourceContract>(
+      () => _i343.GetAllExamsRemoteDataSourceImple(gh<_i776.ApiClient>()),
+    );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
         gh<_i815.LoginRemoteDatasourceContract>(),
@@ -113,6 +128,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i59.AppPreferences>(),
       ),
     );
+    gh.factory<_i109.GetAllExamsRepoContract>(
+      () => _i178.GetAllExamsRepoImple(
+        gh<_i155.GetAllExamsRemoteDataSourceContract>(),
+      ),
+    );
     gh.factory<_i743.SignUpUseCase>(
       () => _i743.SignUpUseCase(gh<_i208.SignUpRepoContract>()),
     );
@@ -124,6 +144,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i420.LoginUseCase>(),
         gh<_i59.AppPreferences>(),
       ),
+    );
+    gh.factory<_i798.GetAllExamsUseCase>(
+      () => _i798.GetAllExamsUseCase(gh<_i109.GetAllExamsRepoContract>()),
+    );
+    gh.factory<_i875.ExamsViewModel>(
+      () => _i875.ExamsViewModel(gh<_i798.GetAllExamsUseCase>()),
     );
     return this;
   }

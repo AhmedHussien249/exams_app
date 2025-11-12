@@ -1,4 +1,7 @@
+import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_model.dart';
+import 'package:exams_app/features/exam_tab/presentation/views/widgets/exam_tap_view_body.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/app_router/app_router.dart';
@@ -19,10 +22,13 @@ class MyApp extends StatelessWidget {
       designSize: const Size(375, 812),
       splitScreenMode: true,
       minTextAdapt: true,
-      builder: (context, child) => MaterialApp.router(
-        title: 'Exams App',
-        theme: ThemeData(),
-        routerConfig: AppRouter.router,
+      builder: (context, child) => BlocProvider(
+        create: (context) => getIt<ExamsViewModel>(),
+        child: MaterialApp.router(
+          title: 'Exams App',
+          theme: ThemeData(),
+          routerConfig: AppRouter.router,
+        ),
       ),
     );
   }

@@ -1,4 +1,6 @@
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
+import 'package:exams_app/core/theming/assets.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
@@ -8,18 +10,13 @@ class CustomTapExamItem extends StatelessWidget {
   const CustomTapExamItem({
     super.key,
     required this.title,
-    required this.description,
-    required this.image,
-    required this.from,
-    required this.to,
     required this.duration,
+    required this.numberOfQuestions, this.onTap,
   });
   final String title;
-  final String description;
-  final String image;
-  final String from;
-  final String to;
-  final String duration;
+  final num numberOfQuestions;
+  final num duration;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +28,20 @@ class CustomTapExamItem extends StatelessWidget {
         height: 120.h,
         width: double.infinity,
         child: InkWell(
-          onTap: () {
-            debugPrint('Language setting tapped!');
-          },
+          onTap:  onTap,
 
           child: Padding(
-            padding: EdgeInsets.only(top: 16.h, bottom: 16.h),
+            padding: EdgeInsets.only(top: 12.h, bottom: 12.h),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                horizontalSpace(24.w),
-                Icon(Icons.explore, size: 40.sp, color: ColorsManager.mainBlue),
+                horizontalSpace(12.w),
+                SizedBox(
+                  width: 42.w,
+                  height: 47.h,
+                  child: Image.asset(Assets.examTabImage),
+                ),
+
                 horizontalSpace(8.w),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -49,7 +49,7 @@ class CustomTapExamItem extends StatelessWidget {
                     Text(title, style: TextStyles.font16Black),
                     verticalSpace(4.h),
                     Text(
-                      description,
+                      "$numberOfQuestions ${AppStrings.question}",
                       style: TextStyles.font12GrayDark.copyWith(
                         fontSize: 13.sp,
                         color: ColorsManager.textGrayLight,
@@ -63,14 +63,14 @@ class CustomTapExamItem extends StatelessWidget {
                         horizontalSpace(16.w),
 
                         Text(
-                          "From:$from",
+                          AppStrings.from,
                           style: TextStyles.font14GrayLight.copyWith(
                             fontSize: 13.sp,
                           ),
                         ),
                         horizontalSpace(8.w),
                         Text(
-                          "To:$to",
+                          AppStrings.to,
                           style: TextStyles.font14GrayLight.copyWith(
                             fontSize: 13.sp,
                           ),
@@ -85,7 +85,7 @@ class CustomTapExamItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "$duration Minutes",
+                      "$duration ${AppStrings.minutes}",
                       style: TextStyles.font14GrayLight.copyWith(
                         fontSize: 13.sp,
                         color: ColorsManager.mainBlue,

@@ -1,5 +1,6 @@
 // lib/core/routing/app_router.dart
 
+import 'package:exams_app/features/exam_tab/presentation/views/screens/exam_details_view.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/screens/exam_tap_view.dart';
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
 import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
@@ -21,6 +22,8 @@ class Routes {
   static const String homeName = 'home';
   static const String examTapPath = '/exam-tap';
   static const String examTapName = 'examTap';
+  static const String examDetailsPath = '/exam-details';
+  static const String examDetailsName = 'examDetails';
 }
 
 /// ====== Main App Router ======
@@ -57,6 +60,11 @@ class AppRouter {
         path: Routes.examTapPath,
         name: Routes.examTapName,
         builder: (context, state) => const ExamTapView(),
+      ),
+      GoRoute(
+        path: Routes.examDetailsPath,
+        name: Routes.examDetailsName,
+        builder: (context, state) => const ExamDetailsView(),
       ),
     ],
   );

@@ -5,13 +5,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBarr extends StatelessWidget {
-  final String title;
+  final String? title;
   final VoidCallback? onBackPressed;
   final bool showBackButton;
 
   const CustomAppBarr({
     super.key,
-    required this.title,
+     this.title,
     this.onBackPressed,
     this.showBackButton = true,
   });
@@ -37,7 +37,7 @@ class CustomAppBarr extends StatelessWidget {
               ),
             ),
           ),
-        Text(title, style: TextStyles.font20Black),
+        Text(title??"", style: TextStyles.font20Black),
       ],
     );
   }

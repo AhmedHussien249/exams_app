@@ -4,7 +4,7 @@ final String title;
   final  num numberOfQuestions;
  final  String id;
 
-  ExamEntity({required this.title, required this.duration, required this.numberOfQuestions, required this.id});
+  ExamEntity(  { required this.id,required this.title, required this.duration, required this.numberOfQuestions,});
 
 
 

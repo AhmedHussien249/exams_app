@@ -3,7 +3,8 @@ import 'package:exams_app/features/exam_tab/data/data_sources/get_all_exams_remo
 import 'package:exams_app/features/exam_tab/data/models/exam_response/exam.dart';
 import 'package:exams_app/features/exam_tab/domain/entities/exam_entity.dart';
 import 'package:exams_app/features/exam_tab/domain/repo/get_all_exams_repo_contract.dart';
-
+import 'package:injectable/injectable.dart';
+@Injectable(as: GetAllExamsRepoContract)
 class GetAllExamsRepoImple implements GetAllExamsRepoContract {
   final GetAllExamsRemoteDataSourceContract _dataSource;
    GetAllExamsRepoImple(this._dataSource);
