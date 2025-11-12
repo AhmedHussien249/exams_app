@@ -27,8 +27,9 @@ class SignupButton extends StatelessWidget {
       onPressed: isEnabled ? onPressed : () {},
       borderRadius: 24.r,
       buttonHeight: 48.h,
-      backgroundColor:
-          isEnabled ? ColorsManager.mainBlue : ColorsManager.textGrayLight,
+      backgroundColor: isEnabled
+          ? ColorsManager.mainBlue
+          : ColorsManager.textGrayLight,
     );
   }
 }

@@ -5,5 +5,5 @@ import 'package:dio/dio.dart';
 @module
 abstract class DioModule {
   @singleton
-  Dio get dio => Dio(BaseOptions(baseUrl: ApiConstants.apiBaseUrl,));
+  Dio get dio => Dio(BaseOptions(baseUrl: ApiConstants.apiBaseUrl));
 }

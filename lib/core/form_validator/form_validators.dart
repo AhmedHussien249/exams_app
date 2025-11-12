@@ -9,7 +9,7 @@ class FormValidators {
 
   static String? validateEmail(String? value) {
     final trimmedValue = value?.trim();
-    if (trimmedValue == null || trimmedValue.isEmpty  ) {
+    if (trimmedValue == null || trimmedValue.isEmpty) {
       return AppStrings.emailRequired;
     }
     if (!AppRegex.isEmailValid(trimmedValue)) {

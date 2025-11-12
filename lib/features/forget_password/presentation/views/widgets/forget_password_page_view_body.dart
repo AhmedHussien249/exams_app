@@ -7,10 +7,12 @@ class ForgetPasswordPageViewBody extends StatefulWidget {
   const ForgetPasswordPageViewBody({super.key});
 
   @override
-  _ForgetPasswordPageViewBodyState createState() => _ForgetPasswordPageViewBodyState();
+  _ForgetPasswordPageViewBodyState createState() =>
+      _ForgetPasswordPageViewBodyState();
 }
 
-class _ForgetPasswordPageViewBodyState extends State<ForgetPasswordPageViewBody> {
+class _ForgetPasswordPageViewBodyState
+    extends State<ForgetPasswordPageViewBody> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
@@ -43,22 +45,24 @@ class _ForgetPasswordPageViewBodyState extends State<ForgetPasswordPageViewBody>
   @override
   Widget build(BuildContext context) {
     return Stack(
-        children: [
-          PageView(
-            controller: _pageController,
-            onPageChanged: (int page) {
-              setState(() {
-                _currentPage = page;
-              });
-            },
-            children: [
-              ForgetPasswordScreenBody(onNext: _nextPage),
-              EmailVerificationScreenBody(onNext: _nextPage, onBack: _previousPage),
-              ResetPasswordScreenBody(onBack: _previousPage),
-            ],
-          ),
-        ]
-      );
-    
+      children: [
+        PageView(
+          controller: _pageController,
+          onPageChanged: (int page) {
+            setState(() {
+              _currentPage = page;
+            });
+          },
+          children: [
+            ForgetPasswordScreenBody(onNext: _nextPage),
+            EmailVerificationScreenBody(
+              onNext: _nextPage,
+              onBack: _previousPage,
+            ),
+            ResetPasswordScreenBody(onBack: _previousPage),
+          ],
+        ),
+      ],
+    );
   }
 }

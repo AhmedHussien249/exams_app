@@ -10,23 +10,23 @@ import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_client.g.dart';
+
 @lazySingleton
 @RestApi()
 abstract class ApiClient {
-   @factoryMethod
-  factory ApiClient(Dio dio,) = _ApiClient;
+  @factoryMethod
+  factory ApiClient(Dio dio) = _ApiClient;
 
   @POST(ApiConstants.forgetPassword)
   Future<ForgetPasswordResponse> forgetPassword(
     @Body() ForgetPasswordRequest request,
   );
   @POST(ApiConstants.verifyResetCode)
-  Future<VerifyResetCodeResponse>verifyResetCode(
+  Future<VerifyResetCodeResponse> verifyResetCode(
     @Body() VerifyResetCodeRequest request,
   );
- @PUT(ApiConstants.resetPassword)
- Future<ResetPasswordResponse>resetPassword(
-  @Body() ResetPasswordRequest request,
- );
-
-} 
+  @PUT(ApiConstants.resetPassword)
+  Future<ResetPasswordResponse> resetPassword(
+    @Body() ResetPasswordRequest request,
+  );
+}

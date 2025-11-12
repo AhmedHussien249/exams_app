@@ -91,7 +91,6 @@ class LoginViewModel extends Cubit<LoginStates> {
 
   Future<void> _validateAndLogin() async {
     if (formKey.currentState?.validate() ?? false) {
-      
       await _appPreferences.setRememberMe(state.isRememberMe);
 
       final event = DoLoginEvent(

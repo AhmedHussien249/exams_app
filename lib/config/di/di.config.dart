@@ -15,6 +15,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../core/storage/app_preferences.dart' as _i59;
+import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
 import '../../features/forget_password/api/api_client/api_client.dart' as _i421;
 import '../../features/forget_password/api/data_sources/forget_password_remot_datasource_imple.dart'
     as _i742;
@@ -69,6 +70,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
+    gh.lazySingleton<_i776.ApiClient>(() => _i776.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
     gh.factory<_i427.LoginApiClient>(
       () => _i427.LoginApiClient(gh<_i361.Dio>()),
