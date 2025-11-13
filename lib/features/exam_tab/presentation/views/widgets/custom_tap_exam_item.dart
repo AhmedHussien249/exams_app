@@ -1,3 +1,4 @@
+import 'package:exams_app/core/helpers/calac_date_time.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/assets.dart';
@@ -63,14 +64,14 @@ class CustomTapExamItem extends StatelessWidget {
                         horizontalSpace(16.w),
 
                         Text(
-                          AppStrings.from,
+                          'From: ${formatTimeOnly(getFromTime())}',
                           style: TextStyles.font14GrayLight.copyWith(
                             fontSize: 13.sp,
                           ),
                         ),
                         horizontalSpace(8.w),
                         Text(
-                          AppStrings.to,
+                          'To: ${formatTimeOnly(getToTime(duration))}',
                           style: TextStyles.font14GrayLight.copyWith(
                             fontSize: 13.sp,
                           ),

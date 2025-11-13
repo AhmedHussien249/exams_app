@@ -23,7 +23,7 @@ class ListViewTapExamBuilder extends StatelessWidget {
           child: CustomTapExamItem(
             onTap: () {
               context.read<ExamsViewModel>().doIntent(SelectExamEvent(exam));
-              context.goNamed(Routes.examDetailsName);
+              context.goNamed(Routes.examDetailsName,);
             },
             title: exams[index].title,
             duration: exams[index].duration,

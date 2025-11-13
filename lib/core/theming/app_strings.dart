@@ -123,6 +123,7 @@ class AppStrings {
   static const String minutes ="Minutes";
   static const String question ="Questions";
   static const String instructions ="Instructions";
+  static const String textdetails ="Lorem ipsum dolor sit amet consectetur.";
   
 
   // ============= GENERAL =============

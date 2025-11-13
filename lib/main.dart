@@ -1,5 +1,4 @@
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_model.dart';
-import 'package:exams_app/features/exam_tab/presentation/views/widgets/exam_tap_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
