@@ -53,7 +53,7 @@ class _LoginScreenBody extends StatelessWidget {
     } else if (loginState.data != null) {
       Navigator.of(context, rootNavigator: true).pop();
       GoRouter.of(context).pushReplacement(
-                AppRouter.router.namedLocation(Routes.homeName),
+                AppRouter.router.namedLocation(Routes.examName),
               );
     }
   }

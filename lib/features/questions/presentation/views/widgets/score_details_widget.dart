@@ -1,4 +1,3 @@
-// --- Helper widget for the Text Details ---
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';

@@ -31,7 +31,7 @@ class Routes {
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.examPath,
+    initialLocation: Routes.loginPath,
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
@@ -80,5 +80,5 @@ class AppRouter {
       ),
     ],
   );
-  
+
 }

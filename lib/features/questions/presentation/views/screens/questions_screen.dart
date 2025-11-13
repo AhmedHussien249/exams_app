@@ -1,27 +1,17 @@
+import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/features/questions/presentation/view_model/questions_view_model.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/questions_screen_body.dart';
 import 'package:flutter/material.dart';
-
-enum QuestionType { singleChoice, multiChoice }
-
-class Question {
-  final String id;
-  final String questionText;
-  final List<String> options;
-  final QuestionType type;
-
-  Question({
-    required this.id,
-    required this.questionText,
-    required this.options,
-    required this.type,
-  });
-}
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class QuestionsScreen extends StatelessWidget {
   const QuestionsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const QuestionsScreenBody();
+    return BlocProvider(
+      create: (context) => getIt<QuestionsViewModel>(),
+      child: const QuestionsScreenBody(),
+    );
   }
 }

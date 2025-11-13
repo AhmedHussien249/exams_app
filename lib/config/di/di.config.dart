@@ -38,6 +38,19 @@ import '../../features/login/domain/repos/login_repo_contract.dart' as _i909;
 import '../../features/login/domain/usecases/login_usecase.dart' as _i420;
 import '../../features/login/presentation/view_model/login_viewmodel.dart'
     as _i421;
+import '../../features/questions/api/api_client/questions_api_client.dart'
+    as _i849;
+import '../../features/questions/api/data_source/questions_remote_datasource_impl.dart'
+    as _i709;
+import '../../features/questions/data/data_source/questions_remote_datasource_contract.dart'
+    as _i970;
+import '../../features/questions/data/repo/questions_repo_impl.dart' as _i92;
+import '../../features/questions/domain/repo/questions_repo_contract.dart'
+    as _i46;
+import '../../features/questions/domain/use_case/get_questions_use_case.dart'
+    as _i1061;
+import '../../features/questions/presentation/view_model/questions_view_model.dart'
+    as _i912;
 import '../../features/sign_up/api/api_client/sign_up_api_client.dart' as _i523;
 import '../../features/sign_up/api/data_source/sign_up_remote_datasource_impl.dart'
     as _i45;
@@ -73,11 +86,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i427.LoginApiClient>(
       () => _i427.LoginApiClient(gh<_i361.Dio>()),
     );
+    gh.factory<_i849.QuestionsApiClient>(
+      () => _i849.QuestionsApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i523.SignUpApiClient>(
       () => _i523.SignUpApiClient(gh<_i361.Dio>()),
     );
     gh.factory<_i447.ForgetPasswordRemoteDataSourceContract>(
       () => _i742.ForgetPasswordRemoteDatasourceImple(gh<_i421.ApiClient>()),
+    );
+    gh.factory<_i970.QuestionsRemoteDataSourceContract>(
+      () => _i709.QuestionsRemoteDataSourceImpl(gh<_i849.QuestionsApiClient>()),
+    );
+    gh.factory<_i46.QuestionsRepoContract>(
+      () => _i92.QuestionsRepoImpl(
+        gh<_i970.QuestionsRemoteDataSourceContract>(),
+        gh<_i59.AppPreferences>(),
+      ),
     );
     gh.factory<_i880.ForgetPasswordRepoContract>(
       () => _i880.ForgetPasswordRepoImple(
@@ -95,6 +120,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i416.ForgetPasswordViewModel>(
       () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
+    );
+    gh.factory<_i1061.GetQuestionsUseCase>(
+      () => _i1061.GetQuestionsUseCase(gh<_i46.QuestionsRepoContract>()),
+    );
+    gh.factory<_i912.QuestionsViewModel>(
+      () => _i912.QuestionsViewModel(gh<_i1061.GetQuestionsUseCase>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(

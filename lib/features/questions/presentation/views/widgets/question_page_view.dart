@@ -1,11 +1,10 @@
-
-import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
+import 'package:exams_app/features/questions/domain/entities/question_entity.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/question_widget.dart';
 import 'package:flutter/material.dart';
 
 class QuestionPageView extends StatelessWidget {
   final PageController pageController;
-  final List<Question> questions;
+  final List<QuestionEntity> questions;
   final Map<String, dynamic> userAnswers;
   final Function(String, dynamic) onAnswerSelected;
 
@@ -23,14 +22,17 @@ class QuestionPageView extends StatelessWidget {
       child: PageView.builder(
         controller: pageController,
         itemCount: questions.length,
-        physics: const NeverScrollableScrollPhysics(), 
+        physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
           final question = questions[index];
+
+          final selectedKey = userAnswers[question.id];
+
           return QuestionWidget(
             question: question,
-            selectedAnswer: userAnswers[question.id],
-            onAnswerSelected: (answer) {
-              onAnswerSelected(question.id, answer);
+            selectedAnswerKey: selectedKey,
+            onAnswerSelected: (answerIndex) {
+              onAnswerSelected(question.id, answerIndex);
             },
           );
         },

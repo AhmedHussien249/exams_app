@@ -1,6 +1,5 @@
 
 
-// --- Custom Painter for the Score Circle ---
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -46,10 +45,10 @@ class ScoreCirclePainter extends CustomPainter {
     final double correctSweep = 2 * pi * (scorePercentage / 100);
     final double incorrectSweep = 2 * pi * ((100 - scorePercentage) / 100);
 
-    
+
     canvas.drawCircle(center, radius, trackPaint);
 
-    
+
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       startAngle,
@@ -58,7 +57,7 @@ class ScoreCirclePainter extends CustomPainter {
       correctPaint,
     );
 
-    
+
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       startAngle + correctSweep,

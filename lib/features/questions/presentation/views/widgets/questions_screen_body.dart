@@ -1,15 +1,16 @@
-import 'dart:async';
-
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
-import 'package:exams_app/core/theming/app_strings.dart';
-import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
+import 'package:exams_app/features/questions/domain/entities/question_data_entity.dart';
+import 'package:exams_app/features/questions/presentation/view_model/questions_events.dart';
+import 'package:exams_app/features/questions/presentation/view_model/questions_states.dart';
+import 'package:exams_app/features/questions/presentation/view_model/questions_view_model.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/question_page_view.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/question_progress_indicator.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/questions_app_bar.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/questions_navigation_button.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/time_out_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,160 +22,37 @@ class QuestionsScreenBody extends StatefulWidget {
 }
 
 class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
-  Timer? _timer;
-  final PageController pageController = PageController();
-
-  bool isLoading = true;
-  List<Question> questions = [];
-  int currentPage = 0;
-  Map<String, dynamic> userAnswers = {};
-  int timeLeftInSeconds = 0;
-  String timerText = "";
+  late final QuestionsViewModel _viewModel;
+  final String _examId = "6700707030a3c3c1944a9c5d";
 
   @override
   void initState() {
     super.initState();
-    pageController.addListener(() {
-      setState(() {
-        currentPage = pageController.page?.round() ?? 0;
-      });
-    });
-    loadExam();
+    _viewModel = context.read<QuestionsViewModel>();
+    _viewModel.doIntent(LoadExamEvent(_examId));
   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    pageController.dispose();
-    super.dispose();
-  }
-
-  void loadExam() {
-    setState(() {
-      isLoading = true;
-    });
-
-    final mockQuestions = [
-      Question(
-        id: "q1",
-        questionText: AppStrings.selectTheCorrectlysentence,
-        options: [
-          "It's going to rain today.",
-          "Its going to rain today.",
-          "Its' going to rain today.",
-          "It s going to rain today.",
-        ],
-        type: QuestionType.singleChoice,
-      ),
-      Question(
-        id: "q2",
-        questionText:
-            "Which of the following are planets? (Select all that apply)",
-        options: ["Earth", "Moon", "Mars", "Sun"],
-        type: QuestionType.multiChoice,
-      ),
-      Question(
-        id: "q3",
-        questionText: "What is 2 + 2?",
-        options: ["3", "4", "5", "6"],
-        type: QuestionType.singleChoice,
-      ),
-    ];
-
-    const examDurationInMinutes = 25;
-    final totalSeconds = examDurationInMinutes * 60;
-
-    setState(() {
-      isLoading = false;
-      questions = mockQuestions;
-      timeLeftInSeconds = totalSeconds;
-      timerText = _formatTime(totalSeconds);
-    });
-    _startTimer();
-  }
-
-  void _startTimer() {
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (timeLeftInSeconds > 0) {
-        setState(() {
-          timeLeftInSeconds = timeLeftInSeconds - 1;
-          timerText = _formatTime(timeLeftInSeconds);
-        });
-      } else {
-        _timer?.cancel();
-        _showTimeoutDialog(context);
-      }
-    });
-  }
-
-  String _formatTime(int seconds) {
-    final min = (seconds / 60).floor().toString().padLeft(2, '0');
-    final sec = (seconds % 60).toString().padLeft(2, '0');
-    return "$min:$sec";
-  }
-
-  void answerQuestion(String questionId, dynamic answer) {
-    final question = questions.firstWhere((q) => q.id == questionId);
-
-    setState(() {
-      if (question.type == QuestionType.singleChoice) {
-        userAnswers[questionId] = answer;
-      } else if (question.type == QuestionType.multiChoice) {
-        final currentList = List<int>.from(userAnswers[questionId] ?? []);
-        final optionIndex = answer as int;
-        if (currentList.contains(optionIndex)) {
-          currentList.remove(optionIndex);
-        } else {
-          currentList.add(optionIndex);
-        }
-        userAnswers[questionId] = currentList;
-      }
-    });
-  }
-
-  void nextPage() {
-    if (currentPage < questions.length - 1) {
-      pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeIn,
-      );
-    }
-  }
-
-  void prevPage() {
-    if (currentPage > 0) {
-      pageController.previousPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeIn,
-      );
-    }
-  }
-
-  void submitExam() {
-    _timer?.cancel();
-    final int correctAnswers = 18;
-    final int incorrectAnswers = 2;
-    final int scorePercentage = 80;
+  void _navigateToScore(QuestionsResult result) {
+    if (!mounted) return;
 
     context.pushNamed(
       Routes.examScoreName,
       extra: <String, dynamic>{
-        'scorePercentage': scorePercentage,
-        'correctAnswers': correctAnswers,
-        'incorrectAnswers': incorrectAnswers,
+        'scorePercentage': result.scorePercentage,
+        'correctAnswers': result.correctAnswers,
+        'incorrectAnswers': result.incorrectAnswers,
       },
     );
   }
 
-  void _showTimeoutDialog(BuildContext context) {
+  void _showTimeoutDialog(BuildContext context, QuestionsResult result) {
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => TimeoutDialog(
         onViewScore: () {
           Navigator.of(dialogContext).pop();
-          submitExam();
+          _navigateToScore(result);
         },
       ),
     );
@@ -182,51 +60,104 @@ class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return BlocConsumer<QuestionsViewModel, QuestionsStates>(
+      listenWhen: (previous, current) {
+        return previous.submitState != current.submitState &&
+            current.submitState?.data != null;
+      },
+      listener: (context, state) {
+        final result = state.submitState!.data;
+        if (result != null) {
+          if (state.timeLeftInSeconds <= 0) {
+            _showTimeoutDialog(context, result);
+          } else {
+            _navigateToScore(result);
+          }
+        }
+      },
+      builder: (context, state) {
+        final viewModel = context.read<QuestionsViewModel>();
 
-      appBar: QuestionsAppBar(
-        timerText: timerText,
-        timeLeftInSeconds: timeLeftInSeconds,
-      ),
-      body: isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: Column(
-                children: [
-                  verticalSpace(16),
-
-                  QuestionProgressIndicator(
-                    currentPage: currentPage,
-                    totalQuestions: questions.length,
-                  ),
-                  verticalSpace(24),
-
-                  QuestionPageView(
-                    pageController: pageController,
-                    questions: questions,
-                    userAnswers: userAnswers,
-                    onAnswerSelected: answerQuestion,
-                  ),
-                  verticalSpace(24),
-
-                  QuestionsNavigationButtons(
-                    currentPage: currentPage,
-                    totalQuestions: questions.length,
-                    onPrevPage: prevPage,
-                    onNextOrSubmit: () {
-                      if (currentPage == questions.length - 1) {
-                        submitExam();
-                      } else {
-                        nextPage();
-                      }
-                    },
-                  ),
-                  verticalSpace(32),
-                ],
-              ),
-            ),
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: QuestionsAppBar(
+            timerText: state.timerText,
+            timeLeftInSeconds: state.timeLeftInSeconds,
+          ),
+          body: _buildBodyContent(context, state, viewModel),
+        );
+      },
     );
+  }
+
+  Widget _buildBodyContent(
+    BuildContext context,
+    QuestionsStates state,
+    QuestionsViewModel viewModel,
+  ) {
+    if (state.examState?.isLoading == true) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (state.examState?.errorMessage != null) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text("Error: ${state.examState!.errorMessage}"),
+            verticalSpace(16),
+            ElevatedButton(
+              onPressed: () => viewModel.doIntent(LoadExamEvent(_examId)),
+              child: const Text("Try Again"),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (state.examState?.data != null) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Column(
+          children: [
+            verticalSpace(16),
+            QuestionProgressIndicator(
+              currentPage: state.currentPage,
+              totalQuestions: state.questions.length,
+            ),
+            verticalSpace(24),
+            QuestionPageView(
+              pageController: viewModel.pageController,
+              questions: state.questions,
+              userAnswers: state.userAnswers,
+              onAnswerSelected: (questionId, answerIndex) {
+                viewModel.doIntent(
+                  AnswerQuestionEvent(
+                    questionId: questionId,
+                    answerIndex: answerIndex,
+                  ),
+                );
+              },
+            ),
+            verticalSpace(24),
+            QuestionsNavigationButtons(
+              currentPage: state.currentPage,
+              totalQuestions: state.questions.length,
+              onPrevPage: () => viewModel.doIntent(PrevPageEvent()),
+              onNextOrSubmit: () {
+                if (state.isLastPage) {
+                  viewModel.doIntent(SubmitExamEvent());
+                } else {
+                  viewModel.doIntent(NextPageEvent());
+                }
+              },
+            ),
+            verticalSpace(32),
+          ],
+        ),
+      );
+    }
+
+    return const Center(child: Text("Initializing..."));
   }
 }

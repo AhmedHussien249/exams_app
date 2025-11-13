@@ -1,4 +1,3 @@
-
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -10,10 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class TimeoutDialog extends StatelessWidget {
   final VoidCallback onViewScore;
 
-  const TimeoutDialog({
-    super.key,
-    required this.onViewScore,
-  });
+  const TimeoutDialog({super.key, required this.onViewScore});
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +19,14 @@ class TimeoutDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           verticalSpace(16),
-          Icon(Icons.hourglass_bottom,
-              color: ColorsManager.mainBlue, size: 60.sp),
+          Icon(
+            Icons.hourglass_bottom,
+            color: ColorsManager.mainBlue,
+            size: 60.sp,
+          ),
           verticalSpace(16),
           Text(
-            "Time out !!", 
+            "Time out !!",
             style: TextStyles.font20Black.copyWith(color: ColorsManager.red),
           ),
           verticalSpace(24),

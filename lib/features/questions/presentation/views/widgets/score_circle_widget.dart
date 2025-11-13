@@ -1,4 +1,3 @@
-// --- Helper widget for the animated circle ---
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/font_weight_helper.dart';
 import 'package:exams_app/core/theming/styles.dart';

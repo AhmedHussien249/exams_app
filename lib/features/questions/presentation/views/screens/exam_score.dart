@@ -1,4 +1,3 @@
-
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -39,10 +38,7 @@ class ExamScoreScreen extends StatelessWidget {
           ),
           onPressed: () => context.pop(),
         ),
-        title: Text(
-          "Exam score", 
-          style: TextStyles.font20Black,
-        ),
+        title: Text("Exam score", style: TextStyles.font20Black),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -50,18 +46,14 @@ class ExamScoreScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             verticalSpace(24),
-            Text(
-              AppStrings.yourScore,
-              style: TextStyles.font18Black,
-            ),
+            Text(AppStrings.yourScore, style: TextStyles.font18Black),
             verticalSpace(32),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                
                 ScoreCircleWidget(scorePercentage: scorePercentage),
                 horizontalSpace(24),
-                
+
                 Expanded(
                   child: ScoreDetailsWidget(
                     correctAnswers: correctAnswers,
@@ -71,7 +63,7 @@ class ExamScoreScreen extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            
+
             AppTextButton(
               buttonText: AppStrings.showResults,
               textStyle: TextStyles.font16White,
@@ -80,7 +72,7 @@ class ExamScoreScreen extends StatelessWidget {
               },
             ),
             verticalSpace(16),
-            
+
             SizedBox(
               height: 50.h,
               child: OutlinedButton(
@@ -109,5 +101,3 @@ class ExamScoreScreen extends StatelessWidget {
     );
   }
 }
-
-
