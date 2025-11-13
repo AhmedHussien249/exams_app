@@ -1,5 +1,6 @@
 class AppStrings {
   static const String appTitle = "Exams App";
+  static const String exams = "Exams";
   static const String cancel = "Cancel";
   static const String ok = "OK";
   static const String retry = "Retry";
@@ -11,7 +12,8 @@ class AppStrings {
   static const String done = "Done";
   static const String defaultLanguageCode = "en";
   static const String apiStatusSuccess = "success";
-  // ============= LOGIN SCREEN =============
+  static const String apiStatusError = "error:";
+  static const String tryagain = "try again";
 
   static const String emailLabel = "Email";
   static const String emailHint = "Enter your email";
@@ -100,6 +102,9 @@ class AppStrings {
   static const String errorServerError = "Server error. Please try again later";
   static const String errorUnknown = "Something went wrong. Please try again";
   static const String errorEmailNotFound = "Email not found";
+  static const String errorUnauthorized = "Unauthorized access"; // Added
+  static const String errorMapping = "Data mapping error"; // Added
+  static const String timeOut = "Time out !!";
 
   // ============= SUCCESS MESSAGES =============
 
@@ -121,10 +126,11 @@ class AppStrings {
   // ============= Exam =============
 
   static const String selectTheCorrectlysentence = "Select the correctly punctuated sentence.";
- 
+
   static const String finish = "Finish";
 
   static const String viewScore = "View score";
+  static const String examScore = "Exam score";
   static const String yourScore = "Your Score";
   static const String correct = "correct";
   static const String incorrect = "Incorrect";
@@ -132,7 +138,11 @@ class AppStrings {
   static const String startAgain = "Start again";
 
   // ============= GENERAL =============
-  
+
+  // ============= QUESTIONS REPO =============
+  static const String noDataFound = "no data found";
+  static const String examDurationNotFound = "Exam duration not found.";
+  static const String noQuestionText = "No question text";
 
 }
 class NavStrings {

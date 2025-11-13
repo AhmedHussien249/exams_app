@@ -179,7 +179,6 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
           correct++;
         }
       }
-      // TODO: Add logic for multi-choice scoring if needed
     }
 
     final total = state.questions.length;

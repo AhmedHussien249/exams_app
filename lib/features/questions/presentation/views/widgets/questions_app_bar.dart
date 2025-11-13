@@ -1,4 +1,5 @@
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final timerColor = timeLeftInSeconds <= 1320
+    final timerColor = timeLeftInSeconds <= 900
         ? ColorsManager.red
         : ColorsManager.green;
 
@@ -32,7 +33,7 @@ class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         onPressed: () => context.pop(),
       ),
-      title: Text("Exam", style: TextStyles.font20Black),
+      title: Text(AppStrings.exams, style: TextStyles.font20Black),
       centerTitle: true,
       actions: [
         Padding(

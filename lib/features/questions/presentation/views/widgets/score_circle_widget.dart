@@ -24,10 +24,9 @@ class ScoreCircleWidget extends StatelessWidget {
               scorePercentage: scorePercentage,
               correctColor: ColorsManager.mainBlue,
               incorrectColor: ColorsManager.red,
-              trackColor: ColorsManager.mainBlue.withOpacity(0.1),
+              trackColor: ColorsManager.mainBlue.withAlpha(25),
             ),
           ),
-
           Text(
             "$scorePercentage%",
             style: TextStyles.font20Black.copyWith(

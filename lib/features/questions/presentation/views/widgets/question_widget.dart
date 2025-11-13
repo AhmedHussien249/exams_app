@@ -68,7 +68,7 @@ class QuestionWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? ColorsManager.mainBlue.withOpacity(0.1)
+              ? ColorsManager.mainBlue.withValues(alpha: 0.1)
               : Colors.grey[100],
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
@@ -117,7 +117,7 @@ class QuestionWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? ColorsManager.mainBlue.withOpacity(0.1)
+              ? ColorsManager.mainBlue.withValues(alpha: 0.1)
               : Colors.grey[100],
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(

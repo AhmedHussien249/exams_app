@@ -1,6 +1,6 @@
 import 'package:exams_app/config/base_response/base_response.dart';
-import 'package:exams_app/core/constants/api_errors_constants';
 import 'package:exams_app/core/storage/app_preferences.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/questions/data/data_source/questions_remote_datasource_contract.dart';
 import 'package:exams_app/features/questions/data/models/questions_response.dart'
     as api;
@@ -21,7 +21,7 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
     final token = _appPreferences.getToken();
     if (token == null || token.isEmpty) {
       return ErrorResponse<QuestionsDataEntity>(
-        errorMessage: ApiErrorsConstants.unauthorizedError,
+        errorMessage: AppStrings.errorUnauthorized, 
       );
     }
 
@@ -45,14 +45,14 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
     try {
       if (data.questions == null || data.questions!.isEmpty) {
         return ErrorResponse<QuestionsDataEntity>(
-          errorMessage: "no data found",
+          errorMessage: AppStrings.noDataFound,
         );
       }
 
       final duration = data.questions!.first.exam?.duration;
       if (duration == null) {
         return ErrorResponse<QuestionsDataEntity>(
-          errorMessage: "Exam duration not found.",
+          errorMessage: AppStrings.examDurationNotFound,
         );
       }
 
@@ -67,7 +67,7 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
       return SuccessResponse<QuestionsDataEntity>(data: entity);
     } catch (e) {
       return ErrorResponse<QuestionsDataEntity>(
-        errorMessage: e.toString(), //"${ApiErrorsConstants.mappingError}: ,
+        errorMessage: "${AppStrings.errorMapping}: $e",
       );
     }
   }
@@ -79,7 +79,8 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
 
     return QuestionEntity(
       id: apiQuestion.id ?? '',
-      questionText: apiQuestion.question ?? 'No question text',
+      questionText:
+          apiQuestion.question ?? AppStrings.noQuestionText,
       options: apiQuestion.answers?.map((a) => a.answer ?? '').toList() ?? [],
       answerKeys:
           apiQuestion.answers?.map((a) => a.key?.name ?? '').toList() ?? [],

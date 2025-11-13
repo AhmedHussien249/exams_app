@@ -26,7 +26,7 @@ class TimeoutDialog extends StatelessWidget {
           ),
           verticalSpace(16),
           Text(
-            "Time out !!",
+            AppStrings.timeOut,
             style: TextStyles.font20Black.copyWith(color: ColorsManager.red),
           ),
           verticalSpace(24),

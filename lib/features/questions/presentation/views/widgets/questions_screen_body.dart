@@ -1,5 +1,6 @@
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/questions/domain/entities/question_data_entity.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_events.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_states.dart';
@@ -108,7 +109,7 @@ class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
             verticalSpace(16),
             ElevatedButton(
               onPressed: () => viewModel.doIntent(LoadExamEvent(_examId)),
-              child: const Text("Try Again"),
+              child: const Text(AppStrings.tryagain),
             ),
           ],
         ),

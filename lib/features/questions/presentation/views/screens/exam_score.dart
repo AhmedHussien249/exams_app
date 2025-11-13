@@ -38,7 +38,7 @@ class ExamScoreScreen extends StatelessWidget {
           ),
           onPressed: () => context.pop(),
         ),
-        title: Text("Exam score", style: TextStyles.font20Black),
+        title: Text(AppStrings.examScore, style: TextStyles.font20Black),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
