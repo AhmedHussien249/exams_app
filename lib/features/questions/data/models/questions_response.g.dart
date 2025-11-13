@@ -28,7 +28,7 @@ Question _$QuestionFromJson(Map<String, dynamic> json) => Question(
       .toList(),
   type: $enumDecodeNullable(_$TypeEnumMap, json['type']),
   correct: $enumDecodeNullable(_$CorrectEnumMap, json['correct']),
-  subject: json['subject'],
+  subject: json['subject'] as String?,
   exam: json['exam'] == null
       ? null
       : Exam.fromJson(json['exam'] as Map<String, dynamic>),
@@ -68,10 +68,10 @@ Map<String, dynamic> _$AnswerToJson(Answer instance) => <String, dynamic>{
 };
 
 Exam _$ExamFromJson(Map<String, dynamic> json) => Exam(
-  id: $enumDecodeNullable(_$IdEnumMap, json['_id']),
-  title: $enumDecodeNullable(_$TitleEnumMap, json['title']),
+  id: json['_id'] as String?,
+  title: json['title'] as String?,
   duration: (json['duration'] as num?)?.toInt(),
-  subject: $enumDecodeNullable(_$SubjectEnumMap, json['subject']),
+  subject: json['subject'] as String?,
   numberOfQuestions: (json['numberOfQuestions'] as num?)?.toInt(),
   active: json['active'] as bool?,
   createdAt: json['createdAt'] == null
@@ -80,21 +80,11 @@ Exam _$ExamFromJson(Map<String, dynamic> json) => Exam(
 );
 
 Map<String, dynamic> _$ExamToJson(Exam instance) => <String, dynamic>{
-  '_id': _$IdEnumMap[instance.id],
-  'title': _$TitleEnumMap[instance.title],
+  '_id': instance.id,
+  'title': instance.title,
   'duration': instance.duration,
-  'subject': _$SubjectEnumMap[instance.subject],
+  'subject': instance.subject,
   'numberOfQuestions': instance.numberOfQuestions,
   'active': instance.active,
   'createdAt': instance.createdAt?.toIso8601String(),
-};
-
-const _$IdEnumMap = {
-  Id.THE_6700707030_A3_C3_C1944_A9_C5_D: '6700707030a3c3c1944a9c5d',
-};
-
-const _$TitleEnumMap = {Title.JAVA_SCRIPT_QUIZ: 'JavaScript Quiz'};
-
-const _$SubjectEnumMap = {
-  Subject.THE_670039_C3728_C92_B7_FDF43506: '670039c3728c92b7fdf43506',
 };

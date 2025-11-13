@@ -1,4 +1,4 @@
-enum QuestionTypeEntity { singleChoice, multiChoice }
+enum QuestionTypeEntity { singleChoice,  }
 
 class QuestionEntity {
   final String id;

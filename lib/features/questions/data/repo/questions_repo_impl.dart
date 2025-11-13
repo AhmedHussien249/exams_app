@@ -1,5 +1,4 @@
 import 'package:exams_app/config/base_response/base_response.dart';
-import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/questions/data/data_source/questions_remote_datasource_contract.dart';
 import 'package:exams_app/features/questions/data/models/questions_response.dart'
@@ -12,23 +11,12 @@ import 'package:injectable/injectable.dart';
 @Injectable(as: QuestionsRepoContract)
 class QuestionsRepoImpl implements QuestionsRepoContract {
   final QuestionsRemoteDataSourceContract _remoteDatasource;
-  final AppPreferences _appPreferences;
 
-  QuestionsRepoImpl(this._remoteDatasource, this._appPreferences);
+  QuestionsRepoImpl(this._remoteDatasource);
 
   @override
   Future<BaseResponse<QuestionsDataEntity>> getQuestions(String examId) async {
-    final token = _appPreferences.getToken();
-    if (token == null || token.isEmpty) {
-      return ErrorResponse<QuestionsDataEntity>(
-        errorMessage: AppStrings.errorUnauthorized, 
-      );
-    }
-
-    final response = await _remoteDatasource.getQuestions(
-      examId: examId,
-      token: token,
-    );
+    final response = await _remoteDatasource.getQuestions(examId: examId);
 
     return switch (response) {
       SuccessResponse<api.QuestionsResponse>() => _mapSuccessResponse(
@@ -73,14 +61,11 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
   }
 
   QuestionEntity _mapApiQuestionToEntity(api.Question apiQuestion) {
-    final type = (apiQuestion.type == api.Type.SINGLE_CHOICE)
-        ? QuestionTypeEntity.singleChoice
-        : QuestionTypeEntity.multiChoice;
+    final type = QuestionTypeEntity.singleChoice;
 
     return QuestionEntity(
       id: apiQuestion.id ?? '',
-      questionText:
-          apiQuestion.question ?? AppStrings.noQuestionText,
+      questionText: apiQuestion.question ?? AppStrings.noQuestionText,
       options: apiQuestion.answers?.map((a) => a.answer ?? '').toList() ?? [],
       answerKeys:
           apiQuestion.answers?.map((a) => a.key?.name ?? '').toList() ?? [],

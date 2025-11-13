@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:exams_app/core/constants/api_errors_constants';
+import 'package:exams_app/core/constants/api_errors_constants.dart';
 
 class ErrorHandler {
   static String handleError(dynamic error) {
@@ -24,7 +24,7 @@ class ErrorHandler {
 
   static String _handleBadResponse(DioException error) {
     final statusCode = error.response?.statusCode;
-    
+
     return switch (statusCode) {
       400 => _extractErrorMessage(error, ApiErrorsConstants.badRequestError),
       401 => ApiErrorsConstants.unauthorizedError,
@@ -40,8 +40,8 @@ class ErrorHandler {
     try {
       final data = error.response?.data;
       if (data is Map<String, dynamic>) {
-        return data['message']?.toString() ?? 
-               data['error']?.toString() ?? 
+        return data['message']?.toString() ??
+               data['error']?.toString() ??
                defaultMessage;
       }
       return defaultMessage;

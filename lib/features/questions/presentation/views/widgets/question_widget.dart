@@ -33,19 +33,12 @@ class QuestionWidget extends StatelessWidget {
               final optionText = question.options[index];
               final optionKey = question.answerKeys[index];
 
-              return question.type == QuestionTypeEntity.singleChoice
-                  ? _buildSingleChoiceOption(
-                      context,
-                      optionText,
-                      optionKey,
-                      index,
-                    )
-                  : _buildMultiChoiceOption(
-                      context,
-                      optionText,
-                      optionKey,
-                      index,
-                    );
+              return _buildSingleChoiceOption(
+                context,
+                optionText,
+                optionKey,
+                index,
+              );
             },
           ),
         ],
@@ -83,57 +76,6 @@ class QuestionWidget extends StatelessWidget {
               groupValue: selectedAnswerKey as String?,
               onChanged: (value) => onAnswerSelected(index),
               activeColor: ColorsManager.mainBlue,
-            ),
-            horizontalSpace(8),
-            Expanded(
-              child: Text(
-                optionText,
-                style: TextStyles.font14GrayLight.copyWith(
-                  color: ColorsManager.textBlack,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMultiChoiceOption(
-    BuildContext context,
-    String optionText,
-    String optionKey,
-    int index,
-  ) {
-    final List<String> currentSelections = List<String>.from(
-      selectedAnswerKey ?? [],
-    );
-    final bool isSelected = currentSelections.contains(optionKey);
-
-    return GestureDetector(
-      onTap: () => onAnswerSelected(index),
-      child: Container(
-        margin: EdgeInsets.only(bottom: 16.h),
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? ColorsManager.mainBlue.withValues(alpha: 0.1)
-              : Colors.grey[100],
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(
-            color: isSelected ? ColorsManager.mainBlue : Colors.transparent,
-            width: 1.5,
-          ),
-        ),
-        child: Row(
-          children: [
-            Checkbox(
-              value: isSelected,
-              onChanged: (value) => onAnswerSelected(index),
-              activeColor: ColorsManager.mainBlue,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4.r),
-              ),
             ),
             horizontalSpace(8),
             Expanded(

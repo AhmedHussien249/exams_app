@@ -22,11 +22,10 @@ class _QuestionsApiClient implements QuestionsApiClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<QuestionsResponse> getQuestions(String token, String examId) async {
+  Future<QuestionsResponse> getQuestions(String examId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'exam': examId};
-    final _headers = <String, dynamic>{r'token': token};
-    _headers.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<QuestionsResponse>(
       Options(method: 'GET', headers: _headers, extra: _extra)

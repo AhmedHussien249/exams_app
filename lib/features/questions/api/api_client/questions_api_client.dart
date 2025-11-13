@@ -1,4 +1,3 @@
-
 import 'package:dio/dio.dart';
 import 'package:exams_app/core/constants/api_constants.dart';
 import 'package:exams_app/features/questions/data/models/questions_response.dart';
@@ -14,8 +13,5 @@ abstract class QuestionsApiClient {
   factory QuestionsApiClient(Dio dio) = _QuestionsApiClient;
 
   @GET(ApiConstants.questions)
-  Future<QuestionsResponse> getQuestions(
-    @Header("token") String token,
-    @Query("exam") String examId,
-  );
+  Future<QuestionsResponse> getQuestions(@Query("exam") String examId);
 }

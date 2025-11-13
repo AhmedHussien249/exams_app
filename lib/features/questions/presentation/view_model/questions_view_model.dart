@@ -4,7 +4,6 @@ import 'dart:developer';
 import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/config/base_state/base_state.dart';
 import 'package:exams_app/features/questions/domain/entities/question_data_entity.dart';
-import 'package:exams_app/features/questions/domain/entities/question_entity.dart';
 import 'package:exams_app/features/questions/domain/use_case/get_questions_use_case.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_events.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_states.dart';
@@ -72,7 +71,7 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
             questions: data.questions,
             timeLeftInSeconds: totalSeconds,
             timerText: _formatTime(totalSeconds),
-            isLastPage: data.questions.length == 1,
+            isLastPage: data.questions.length <= 1,
           ),
         );
         _startTimer();
@@ -106,7 +105,9 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
       );
     } else {
       _timer?.cancel();
-      doIntent(SubmitExamEvent());
+      if (state.submitState == null) {
+        doIntent(SubmitExamEvent());
+      }
     }
   }
 
@@ -147,26 +148,17 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
     );
 
     final selectedKey = question.answerKeys[event.answerIndex];
-
     final newAnswers = Map<String, dynamic>.from(state.userAnswers);
 
-    if (question.type == QuestionTypeEntity.singleChoice) {
-      newAnswers[event.questionId] = selectedKey;
-    } else {
-      final currentList = List<String>.from(newAnswers[event.questionId] ?? []);
-      if (currentList.contains(selectedKey)) {
-        currentList.remove(selectedKey);
-      } else {
-        currentList.add(selectedKey);
-      }
-      newAnswers[event.questionId] = currentList;
-    }
+    newAnswers[event.questionId] = selectedKey;
 
     emit(state.copyWith(userAnswers: newAnswers));
   }
 
   void _submitExam() {
     _timer?.cancel();
+    if (state.submitState != null) return;
+
     log("Submitting Exam. Answers: ${state.userAnswers}", name: "QuestionsVM");
 
     int correct = 0;
@@ -174,10 +166,8 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
       final userAnswerKey = state.userAnswers[question.id];
       if (userAnswerKey == null) continue;
 
-      if (question.type == QuestionTypeEntity.singleChoice) {
-        if (userAnswerKey == question.correctKey) {
-          correct++;
-        }
+      if (userAnswerKey == question.correctKey) {
+        correct++;
       }
     }
 
