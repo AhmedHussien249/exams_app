@@ -40,6 +40,7 @@ class QuestionsNavigationButtons extends StatelessWidget {
               backgroundColor: isFirstPage ? Colors.grey[200] : Colors.white,
               onPressed: isFirstPage ? () {} : onPrevPage,
               borderRadius: 12.r,
+              borderColor: isFirstPage ? Colors.grey : ColorsManager.mainBlue,
             ),
           ),
         ),
