@@ -15,27 +15,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class QuestionsScreenBody extends StatefulWidget {
-  const QuestionsScreenBody({super.key});
-
-  @override
-  State<QuestionsScreenBody> createState() => _QuestionsScreenBodyState();
-}
-
-class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
-  late final QuestionsViewModel _viewModel;
+class QuestionsScreenBody extends StatelessWidget {
   final String _examId = "6700707030a3c3c1944a9c5d";
 
-  @override
-  void initState() {
-    super.initState();
-    _viewModel = context.read<QuestionsViewModel>();
-    _viewModel.doIntent(LoadExamEvent(_examId));
-  }
+  const QuestionsScreenBody({super.key});
 
-  void _navigateToScore(QuestionsResult result) {
-    if (!mounted) return;
-
+  void _navigateToScore(BuildContext context, QuestionsResult result) {
     context.pushReplacementNamed(
       Routes.examScoreName,
       extra: <String, dynamic>{
@@ -53,7 +38,7 @@ class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
       builder: (dialogContext) => TimeoutDialog(
         onViewScore: () {
           Navigator.of(dialogContext).pop();
-          _navigateToScore(result);
+          _navigateToScore(context, result);
         },
       ),
     );
@@ -72,7 +57,7 @@ class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
           if (state.timeLeftInSeconds <= 0) {
             _showTimeoutDialog(context, result);
           } else {
-            _navigateToScore(result);
+            _navigateToScore(context, result);
           }
         }
       },
