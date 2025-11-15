@@ -1,3 +1,4 @@
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -83,7 +84,9 @@ class ExamScoreScreen extends StatelessWidget {
                 ),
                 backgroundColor: Colors.white,
                 borderColor: ColorsManager.mainBlue,
-                onPressed: () {},
+                onPressed: () {
+                  context.pushReplacementNamed(Routes.questionName);
+                },
               ),
             ),
             verticalSpace(32),

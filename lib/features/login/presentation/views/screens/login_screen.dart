@@ -52,9 +52,9 @@ class _LoginScreenBody extends StatelessWidget {
       ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!)));
     } else if (loginState.data != null) {
       Navigator.of(context, rootNavigator: true).pop();
-      GoRouter.of(context).pushReplacement(
-                AppRouter.router.namedLocation(Routes.examName),
-              );
+      GoRouter.of(
+        context,
+      ).pushReplacement(AppRouter.router.namedLocation(Routes.questionName));
     }
   }
 

@@ -36,7 +36,7 @@ class _QuestionsScreenBodyState extends State<QuestionsScreenBody> {
   void _navigateToScore(QuestionsResult result) {
     if (!mounted) return;
 
-    context.pushNamed(
+    context.pushReplacementNamed(
       Routes.examScoreName,
       extra: <String, dynamic>{
         'scorePercentage': result.scorePercentage,

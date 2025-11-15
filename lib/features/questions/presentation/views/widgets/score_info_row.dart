@@ -27,7 +27,8 @@ class ScoreInfoRow extends StatelessWidget {
           style: TextStyles.font16Black.copyWith(
             color: title == AppStrings.incorrect
                 ? ColorsManager.red
-                : ColorsManager.textBlack,
+                : ColorsManager.mainBlue,
+            fontWeight: FontWeightHelper.medium,
           ),
         ),
         horizontalSpace(12),

@@ -21,8 +21,8 @@ class Routes {
   static const String homePath = '/home';
   static const String homeName = 'home';
 
-  static const examPath = '/exam';
-  static const examName = 'exam';
+  static const questionsPath = '/questions';
+  static const questionName = 'questions';
 
   static const String examScorePath = '/exam-score';
   static const String examScoreName = 'exam-score';
@@ -61,8 +61,8 @@ class AppRouter {
 
       /// ====== EXAM SCREEN ======
       GoRoute(
-        path: Routes.examPath,
-        name: Routes.examName,
+        path: Routes.questionsPath,
+        name: Routes.questionName,
         builder: (context, state) => const QuestionsScreen(),
       ),
       GoRoute(
@@ -80,5 +80,4 @@ class AppRouter {
       ),
     ],
   );
-
 }
