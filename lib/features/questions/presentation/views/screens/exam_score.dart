@@ -75,23 +75,15 @@ class ExamScoreScreen extends StatelessWidget {
 
             SizedBox(
               height: 50.h,
-              child: OutlinedButton(
-                onPressed: () {
-                  // TODO: Add navigation to start exam again
-                },
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: ColorsManager.mainBlue, width: 1.5.w),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16.0),
-                  ),
+              child: AppTextButton(
+                buttonText: AppStrings.startAgain,
+                textStyle: TextStyles.font16Black.copyWith(
+                  color: ColorsManager.mainBlue,
+                  fontWeight: FontWeightHelper.medium,
                 ),
-                child: Text(
-                  AppStrings.startAgain,
-                  style: TextStyles.font16White.copyWith(
-                    color: ColorsManager.mainBlue,
-                    fontWeight: FontWeightHelper.medium,
-                  ),
-                ),
+                backgroundColor: Colors.white,
+                borderColor: ColorsManager.mainBlue,
+                onPressed: () {},
               ),
             ),
             verticalSpace(32),
