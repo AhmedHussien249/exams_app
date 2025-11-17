@@ -17,8 +17,8 @@ class ExamsViewModel extends Cubit<ExamsStates> {
       
       case GetAllExamsEvents():
        _getAllExams();
-      case SelectExamEvent():
-       _selectExam(event.exam);
+     
+      
     }
   }
 
@@ -26,11 +26,11 @@ class ExamsViewModel extends Cubit<ExamsStates> {
 
 Future<void>_getAllExams()
 async{
-  String token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MTQyYTA1OGZiMTlhZDk1NWIyNzA3MSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzYyOTI5MTU3fQ.LzmgTw9eOBEKTkBtRxRdU8t2etIiSE7JN3Gi5yHE8SM"; 
+  
   emit(state.copyWith(
     getAllExams: BaseState<List<ExamEntity>>(isLoading: true),
   ));
-  BaseResponse<List<ExamEntity>> response= await _examsUseCase.call(token);
+  BaseResponse<List<ExamEntity>> response= await _examsUseCase.call();
   switch(response)
   {
     
@@ -45,9 +45,6 @@ async{
   }
 
 }
-void _selectExam(ExamEntity exam) {
-    emit(state.copyWith(selectedExam: exam));
-  }
 
 }
  

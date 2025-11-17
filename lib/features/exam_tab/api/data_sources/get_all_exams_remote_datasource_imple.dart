@@ -11,9 +11,9 @@ class GetAllExamsRemoteDataSourceImple implements GetAllExamsRemoteDataSourceCon
   GetAllExamsRemoteDataSourceImple(this._apiClient);
 
   @override
-  Future<BaseResponse<List<Exam>>> getAllExams(String token)async {
+  Future<BaseResponse<List<Exam>>> getAllExams()async {
     try {
-      final response = await _apiClient.getAllExams(token);
+      final response = await _apiClient.getAllExams();
       List<Exam> exams = response.exams ?? [];
   return SuccessResponse(data:  exams);
     }on DioException catch (e) {

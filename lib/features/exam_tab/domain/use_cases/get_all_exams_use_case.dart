@@ -6,6 +6,6 @@ import 'package:injectable/injectable.dart';
 class GetAllExamsUseCase {
   final GetAllExamsRepoContract _repo;
   GetAllExamsUseCase(this._repo);
-  Future<BaseResponse<List<ExamEntity>>> call(String token) => _repo.getAllExams(token);
+  Future<BaseResponse<List<ExamEntity>>> call() => _repo.getAllExams();
 
 }

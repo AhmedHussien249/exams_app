@@ -9,8 +9,8 @@ class GetAllExamsRepoImple implements GetAllExamsRepoContract {
   final GetAllExamsRemoteDataSourceContract _dataSource;
    GetAllExamsRepoImple(this._dataSource);
   @override
-  Future<BaseResponse< List<ExamEntity>>> getAllExams(String token) async{
-   BaseResponse<List<Exam>> response= await _dataSource.getAllExams(token);
+  Future<BaseResponse< List<ExamEntity>>> getAllExams() async{
+   BaseResponse<List<Exam>> response= await _dataSource.getAllExams();
 switch(response) {
   case SuccessResponse<List<Exam>>():
    List<Exam>examsDtos=response.data;

@@ -13,5 +13,5 @@ abstract class ApiClient {
   @factoryMethod
   factory ApiClient(Dio dio) = _ApiClient;
   @GET(ApiConstants.getAllExams)
-  Future<ExamResponse> getAllExams(@Header("token") String token);
+  Future<ExamResponse> getAllExams();
 }

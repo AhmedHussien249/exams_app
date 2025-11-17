@@ -54,7 +54,7 @@ class _LoginScreenBody extends StatelessWidget {
       Navigator.of(context, rootNavigator: true).pop();
       GoRouter.of(
         context,
-      ).pushReplacement(AppRouter.router.namedLocation(Routes.homeName));
+      ).pushReplacement(AppRouter.router.namedLocation(Routes.examTapName));
     }
   }
 
@@ -106,6 +106,7 @@ class _LoginScreenBody extends StatelessWidget {
 
                       onPressed: () {
                         viewModel.doIntent(ValidateAndSubmit());
+                        
                       },
                     ),
                     verticalSpace(16),

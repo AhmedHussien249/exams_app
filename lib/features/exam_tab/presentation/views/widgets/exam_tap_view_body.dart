@@ -1,5 +1,4 @@
 import 'package:exams_app/core/helpers/spacing.dart';
-import 'package:exams_app/features/exam_tab/presentation/view_model/exams_events.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_states.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_model.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_app_bar.dart';
@@ -14,8 +13,7 @@ class ExamTapViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final vm=context.read<ExamsViewModel>();
-    vm.doIntent(GetAllExamsEvents());
+
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.0.h),
@@ -23,7 +21,7 @@ class ExamTapViewBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             verticalSpace(20.h),
-            CustomAppBarr(title: "language"),
+            CustomAppBarr(title: ""),
             verticalSpace(40.h),
             CustomTitle(title: "English"),
             verticalSpace(24.h),
