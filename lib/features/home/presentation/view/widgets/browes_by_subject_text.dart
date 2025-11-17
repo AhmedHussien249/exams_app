@@ -1,3 +1,4 @@
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 
@@ -6,6 +7,6 @@ class TextBrowseBySubject extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text("Browse by subject", style: TextStyles.font18Black);
+    return Text(HomeStrings.browseBySubject, style: TextStyles.font18Black);
   }
 }

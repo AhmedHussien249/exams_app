@@ -127,4 +127,5 @@ class HomeStrings {
   static const String result = 'Result';
   static const String profile = 'Profile';
   static const String logo = 'Survey';
+  static const String browseBySubject = '"Browse by subject"';
 }

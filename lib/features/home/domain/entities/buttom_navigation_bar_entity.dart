@@ -1,3 +1,4 @@
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -16,16 +17,16 @@ List<ButtomNavigationBarEntity> get ButtonNavigationBarItems => [
   ButtomNavigationBarEntity(
     inActiveIcon: Icons.home,
     activeIcon: Icons.home,
-    name: 'Exploer',
+    name: HomeStrings.explore,
   ),
   ButtomNavigationBarEntity(
     inActiveIcon: Icons.assignment_outlined,
     activeIcon: Icons.assignment_outlined,
-    name: 'Result',
+    name:  HomeStrings.result,
   ),
   ButtomNavigationBarEntity(
     inActiveIcon: Icons.person_outline,
     activeIcon: Icons.person_outline,
-    name: 'Profile',
+    name: HomeStrings.profile,
   ),
 ];

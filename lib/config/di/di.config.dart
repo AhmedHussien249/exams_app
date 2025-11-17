@@ -14,6 +14,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../core/interceptors/auth_interceptors.dart' as _i41;
 import '../../core/storage/app_preferences.dart' as _i59;
 import '../../features/forget_password/api/api_client/api_client.dart' as _i421;
 import '../../features/forget_password/api/data_sources/forget_password_remot_datasource_imple.dart'
@@ -75,10 +76,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => preferencesModule.prefs,
       preResolve: true,
     );
-    gh.singleton<_i361.Dio>(() => dioModule.dio);
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
+    gh.factory<_i41.AuthInterceptor>(
+      () => _i41.AuthInterceptor(gh<_i59.AppPreferences>()),
+    );
+    gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i41.AuthInterceptor>()));
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i970.ApiClient>(() => _i970.ApiClient(gh<_i361.Dio>()));
     gh.factory<_i427.LoginApiClient>(
@@ -132,10 +136,7 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i77.HomeViewModel>(
-      () => _i77.HomeViewModel(
-        gh<_i353.HomeUseCase>(),
-        gh<_i59.AppPreferences>(),
-      ),
+      () => _i77.HomeViewModel(gh<_i353.HomeUseCase>()),
     );
     gh.factory<_i743.SignUpUseCase>(
       () => _i743.SignUpUseCase(gh<_i208.SignUpRepoContract>()),

@@ -8,14 +8,8 @@ class HomeUseCase {
   final HomeRepoContract _homeRepoContract;
 
   HomeUseCase(this._homeRepoContract);
-  Future<BaseResponse<List<SubjectEntity>>> callAllsubjects(String token) {
-    return _homeRepoContract.getAllSubjects(token);
+  Future<BaseResponse<List<SubjectEntity>>> callAllsubjects() {
+    return _homeRepoContract.getAllSubjects();
   }
 
-  Future<BaseResponse<SubjectEntity>> callSinglesubject(
-    String id,
-    String token,
-  ) {
-    return _homeRepoContract.getSingleSubject(id, token);
-  }
 }

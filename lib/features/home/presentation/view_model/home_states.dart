@@ -3,8 +3,8 @@ import 'package:exams_app/features/home/domain/entities/subject_entity.dart';
 
 class HomeStates {
   BaseState<List<SubjectEntity>>? getAllSubjectstats;
-  BaseState<SubjectEntity>? getSingelSubjectstats;
-  HomeStates({this.getAllSubjectstats, this.getSingelSubjectstats});
+  
+  HomeStates({this.getAllSubjectstats,});
 
   HomeStates copyWith({
     BaseState<List<SubjectEntity>>? getAllSubjectstats,
@@ -12,8 +12,6 @@ class HomeStates {
   }) {
     return HomeStates(
       getAllSubjectstats: getAllSubjectstats ?? this.getAllSubjectstats,
-      getSingelSubjectstats:
-          getSingelSubjectstats ?? this.getSingelSubjectstats,
     );
   }
 }
