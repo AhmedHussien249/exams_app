@@ -119,9 +119,8 @@ class AppStrings {
   static const String loadingResettingPassword = "Resetting password...";
 
   // ============= GENERAL =============
-  
-
 }
+
 class NavStrings {
   static const String explore = 'Explore';
   static const String result = 'Result';

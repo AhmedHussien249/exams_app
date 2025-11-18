@@ -7,31 +7,32 @@ import 'package:exams_app/features/forget_password/data/models/forget_password/f
 import 'package:exams_app/features/forget_password/data/models/reset_password/reset_password_request.dart';
 import 'package:exams_app/features/forget_password/data/models/verify_reset_code/verify_reset_code_request.dart';
 import 'package:injectable/injectable.dart';
+
 @injectable
 class ForgetPasswordUseCase {
-final ForgetPasswordRepoContract _forgetPasswordRepoContract;
-
+  final ForgetPasswordRepoContract _forgetPasswordRepoContract;
 
   ForgetPasswordUseCase(this._forgetPasswordRepoContract);
-Future<BaseResponse<ForgetPasswordEntity>>callForgetPassword(String email)
-{
+  Future<BaseResponse<ForgetPasswordEntity>> callForgetPassword(String email) {
     final request = ForgetPasswordRequest(email: email);
     return _forgetPasswordRepoContract.forgetPassword(request);
-}
-Future<BaseResponse<ResetPasswordEntity>>callResetPassword(String email,String newPassword)
-  {
-    final request = ResetPasswordRequest(email: email, newPassword: newPassword);
+  }
+
+  Future<BaseResponse<ResetPasswordEntity>> callResetPassword(
+    String email,
+    String newPassword,
+  ) {
+    final request = ResetPasswordRequest(
+      email: email,
+      newPassword: newPassword,
+    );
     return _forgetPasswordRepoContract.resetPassword(request);
-
-
   }
-  Future<BaseResponse<VerifyResetCodeEntity>>callVerifyResetCode(String resetCode)
-  {
-    final request= VerifyResetCodeRequest(resetCode: resetCode);
-    return _forgetPasswordRepoContract.verifyResetCode(request);
 
+  Future<BaseResponse<VerifyResetCodeEntity>> callVerifyResetCode(
+    String resetCode,
+  ) {
+    final request = VerifyResetCodeRequest(resetCode: resetCode);
+    return _forgetPasswordRepoContract.verifyResetCode(request);
   }
 }
-
-
-   

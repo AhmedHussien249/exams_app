@@ -13,4 +13,3 @@ class ExploreScreen extends StatelessWidget {
     );
   }
 }
-

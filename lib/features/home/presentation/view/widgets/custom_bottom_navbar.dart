@@ -32,7 +32,7 @@ class CustomBottomNavBar extends StatelessWidget {
           NavItem(
             icon: Icons.home,
             activeIcon: Icons.home,
-            label:NavStrings.explore,
+            label: NavStrings.explore,
             isActive: currentIndex == 0,
             onTap: () => onTap(0),
           ),

@@ -4,8 +4,8 @@ import 'package:exams_app/features/subject_tab/domain/repositories/exam_reposito
 class GetExamByIdUsecase {
   ExamRepository examRepository;
   GetExamByIdUsecase(this.examRepository);
-  
-  Future<ExamEntity> invoke(String id) {  
-    return examRepository.getExamById(id); 
+
+  Future<ExamEntity> invoke(String id) {
+    return examRepository.getExamById(id);
   }
 }

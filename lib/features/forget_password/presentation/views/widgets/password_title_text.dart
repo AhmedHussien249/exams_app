@@ -7,9 +7,6 @@ class PasswordTitleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-                  AppStrings.forgetPasswordTitle,
-                  style: TextStyles.font18Black,
-                );
+    return Text(AppStrings.forgetPasswordTitle, style: TextStyles.font18Black);
   }
 }

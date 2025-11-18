@@ -7,9 +7,7 @@ class ApiConstants {
   static const String forgetPassword = "auth/forgotPassword";
   static const String verifyResetCode = "auth/verifyResetCode";
   static const String resetPassword = "auth/resetPassword";
-
-
-
-  
-  
+  static const String exams = "exams";
+  static const String examById = "exams/{id}";
+  static const String examsBySubject = "exams/subject/{subject}";
 }

@@ -6,10 +6,7 @@ import 'package:exams_app/core/theming/app_strings.dart';
 class ContinueButton extends StatelessWidget {
   final VoidCallback onPressed;
 
-  const ContinueButton({
-    super.key,
-    required this.onPressed,
-  });
+  const ContinueButton({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
