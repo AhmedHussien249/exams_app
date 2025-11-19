@@ -142,7 +142,7 @@ class ExamsViewModel extends Cubit<ExamsStates> {
         duration: event.duration,
         numberOfQuestions: event.numberOfQuestions,
         isActive: event.isActive,
-        createdAt: DateTime.now(), date:DateTime.now(),
+         date:DateTime.now(),
       );
 
       emit(state.copyWith(
@@ -213,7 +213,7 @@ class ExamsViewModel extends Cubit<ExamsStates> {
         duration: 120,
         numberOfQuestions: 10,
         isActive: true,
-        createdAt: DateTime.now(), date: DateTime.now(),
+         date: DateTime.now(),
       );
 
       emit(state.copyWith(
@@ -247,7 +247,7 @@ class ExamsViewModel extends Cubit<ExamsStates> {
           duration: 90,
           numberOfQuestions: 8,
           isActive: true,
-          createdAt: DateTime.now(), date:DateTime.now(),
+           date:DateTime.now(),
         ),
       ];
 

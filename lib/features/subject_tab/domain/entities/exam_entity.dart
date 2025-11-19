@@ -1,4 +1,4 @@
-import 'package:exams_app/features/subject_tab/api/model/response/exam_response.dart';
+import 'package:exams_app/features/subject_tab/api/model/exam_dto.dart';
 
 class ExamEntity {
   final String? id;
@@ -7,7 +7,7 @@ class ExamEntity {
   final String? subject;
   final int? numberOfQuestions;
   final bool? isActive;
-  final DateTime? createdAt;
+  final DateTime? date;
 
   ExamEntity({
     this.id,
@@ -16,20 +16,20 @@ class ExamEntity {
     this.subject,
     this.numberOfQuestions,
     this.isActive,
-    this.createdAt, required DateTime date,
+    required this.date, 
   });
 }
 
 extension ExamEntityToExam on ExamEntity {
-  Exam toExam() {
-    return Exam(
+  ExamDto toDto() {
+    return ExamDto(
       id: id ?? "",
       title: title ?? "",
       duration: duration ?? 0,
       subject: subject ?? "",
       numberOfQuestions: numberOfQuestions ?? 0,
       active: isActive ?? false,
-      createdAt: createdAt ?? DateTime.now(),
+      createdAt: DateTime.now(),
     );
   }
 }

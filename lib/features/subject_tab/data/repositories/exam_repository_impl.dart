@@ -24,4 +24,10 @@ class ExamRepositoryImpl implements ExamRepository {
     // TODO: implement getExamsBySubject
     throw UnimplementedError();
   }
+  
+  @override
+  Future<ExamEntity> addExam(ExamEntity exam) {
+    // TODO: implement addExam
+    throw UnimplementedError();
+  }
 }

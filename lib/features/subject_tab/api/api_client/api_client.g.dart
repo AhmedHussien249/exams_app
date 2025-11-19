@@ -22,16 +22,12 @@ class _ApiClient implements ApiClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<ExamResponse> getAllExams({
-    int page = 1,
-    int limit = 20,
-    required int perPage,
-  }) async {
+  Future<List<ExamResponse>> getAllExams({int page = 1, int limit = 20}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'page': page, r'limit': limit};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ExamResponse>(
+    final _options = _setStreamType<List<ExamResponse>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -41,10 +37,12 @@ class _ApiClient implements ApiClient {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ExamResponse _value;
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<ExamResponse> _value;
     try {
-      _value = ExamResponse.fromJson(_result.data!);
+      _value = _result.data!
+          .map((dynamic i) => ExamResponse.fromJson(i as Map<String, dynamic>))
+          .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -53,12 +51,12 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<Exam> getExamById(String id) async {
+  Future<List<ExamDto>> getExamById(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<Exam>(
+    final _options = _setStreamType<List<ExamDto>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -68,10 +66,12 @@ class _ApiClient implements ApiClient {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late Exam _value;
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<ExamDto> _value;
     try {
-      _value = Exam.fromJson(_result.data!);
+      _value = _result.data!
+          .map((dynamic i) => ExamDto.fromJson(i as Map<String, dynamic>))
+          .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -80,7 +80,7 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<ExamResponse> getExamsBySubject(
+  Future<List<ExamResponse>> getExamsBySubject(
     String subject, {
     int page = 1,
     int limit = 20,
@@ -89,20 +89,22 @@ class _ApiClient implements ApiClient {
     final queryParameters = <String, dynamic>{r'page': page, r'limit': limit};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ExamResponse>(
+    final _options = _setStreamType<List<ExamResponse>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'exams/subject/${subject}',
+            'exams/subject/${subject}/${subject}',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ExamResponse _value;
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<ExamResponse> _value;
     try {
-      _value = ExamResponse.fromJson(_result.data!);
+      _value = _result.data!
+          .map((dynamic i) => ExamResponse.fromJson(i as Map<String, dynamic>))
+          .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -111,13 +113,13 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<Exam> addExam(Exam exam) async {
+  Future<List<ExamDto>> addExam(ExamDto exam) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(exam.toJson());
-    final _options = _setStreamType<Exam>(
+    final _options = _setStreamType<List<ExamDto>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -127,10 +129,12 @@ class _ApiClient implements ApiClient {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late Exam _value;
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<ExamDto> _value;
     try {
-      _value = Exam.fromJson(_result.data!);
+      _value = _result.data!
+          .map((dynamic i) => ExamDto.fromJson(i as Map<String, dynamic>))
+          .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

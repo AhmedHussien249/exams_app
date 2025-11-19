@@ -49,6 +49,19 @@ import '../../features/sign_up/domain/repos/sign_up_repo_contract.dart'
 import '../../features/sign_up/domain/use_cases/sign_up_use_case.dart' as _i743;
 import '../../features/sign_up/presentation/view_model/sign_up_view_model.dart'
     as _i553;
+import '../../features/subject_tab/api/api_client/api_client.dart' as _i268;
+import '../../features/subject_tab/domain/repositories/exam_repository.dart'
+    as _i338;
+import '../../features/subject_tab/domain/use_cases/add_exam_usecase.dart'
+    as _i491;
+import '../../features/subject_tab/domain/use_cases/get_exam_by_id_usecase.dart'
+    as _i781;
+import '../../features/subject_tab/domain/use_cases/get_exam_by_subjects_usecase.dart'
+    as _i541;
+import '../../features/subject_tab/domain/use_cases/get_exam_usecase.dart'
+    as _i361;
+import '../../features/subject_tab/presentation/view_model/exams_view_model.dart'
+    as _i685;
 import '../modules/dio_module.dart' as _i948;
 import '../modules/preferences_module.dart' as _i721;
 
@@ -78,6 +91,24 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i447.ForgetPasswordRemoteDataSourceContract>(
       () => _i742.ForgetPasswordRemoteDatasourceImple(gh<_i421.ApiClient>()),
+    );
+    gh.factory<_i491.AddExamUseCase>(
+      () => _i491.AddExamUseCase(gh<_i338.ExamRepository>()),
+    );
+    gh.factory<_i781.GetExamByIdUsecase>(
+      () => _i781.GetExamByIdUsecase(gh<_i338.ExamRepository>()),
+    );
+    gh.factory<_i541.GetExamBySubjectsUseCase>(
+      () => _i541.GetExamBySubjectsUseCase(gh<_i338.ExamRepository>()),
+    );
+    gh.factory<_i361.GetExamUseCase>(
+      () => _i361.GetExamUseCase(gh<_i338.ExamRepository>()),
+    );
+    gh.factory<_i685.ExamsViewModel>(
+      () => _i685.ExamsViewModel(gh<_i361.GetExamUseCase>()),
+    );
+    gh.lazySingleton<_i268.ApiClient>(
+      () => _i268.ApiClient(gh<_i361.Dio>(), baseUrl: gh<String>()),
     );
     gh.factory<_i880.ForgetPasswordRepoContract>(
       () => _i880.ForgetPasswordRepoImple(
