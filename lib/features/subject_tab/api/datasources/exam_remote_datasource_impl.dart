@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart'; 
 import 'package:exams_app/features/subject_tab/api/api_client/api_client.dart';
 import 'package:exams_app/features/subject_tab/api/api_utils.dart';
 import 'package:exams_app/features/subject_tab/api/model/exam_dto.dart';
@@ -5,8 +6,9 @@ import 'package:exams_app/features/subject_tab/data/datasources/exam_remote_data
 import 'package:exams_app/features/subject_tab/domain/entities/exam_entity.dart';
 import 'package:exams_app/features/subject_tab/domain/result.dart';
 
+@injectable 
 class ExamRemoteDatasourceImpl implements ExamRemoteDatasourceContract {
-  ApiClient apiClient;
+  final ApiClient apiClient; 
   ExamRemoteDatasourceImpl(this.apiClient);
 
   @override

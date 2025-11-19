@@ -50,6 +50,10 @@ import '../../features/sign_up/domain/use_cases/sign_up_use_case.dart' as _i743;
 import '../../features/sign_up/presentation/view_model/sign_up_view_model.dart'
     as _i553;
 import '../../features/subject_tab/api/api_client/api_client.dart' as _i268;
+import '../../features/subject_tab/api/datasources/exam_remote_datasource_impl.dart'
+    as _i586;
+import '../../features/subject_tab/data/repositories/exam_repository_impl.dart'
+    as _i396;
 import '../../features/subject_tab/domain/repositories/exam_repository.dart'
     as _i338;
 import '../../features/subject_tab/domain/use_cases/add_exam_usecase.dart'
@@ -78,6 +82,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => preferencesModule.prefs,
       preResolve: true,
     );
+    gh.factory<_i396.ExamRepositoryImpl>(() => _i396.ExamRepositoryImpl());
     gh.singleton<_i361.Dio>(() => dioModule.dio);
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
@@ -126,6 +131,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i416.ForgetPasswordViewModel>(
       () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
+    );
+    gh.factory<_i586.ExamRemoteDatasourceImpl>(
+      () => _i586.ExamRemoteDatasourceImpl(gh<_i268.ApiClient>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
