@@ -1,9 +1,10 @@
-// lib/features/subject_tab/presentation/view_model/exams_view_model.dart
-
 import 'package:exams_app/config/base_state/base_state.dart';
 import 'package:exams_app/features/subject_tab/domain/entities/exam_entity.dart';
 import 'package:exams_app/features/subject_tab/domain/result.dart';
 import 'package:exams_app/features/subject_tab/domain/use_cases/get_exam_usecase.dart';
+import 'package:exams_app/features/subject_tab/domain/use_cases/add_exam_usecase.dart';
+import 'package:exams_app/features/subject_tab/domain/use_cases/get_exam_by_id_usecase.dart';
+import 'package:exams_app/features/subject_tab/domain/use_cases/get_exam_by_subjects_usecase.dart';
 import 'package:exams_app/features/subject_tab/presentation/view_model/exams_events.dart';
 import 'package:exams_app/features/subject_tab/presentation/view_model/exams_states.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,9 @@ import 'package:injectable/injectable.dart';
 @injectable
 class ExamsViewModel extends Cubit<ExamsStates> {
   final GetExamUseCase _getExamUseCase;
+  final AddExamUseCase _addExamUseCase;
+  final GetExamByIdUsecase _getExamByIdUseCase;
+  final GetExamBySubjectsUseCase _getExamsBySubjectUseCase;
 
   // --- Controllers and Keys ---
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -21,7 +25,12 @@ class ExamsViewModel extends Cubit<ExamsStates> {
   final TextEditingController durationController = TextEditingController();
   final TextEditingController numberOfQuestionsController = TextEditingController();
 
-  ExamsViewModel(this._getExamUseCase) : super(ExamsStates()) {
+  ExamsViewModel(
+    this._getExamUseCase,
+    this._addExamUseCase,
+    this._getExamByIdUseCase,
+    this._getExamsBySubjectUseCase,
+  ) : super(ExamsStates()) {
     doIntent(InitExams());
   }
 
@@ -132,23 +141,21 @@ class ExamsViewModel extends Cubit<ExamsStates> {
     emit(state.copyWith(addExamState: BaseState<ExamEntity>(isLoading: true)));
 
     try {
-      // TODO: استبدلي بالـ AddExamUseCase لما يبقى جاهز
-      await Future.delayed(const Duration(seconds: 2));
-      
       final exam = ExamEntity(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        id: null,
         title: event.title,
         subject: event.subject,
         duration: event.duration,
         numberOfQuestions: event.numberOfQuestions,
-        isActive: event.isActive,
-         date:DateTime.now(),
+        isActive: event.isActive, date: DateTime.now(),
       );
+
+      final result = await _addExamUseCase.invoke(exam);
 
       emit(state.copyWith(
         addExamState: BaseState<ExamEntity>(
           isLoading: false,
-          data: exam,
+          data: result,
         ),
       ));
 
@@ -186,7 +193,6 @@ class ExamsViewModel extends Cubit<ExamsStates> {
             ),
           ));
         case Loading<List<ExamEntity>>():
-          // ممكن نفضل في loading state
           break;
       }
     } catch (e) {
@@ -203,23 +209,12 @@ class ExamsViewModel extends Cubit<ExamsStates> {
     emit(state.copyWith(loadExamByIdState: BaseState<ExamEntity>(isLoading: true)));
 
     try {
-      // TODO: استبدلي بالـ GetExamByIdUseCase لما يبقى جاهز
-      await Future.delayed(const Duration(seconds: 1));
-      
-      final exam = ExamEntity(
-        id: examId,
-        title: 'Exam $examId',
-        subject: 'Mathematics',
-        duration: 120,
-        numberOfQuestions: 10,
-        isActive: true,
-         date: DateTime.now(),
-      );
+      final result = await _getExamByIdUseCase.invoke(examId);
 
       emit(state.copyWith(
         loadExamByIdState: BaseState<ExamEntity>(
           isLoading: false,
-          data: exam,
+          data: result,
         ),
       ));
     } catch (e) {
@@ -236,27 +231,26 @@ class ExamsViewModel extends Cubit<ExamsStates> {
     emit(state.copyWith(loadExamsBySubjectState: BaseState<List<ExamEntity>>(isLoading: true)));
 
     try {
-      // TODO: استبدلي بالـ GetExamsBySubjectUseCase لما يبقى جاهز
-      await Future.delayed(const Duration(seconds: 1));
-      
-      final exams = [
-        ExamEntity(
-          id: '1',
-          title: 'Exam for $subjectId',
-          subject: subjectId,
-          duration: 90,
-          numberOfQuestions: 8,
-          isActive: true,
-           date:DateTime.now(),
-        ),
-      ];
+      final result = await _getExamsBySubjectUseCase.invoke(subjectId);
 
-      emit(state.copyWith(
-        loadExamsBySubjectState: BaseState<List<ExamEntity>>(
-          isLoading: false,
-          data: exams,
-        ),
-      ));
+      switch (result) {
+        case Success<List<ExamEntity>>():
+          emit(state.copyWith(
+            loadExamsBySubjectState: BaseState<List<ExamEntity>>(
+              isLoading: false,
+              data: result.data,
+            ),
+          ));
+        case Failure<List<ExamEntity>>():
+          emit(state.copyWith(
+            loadExamsBySubjectState: BaseState<List<ExamEntity>>(
+              isLoading: false,
+              errorMessage: result.exception.toString(),
+            ),
+          ));
+        case Loading<List<ExamEntity>>():
+          break;
+      }
     } catch (e) {
       emit(state.copyWith(
         loadExamsBySubjectState: BaseState<List<ExamEntity>>(

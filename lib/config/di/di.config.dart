@@ -52,6 +52,8 @@ import '../../features/sign_up/presentation/view_model/sign_up_view_model.dart'
 import '../../features/subject_tab/api/api_client/api_client.dart' as _i268;
 import '../../features/subject_tab/api/datasources/exam_remote_datasource_impl.dart'
     as _i586;
+import '../../features/subject_tab/data/datasources/exam_remote_datasource_contract.dart'
+    as _i557;
 import '../../features/subject_tab/data/repositories/exam_repository_impl.dart'
     as _i396;
 import '../../features/subject_tab/domain/repositories/exam_repository.dart'
@@ -82,10 +84,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => preferencesModule.prefs,
       preResolve: true,
     );
-    gh.factory<_i396.ExamRepositoryImpl>(() => _i396.ExamRepositoryImpl());
     gh.singleton<_i361.Dio>(() => dioModule.dio);
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
+    );
+    gh.factory<_i396.ExamRepositoryImpl>(
+      () => _i396.ExamRepositoryImpl(gh<_i557.ExamRemoteDatasourceContract>()),
     );
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
     gh.factory<_i427.LoginApiClient>(
@@ -109,15 +113,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i361.GetExamUseCase>(
       () => _i361.GetExamUseCase(gh<_i338.ExamRepository>()),
     );
-    gh.factory<_i685.ExamsViewModel>(
-      () => _i685.ExamsViewModel(gh<_i361.GetExamUseCase>()),
-    );
     gh.lazySingleton<_i268.ApiClient>(
       () => _i268.ApiClient(gh<_i361.Dio>(), baseUrl: gh<String>()),
     );
     gh.factory<_i880.ForgetPasswordRepoContract>(
       () => _i880.ForgetPasswordRepoImple(
         gh<_i447.ForgetPasswordRemoteDataSourceContract>(),
+      ),
+    );
+    gh.factory<_i685.ExamsViewModel>(
+      () => _i685.ExamsViewModel(
+        gh<_i361.GetExamUseCase>(),
+        gh<_i491.AddExamUseCase>(),
+        gh<_i781.GetExamByIdUsecase>(),
+        gh<_i541.GetExamBySubjectsUseCase>(),
       ),
     );
     gh.factory<_i334.ForgetPasswordUseCase>(
