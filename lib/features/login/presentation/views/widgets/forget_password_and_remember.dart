@@ -50,7 +50,7 @@ class ForgetPasswordAndRememberRow extends StatelessWidget {
         // Forget Password
         GestureDetector(
           onTap: () {
-            context.pushNamed(Routes.forgetPasswordName);
+            context.pushNamed(Routes.forgetPasswordFlowName);
           },
           child: Text(
             AppStrings.forgetPassword,

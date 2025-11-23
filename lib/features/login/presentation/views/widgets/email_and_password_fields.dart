@@ -1,4 +1,4 @@
-import 'package:exams_app/core/form_validator/form_validator.dart';
+import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
