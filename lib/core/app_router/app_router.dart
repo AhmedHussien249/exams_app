@@ -14,17 +14,16 @@ class Routes {
 
   static const String loginName = 'login';
   static const String signupName = 'signup';
-  static const String forgetPasswordFlowName  = 'forgetPassword';
+  static const String forgetPasswordFlowName = 'forgetPasswordFlow';
+
   static const String homePath = '/home';
   static const String homeName = 'home';
-
-
 }
 
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.loginPath,
+    initialLocation: Routes.loginPath, 
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
@@ -47,8 +46,8 @@ class AppRouter {
         builder: (context, state) => const ForgetPasswordPageView(),
       ),
       GoRoute(
-        path: Routes.homePath,
-        name: Routes.homeName,
+        path: Routes.homePath,    
+        name: Routes.homeName,     
         builder: (context, state) => const HomeScreen(),
       ),
     ],
