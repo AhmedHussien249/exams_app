@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 class QuestionPageView extends StatelessWidget {
   final PageController pageController;
   final List<QuestionEntity> questions;
-  final Map<String, dynamic> userAnswers;
-  final Function(String, dynamic) onAnswerSelected;
+  final Map<String, String?> userAnswers;
+  final Function(String, int) onAnswerSelected;
 
   const QuestionPageView({
     super.key,

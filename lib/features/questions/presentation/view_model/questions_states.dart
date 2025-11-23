@@ -9,7 +9,7 @@ class QuestionsStates {
 
   final List<QuestionEntity> questions;
   final int currentPage;
-  final Map<String, dynamic> userAnswers;
+  final Map<String, String?> userAnswers;
   final int timeLeftInSeconds;
   final String timerText;
   final bool isFirstPage;
@@ -32,7 +32,7 @@ class QuestionsStates {
     BaseState<QuestionsResult>? submitState,
     List<QuestionEntity>? questions,
     int? currentPage,
-    Map<String, dynamic>? userAnswers,
+    Map<String, String?>? userAnswers,
     int? timeLeftInSeconds,
     String? timerText,
     bool? isFirstPage,

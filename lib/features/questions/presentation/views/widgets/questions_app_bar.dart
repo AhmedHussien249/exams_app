@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String timerText;
   final int timeLeftInSeconds;
+  static const int _timerThreshold = 900;
 
   const QuestionsAppBar({
     super.key,
@@ -18,7 +19,7 @@ class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final timerColor = timeLeftInSeconds <= 900
+    final timerColor = timeLeftInSeconds <= _timerThreshold
         ? ColorsManager.red
         : ColorsManager.green;
 

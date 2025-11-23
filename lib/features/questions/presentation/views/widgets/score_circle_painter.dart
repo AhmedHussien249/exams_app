@@ -1,5 +1,3 @@
-
-
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -45,9 +43,7 @@ class ScoreCirclePainter extends CustomPainter {
     final double correctSweep = 2 * pi * (scorePercentage / 100);
     final double incorrectSweep = 2 * pi * ((100 - scorePercentage) / 100);
 
-
     canvas.drawCircle(center, radius, trackPaint);
-
 
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
@@ -56,7 +52,6 @@ class ScoreCirclePainter extends CustomPainter {
       false,
       correctPaint,
     );
-
 
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
@@ -68,7 +63,10 @@ class ScoreCirclePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return true;
+  bool shouldRepaint(covariant ScoreCirclePainter oldDelegate) {
+    return oldDelegate.scorePercentage != scorePercentage ||
+        oldDelegate.correctColor != correctColor ||
+        oldDelegate.incorrectColor != incorrectColor ||
+        oldDelegate.trackColor != trackColor;
   }
 }

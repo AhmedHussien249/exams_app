@@ -148,7 +148,7 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
     );
 
     final selectedKey = question.answerKeys[event.answerIndex];
-    final newAnswers = Map<String, dynamic>.from(state.userAnswers);
+    final newAnswers = Map<String, String?>.from(state.userAnswers);
 
     newAnswers[event.questionId] = selectedKey;
 

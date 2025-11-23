@@ -2,7 +2,6 @@ import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class AppTextButton extends StatelessWidget {
   final double? borderRadius;
   final Color? backgroundColor;
@@ -24,7 +23,8 @@ class AppTextButton extends StatelessWidget {
     this.buttonWidth,
     required this.buttonText,
     required this.textStyle,
-    required this.onPressed, this.borderColor,
+    required this.onPressed,
+    this.borderColor,
   });
 
   @override
@@ -34,7 +34,7 @@ class AppTextButton extends StatelessWidget {
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 16.0),
-            side: const BorderSide(color: ColorsManager.mainBlue),
+            side: BorderSide(color: borderColor ?? Colors.transparent),
           ),
         ),
         backgroundColor: WidgetStatePropertyAll(
@@ -51,10 +51,7 @@ class AppTextButton extends StatelessWidget {
         ),
       ),
       onPressed: onPressed,
-      child: Text(
-        buttonText,
-        style: textStyle,
-      ),
+      child: Text(buttonText, style: textStyle),
     );
   }
 }

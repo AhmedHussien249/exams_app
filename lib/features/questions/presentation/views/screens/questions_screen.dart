@@ -6,15 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class QuestionsScreen extends StatelessWidget {
-  const QuestionsScreen({super.key});
+  final String examId;
+  const QuestionsScreen({super.key, required this.examId});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          getIt<QuestionsViewModel>()
-            ..doIntent(LoadExamEvent("6700707030a3c3c1944a9c5d")),
-      child: const QuestionsScreenBody(),
+          getIt<QuestionsViewModel>()..doIntent(LoadExamEvent(examId)),
+      child: QuestionsScreenBody(examId: examId),
     );
   }
 }

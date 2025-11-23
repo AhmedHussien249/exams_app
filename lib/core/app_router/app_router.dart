@@ -6,6 +6,7 @@ import 'package:exams_app/features/login/presentation/views/screens/login_screen
 import 'package:exams_app/features/questions/presentation/views/screens/exam_score.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 /// ====== Define all routes and route names ======
@@ -21,8 +22,8 @@ class Routes {
   static const String homePath = '/home';
   static const String homeName = 'home';
 
-  static const questionsPath = '/questions';
-  static const questionName = 'questions';
+  static const String questionsPath = '/questions';
+  static const String questionName = 'questions';
 
   static const String examScorePath = '/exam-score';
   static const String examScoreName = 'exam-score';
@@ -63,14 +64,22 @@ class AppRouter {
       GoRoute(
         path: Routes.questionsPath,
         name: Routes.questionName,
-        builder: (context, state) => const QuestionsScreen(),
+        builder: (context, state) {
+          final examId = state.extra as String;
+          return QuestionsScreen(examId: examId);
+        },
       ),
       GoRoute(
         path: Routes.examScorePath,
         name: Routes.examScoreName,
         builder: (context, state) {
           // We get the results passed as 'extra'
-          final results = state.extra as Map<String, dynamic>;
+          final results = state.extra as Map<String, dynamic>?;
+          if (results == null) {
+            return const Scaffold(
+              body: Center(child: Text("No score data provided")),
+            );
+          }
           return ExamScoreScreen(
             scorePercentage: results['scorePercentage'] as int,
             correctAnswers: results['correctAnswers'] as int,

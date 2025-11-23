@@ -104,7 +104,7 @@ class AppStrings {
   static const String errorEmailNotFound = "Email not found";
   static const String errorUnauthorized = "Unauthorized access"; // Added
   static const String errorMapping = "Data mapping error"; // Added
-  static const String timeOut = "Time out !!";
+  static const String timeOut = "Time Out!";
 
   // ============= SUCCESS MESSAGES =============
 
@@ -125,7 +125,8 @@ class AppStrings {
 
   // ============= Exam =============
 
-  static const String selectTheCorrectlysentence = "Select the correctly punctuated sentence.";
+  static const String selectTheCorrectlysentence =
+      "Select the correctly punctuated sentence.";
 
   static const String finish = "Finish";
 
@@ -133,18 +134,18 @@ class AppStrings {
   static const String examScore = "Exam score";
   static const String yourScore = "Your Score";
   static const String correct = "correct";
-  static const String incorrect = "Incorrect";
+  static const String incorrect = "incorrect";
   static const String showResults = "Show results";
   static const String startAgain = "Start again";
 
   // ============= GENERAL =============
 
   // ============= QUESTIONS REPO =============
-  static const String noDataFound = "no data found";
+  static const String noDataFound = "No data found";
   static const String examDurationNotFound = "Exam duration not found.";
   static const String noQuestionText = "No question text";
-
 }
+
 class NavStrings {
   static const String explore = 'Explore';
   static const String result = 'Result';

@@ -54,7 +54,7 @@ class _LoginScreenBody extends StatelessWidget {
       Navigator.of(context, rootNavigator: true).pop();
       GoRouter.of(
         context,
-      ).pushReplacement(AppRouter.router.namedLocation(Routes.questionName));
+      ).pushReplacement(AppRouter.router.namedLocation(Routes.homeName));
     }
   }
 

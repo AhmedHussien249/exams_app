@@ -7,7 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionWidget extends StatelessWidget {
   final QuestionEntity question;
-  final dynamic selectedAnswerKey;
+  final String? selectedAnswerKey;
   final Function(int) onAnswerSelected;
 
   const QuestionWidget({
@@ -73,7 +73,7 @@ class QuestionWidget extends StatelessWidget {
           children: [
             Radio<String>(
               value: optionKey,
-              groupValue: selectedAnswerKey as String?,
+              groupValue: selectedAnswerKey,
               onChanged: (value) => onAnswerSelected(index),
               activeColor: ColorsManager.mainBlue,
             ),

@@ -16,9 +16,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class QuestionsScreenBody extends StatelessWidget {
-  final String _examId = "6700707030a3c3c1944a9c5d";
+  final String examId;
 
-  const QuestionsScreenBody({super.key});
+  const QuestionsScreenBody({super.key, required this.examId});
 
   void _navigateToScore(BuildContext context, QuestionsResult result) {
     context.pushReplacementNamed(
@@ -93,7 +93,7 @@ class QuestionsScreenBody extends StatelessWidget {
             Text("Error: ${state.examState!.errorMessage}"),
             verticalSpace(16),
             ElevatedButton(
-              onPressed: () => viewModel.doIntent(LoadExamEvent(_examId)),
+              onPressed: () => viewModel.doIntent(LoadExamEvent(examId)),
               child: const Text(AppStrings.tryagain),
             ),
           ],
