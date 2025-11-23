@@ -25,6 +25,17 @@ import '../../features/login/domain/repos/login_repo_contract.dart' as _i909;
 import '../../features/login/domain/usecases/login_usecase.dart' as _i420;
 import '../../features/login/presentation/view_model/login_viewmodel.dart'
     as _i421;
+import '../../features/sign_up/api/api_client/sign_up_api_client.dart' as _i523;
+import '../../features/sign_up/api/data_source/sign_up_remote_datasource_impl.dart'
+    as _i45;
+import '../../features/sign_up/data/data_source/sign_up_remote_datasource_contract.dart'
+    as _i588;
+import '../../features/sign_up/data/repos/sign_up_repo_impl.dart' as _i27;
+import '../../features/sign_up/domain/repos/sign_up_repo_contract.dart'
+    as _i208;
+import '../../features/sign_up/domain/use_cases/sign_up_use_case.dart' as _i743;
+import '../../features/sign_up/presentation/view_model/sign_up_view_model.dart'
+    as _i553;
 import '../modules/dio_module.dart' as _i948;
 import '../modules/preferences_module.dart' as _i721;
 
@@ -65,6 +76,23 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i420.LoginUseCase>(),
         gh<_i59.AppPreferences>(),
       ),
+    gh.factory<_i523.SignUpApiClient>(
+      () => _i523.SignUpApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i588.SignUpRemoteDatasourceContract>(
+      () => _i45.SignUpRemoteDatasourceImpl(gh<_i523.SignUpApiClient>()),
+    );
+    gh.factory<_i208.SignUpRepoContract>(
+      () => _i27.SignUpRepoImpl(
+        gh<_i588.SignUpRemoteDatasourceContract>(),
+        gh<_i59.AppPreferences>(),
+      ),
+    );
+    gh.factory<_i743.SignUpUseCase>(
+      () => _i743.SignUpUseCase(gh<_i208.SignUpRepoContract>()),
+    );
+    gh.factory<_i553.SignUpViewModel>(
+      () => _i553.SignUpViewModel(gh<_i743.SignUpUseCase>()),
     );
     return this;
   }
