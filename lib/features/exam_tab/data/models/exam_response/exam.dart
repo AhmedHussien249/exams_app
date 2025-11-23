@@ -28,5 +28,5 @@ class Exam {
 
   Map<String, dynamic> toJson() => _$ExamToJson(this);
    ExamEntity toDomain() =>
-     ExamEntity(title: title!, duration: duration?? 0, numberOfQuestions:numberOfQuestions??0, id: id??"");
+     ExamEntity(title: title??'', duration: duration?? 0, numberOfQuestions:numberOfQuestions??0, id: id??"");
 }

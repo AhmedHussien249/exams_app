@@ -21,9 +21,7 @@ class ExamsViewModel extends Cubit<ExamsStates> {
       
     }
   }
-
-
-
+  
 Future<void>_getAllExams()
 async{
   
@@ -45,6 +43,5 @@ async{
   }
 
 }
-
 }
  

@@ -64,14 +64,14 @@ class CustomTapExamItem extends StatelessWidget {
                         horizontalSpace(16.w),
 
                         Text(
-                          'From: ${formatTimeOnly(getFromTime())}',
+                          '${AppStrings.from} ${formatTimeOnly(getFromTime())}',
                           style: TextStyles.font14GrayLight.copyWith(
                             fontSize: 13.sp,
                           ),
                         ),
                         horizontalSpace(8.w),
                         Text(
-                          'To: ${formatTimeOnly(getToTime(duration))}',
+                          '${AppStrings.to}${formatTimeOnly(getToTime(duration))}',
                           style: TextStyles.font14GrayLight.copyWith(
                             fontSize: 13.sp,
                           ),

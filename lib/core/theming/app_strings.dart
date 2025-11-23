@@ -118,8 +118,8 @@ class AppStrings {
   static const String loadingSendingCode = "Sending code...";
   static const String loadingVerifying = "Verifying...";
   static const String loadingResettingPassword = "Resetting password...";
-  static const String from = "From:7:00";
-  static const String to = "To:8:00";
+  static const String from = "From:";
+  static const String to = "To:";
   static const String minutes ="Minutes";
   static const String question ="Questions";
   static const String instructions ="Instructions";
