@@ -16,6 +16,8 @@ class Routes {
   static const String loginName = 'login';
   static const String signupName = 'signup';
   static const String forgetPasswordName = 'forgetPassword';
+  static const String homePath = '/home';
+  static const String homeName = 'home';
 
 }
 

@@ -1,5 +1,6 @@
 import 'package:exams_app/config/base_state/base_state.dart';
 import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -10,11 +11,12 @@ import 'package:exams_app/features/login/presentation/view_model/login_viewmodel
 import 'package:exams_app/features/login/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/dont_have_account.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/email_and_password_fields.dart';
-import 'package:exams_app/features/login/presentation/views/widgets/forget_password_and_remmber.dart';
+import 'package:exams_app/features/login/presentation/views/widgets/forget_password_and_remember.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/login_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -35,22 +37,33 @@ class _LoginScreenBody extends StatelessWidget {
     BuildContext context,
     BaseState<UserEntity>? loginState,
   ) {
-    if (loginState == null) return;
+    if (loginState == null || !context.mounted) return;
 
     if (loginState.isLoading ?? false) {
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => const Center(child: CircularProgressIndicator()),
+        builder: (context) => Center(
+          child: Semantics(
+            label: 'Loading',
+            child: CircularProgressIndicator(),
+          ),
+        ),
       );
-    } else if (loginState.errorMessage != null) {
-      Navigator.of(context, rootNavigator: true).pop();
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!)));
-    } else if (loginState.data != null) {
-      Navigator.of(context, rootNavigator: true).pop();
-      // TODO: Navigate to home screen
+    } else {
+      if (loginState.errorMessage != null) {
+        if (context.canPop()) {
+          context.pop();
+        }
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!)));
+      } else if (loginState.data != null) {
+        if (context.canPop()) {
+          context.pop();
+        }
+        context.go(Routes.homePath);
+      }
     }
   }
 
