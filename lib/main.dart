@@ -1,11 +1,11 @@
-import 'package:exams_app/config/di/di.dart';
-import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/core/app_router/app_router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await configureDependencies();
+   await configureDependencies();
 
   runApp(const MyApp());
 }
@@ -30,4 +30,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

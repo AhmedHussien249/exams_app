@@ -3,6 +3,7 @@
 import 'dart:developer';
 
 import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
@@ -17,6 +18,7 @@ import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_for
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
@@ -50,7 +52,9 @@ class _SignupScreenView extends StatelessWidget {
 
             if (signUpState?.data != null) {
               log("Sign up successful: ${signUpState?.data?.username}");
-              // TODO: Navigate to home screen
+              GoRouter.of(context).pushReplacement(
+                AppRouter.router.namedLocation(Routes.homeName),
+              );
             }
             final errorMessage = signUpState?.errorMessage;
 
