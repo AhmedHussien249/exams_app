@@ -5,10 +5,10 @@ import 'package:exams_app/features/home/data/models/subject_response/subject.dar
 import 'package:injectable/injectable.dart';
 
 @Injectable(as: HomeRemoteDatasourceContract)
-class HomeRemotDatasourceImpe implements HomeRemoteDatasourceContract {
+class HomeRemoteDatasourceImpe implements HomeRemoteDatasourceContract {
   final ApiClient _ApiClient;
 
-  HomeRemotDatasourceImpe(this._ApiClient);
+  HomeRemoteDatasourceImpe(this._ApiClient);
   @override
   Future<BaseResponse<List<Subject>>> getAllSubjects() async {
     try {

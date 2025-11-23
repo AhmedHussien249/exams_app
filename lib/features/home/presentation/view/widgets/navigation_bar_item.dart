@@ -10,7 +10,7 @@ class NavigationBarItem extends StatelessWidget {
     required this.buttomNavigationBarEntity,
   });
   final bool isSelected;
-  final ButtomNavigationBarEntity buttomNavigationBarEntity;
+  final BottomNavigationBarEntity  buttomNavigationBarEntity;
 
   @override
   Widget build(BuildContext context) {

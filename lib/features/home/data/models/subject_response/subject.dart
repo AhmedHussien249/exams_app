@@ -19,5 +19,5 @@ class Subject {
 
   Map<String, dynamic> toJson() => _$SubjectToJson(this);
   SubjectEntity toDomain() =>
-      SubjectEntity(name: name ?? "", icone: icon ?? "", id: id ?? "");
+      SubjectEntity(name: name ?? "", icon: icon ?? "", id: id ?? "");
 }

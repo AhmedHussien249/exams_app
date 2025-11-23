@@ -18,7 +18,7 @@ class HomeScreenItem extends StatelessWidget {
       color: ColorsManager.textWhite,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
       child: SizedBox(
-        height: 85.h, 
+        height: 90.h, 
         width: double
             .infinity, 
         child: InkWell(

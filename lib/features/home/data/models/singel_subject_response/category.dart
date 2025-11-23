@@ -19,5 +19,5 @@ class Category {
 
   Map<String, dynamic> toJson() => _$CategoryToJson(this);
     toDomain() =>
-      SubjectEntity(id: id ?? "", name: name ?? "", icone: icon ?? "");
+      SubjectEntity(id: id ?? "", name: name ?? "", icon: icon ?? "");
 }

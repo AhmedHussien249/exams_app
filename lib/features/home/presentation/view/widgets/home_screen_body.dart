@@ -3,20 +3,19 @@ import 'package:exams_app/features/home/presentation/view/widgets/browes_by_subj
 import 'package:exams_app/features/home/presentation/view/widgets/custom_search.dart';
 import 'package:exams_app/features/home/presentation/view/widgets/list_view_items_builder.dart';
 import 'package:exams_app/features/home/presentation/view/widgets/logo_text.dart';
-import 'package:exams_app/features/home/presentation/view_model/home_events.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_states.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_view_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 class HomeScreenBody extends StatelessWidget {
   const HomeScreenBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final homeViewModel = context.read<HomeViewModel>();
-    homeViewModel.doIntent(GetAllSubjectsEvent());
+   // final homeViewModel = context.read<HomeViewModel>();
+   // homeViewModel.doIntent(GetAllSubjectsEvent());
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -49,14 +48,14 @@ class HomeScreenBody extends StatelessWidget {
                       ),
                     );
                   } else {
-                    return Skeletonizer(
+                    return  Skeletonizer(
                       child: ListView.builder(
                         itemCount: 6,
                         itemBuilder: (context, index) {
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 16),
                             child: Container(
-                              height: 85,
+                              height: 85.h,
                               decoration: BoxDecoration(
                                 color: Colors.grey.shade300,
                                 borderRadius: BorderRadius.circular(10),

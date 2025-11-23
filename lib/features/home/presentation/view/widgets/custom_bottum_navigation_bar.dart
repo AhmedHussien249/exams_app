@@ -29,7 +29,7 @@ class _CustomButtomNavigationBarState extends State<CustomButtomNavigationBar> {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: ButtonNavigationBarItems.asMap().entries.map((e) {
+        children: BottomNavigationBarItems.asMap().entries.map((e) {
           var index = e.key;
           var entity = e.value;
           return Expanded(

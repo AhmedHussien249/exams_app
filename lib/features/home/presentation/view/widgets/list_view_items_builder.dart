@@ -14,7 +14,7 @@ class ListViewItemsBuilder extends StatelessWidget {
         return Padding(
           padding: EdgeInsets.only(bottom: 16.h),
           child: HomeScreenItem(
-            imagePath: subjects[index].icone,
+            imagePath: subjects[index].icon,
             title:subjects[index].name,
           ),
         );

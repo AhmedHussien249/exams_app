@@ -8,7 +8,6 @@ class HomeStates {
 
   HomeStates copyWith({
     BaseState<List<SubjectEntity>>? getAllSubjectstats,
-    BaseState<SubjectEntity>? getSingelSubjectstats,
   }) {
     return HomeStates(
       getAllSubjectstats: getAllSubjectstats ?? this.getAllSubjectstats,
