@@ -2,7 +2,7 @@
 
 import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/core/constants/api_constants.dart';
-import 'package:exams_app/core/constants/api_errors_constants';
+import 'package:exams_app/core/constants/api_errors_constants.dart';
 import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/sign_up/data/data_source/sign_up_remote_datasource_contract.dart';
 import 'package:exams_app/features/sign_up/data/models/sign_up_request.dart';

@@ -1,15 +1,12 @@
-// lib/core/validators/form_validators.dart
-
 import 'package:exams_app/core/helpers/app_regex.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 
 class FormValidators {
-  // Private constructor to prevent instantiation
   FormValidators._();
 
   static String? validateEmail(String? value) {
     final trimmedValue = value?.trim();
-    if (trimmedValue == null || trimmedValue.isEmpty  ) {
+    if (trimmedValue == null || trimmedValue.isEmpty) {
       return AppStrings.emailRequired;
     }
     if (!AppRegex.isEmailValid(trimmedValue)) {
@@ -19,13 +16,14 @@ class FormValidators {
   }
 
   static String? validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
+    final trimmedValue = value?.trim();
+    if (trimmedValue == null || trimmedValue.isEmpty) {
       return AppStrings.passwordRequired;
     }
-    if (!AppRegex.hasMinLength(value)) {
+    if (!AppRegex.hasMinLength(trimmedValue)) {
       return AppStrings.passwordTooShort;
     }
-    if (!AppRegex.isPasswordValid(value)) {
+    if (!AppRegex.isPasswordValid(trimmedValue)) {
       return AppStrings.passwordWeak;
     }
     return null;
