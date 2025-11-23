@@ -23,8 +23,7 @@ class AppStrings {
   static const String signUp = "Sginup";
   static const String rememberMe = "Remember Me";
 
-  static const String signUp = "Sign Up";
-  static const String rememberMe="Remember Me";
+ 
   
   // ============= REGISTER SCREEN =============
 
@@ -81,7 +80,7 @@ class AppStrings {
   static const String validationEnterCompleteCode =
       "Please enter complete 6-digit code";
 
-  static const String phoneInvalid = "Please enter a valid phone number";
+
   
   // ============= PASSWORD REQUIREMENTS =============
 
