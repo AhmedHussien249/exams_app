@@ -50,7 +50,7 @@ extension ExamDtoToDomain on ExamDto {
       subject: subject,
       numberOfQuestions: numberOfQuestions,
       isActive: active, 
-       date: DateTime.now(),
+       date: createdAt,
     );
   }
 }

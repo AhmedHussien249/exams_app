@@ -1,63 +1,53 @@
-import 'package:injectable/injectable.dart'; 
+import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/subject_tab/api/api_client/api_client.dart';
-import 'package:exams_app/features/subject_tab/api/api_utils.dart';
-import 'package:exams_app/features/subject_tab/api/model/exam_dto.dart';
+import 'package:exams_app/features/subject_tab/data/model/exam_dto.dart';
+import 'package:exams_app/features/subject_tab/data/model/exam_response.dart';
 import 'package:exams_app/features/subject_tab/data/datasources/exam_remote_datasource_contract.dart';
-import 'package:exams_app/features/subject_tab/domain/entities/exam_entity.dart';
-import 'package:exams_app/features/subject_tab/domain/result.dart';
+import 'package:injectable/injectable.dart';
 
-@injectable 
+@Injectable(as: ExamRemoteDatasourceContract)
 class ExamRemoteDatasourceImpl implements ExamRemoteDatasourceContract {
-  final ApiClient apiClient; 
-  ExamRemoteDatasourceImpl(this.apiClient);
+  final ExamApiClient _apiClient;
+  final AppPreferences _appPreferences;
+
+  ExamRemoteDatasourceImpl(this._apiClient, this._appPreferences);
 
   @override
-  Future<ExamEntity> addExam(ExamEntity exam) async {
-    try {
-      var examToSend = exam.toDto();
-      var response = await apiClient.addExam(examToSend);
-      return response.first.toExam();
-    } catch (e) {
-      throw Exception('Failed to add exam: $e');
-    }
+  Future<List<ExamResponse>> getAllExams() async {
+    final token = _appPreferences.getToken();
+    return await _apiClient.getAllExams(
+      page: 1,
+      limit: 20,
+      authorization: token != null ? 'Bearer $token' : null,
+    );
   }
 
   @override
-  Future<Result<List<ExamEntity>>> getAllExams({
-    int page = 1,
-    int perPage = 20,
-  }) async {
-    return executeApi<List<ExamEntity>>(() async {
-      var response = await apiClient.getAllExams(
-        page: page,
-        limit: perPage,
-      );
-      return response.map((examResponse) => examResponse.toExam()).toList();
-    });
+  Future<List<ExamDto>> getExamById(String id) async {
+    final token = _appPreferences.getToken();
+    return await _apiClient.getExamById(
+      id,  // positional argument 1
+      token != null ? 'Bearer $token' : null, // positional argument 2
+    );
   }
 
   @override
-  Future<ExamEntity> getExamById(String id) async {
-    try {
-      var response = await apiClient.getExamById(id);
-      return response.first.toExam();
-    } catch (e) {
-      throw Exception('Failed to get exam: $e');
-    }
+  Future<List<ExamResponse>> getExamsBySubject(String subject) async {
+    final token = _appPreferences.getToken();
+    return await _apiClient.getExamsBySubject(
+      subject,
+      page: 1,
+      limit: 20,
+      authorization: token != null ? 'Bearer $token' : null,
+    );
   }
-  
+
   @override
-  Future<Result<List<ExamEntity>>> getExamsBySubject(
-    String subject, 
-    {int page = 1, int perPage = 20}
-  ) async {
-    return executeApi<List<ExamEntity>>(() async {
-      var response = await apiClient.getExamsBySubject(
-        subject,
-        page: page,
-        limit: perPage,
-      );
-      return response.map((examResponse) => examResponse.toExam()).toList();
-    });
+  Future<List<ExamDto>> addExam(ExamDto exam) async {
+    final token = _appPreferences.getToken();
+    return await _apiClient.addExam(
+      exam,  // positional argument 1
+      token != null ? 'Bearer $token' : null, // positional argument 2
+    );
   }
 }

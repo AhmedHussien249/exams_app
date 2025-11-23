@@ -48,7 +48,7 @@ class ExamResponse {
       subject: subject,
       numberOfQuestions: numberOfQuestions,
       isActive: active,
-       date: DateTime.now(),
+       date: createdAt,
     );
   }
 }

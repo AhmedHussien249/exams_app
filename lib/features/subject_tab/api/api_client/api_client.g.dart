@@ -10,10 +10,8 @@ part of 'api_client.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter
 
-class _ApiClient implements ApiClient {
-  _ApiClient(this._dio, {this.baseUrl, this.errorLogger}) {
-    baseUrl ??= 'https://exam.elevateegy.com/api/v1/';
-  }
+class _ExamApiClient implements ExamApiClient {
+  _ExamApiClient(this._dio, {this.baseUrl, this.errorLogger});
 
   final Dio _dio;
 
@@ -22,10 +20,16 @@ class _ApiClient implements ApiClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<List<ExamResponse>> getAllExams({int page = 1, int limit = 20}) async {
+  Future<List<ExamResponse>> getAllExams({
+    int page = 1,
+    int limit = 20,
+    String? authorization,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'page': page, r'limit': limit};
-    final _headers = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{r'Authorization': authorization};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<List<ExamResponse>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
@@ -51,10 +55,12 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<List<ExamDto>> getExamById(String id) async {
+  Future<List<ExamDto>> getExamById(String id, String? authorization) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{r'Authorization': authorization};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<List<ExamDto>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
@@ -84,16 +90,23 @@ class _ApiClient implements ApiClient {
     String subject, {
     int page = 1,
     int limit = 20,
+    String? authorization,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'page': page, r'limit': limit};
-    final _headers = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'subject': subject,
+      r'page': page,
+      r'limit': limit,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{r'Authorization': authorization};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<List<ExamResponse>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'exams/subject/${subject}/${subject}',
+            'exams',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -113,10 +126,12 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<List<ExamDto>> addExam(ExamDto exam) async {
+  Future<List<ExamDto>> addExam(ExamDto exam, String? authorization) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{r'Authorization': authorization};
+    _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(exam.toJson());
     final _options = _setStreamType<List<ExamDto>>(

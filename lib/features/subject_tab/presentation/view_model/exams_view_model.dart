@@ -1,6 +1,6 @@
+import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/config/base_state/base_state.dart';
 import 'package:exams_app/features/subject_tab/domain/entities/exam_entity.dart';
-import 'package:exams_app/features/subject_tab/domain/result.dart';
 import 'package:exams_app/features/subject_tab/domain/use_cases/get_exam_usecase.dart';
 import 'package:exams_app/features/subject_tab/domain/use_cases/add_exam_usecase.dart';
 import 'package:exams_app/features/subject_tab/domain/use_cases/get_exam_by_id_usecase.dart';
@@ -12,7 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class ExamsViewModel extends Cubit<ExamsStates> {
+class ExamsCubit extends Cubit<ExamsStates> {
   final GetExamUseCase _getExamUseCase;
   final AddExamUseCase _addExamUseCase;
   final GetExamByIdUsecase _getExamByIdUseCase;
@@ -25,7 +25,7 @@ class ExamsViewModel extends Cubit<ExamsStates> {
   final TextEditingController durationController = TextEditingController();
   final TextEditingController numberOfQuestionsController = TextEditingController();
 
-  ExamsViewModel(
+  ExamsCubit(
     this._getExamUseCase,
     this._addExamUseCase,
     this._getExamByIdUseCase,
@@ -61,31 +61,31 @@ class ExamsViewModel extends Cubit<ExamsStates> {
         break;
 
       case DoAddExamEvent():
-        _doAddExam(event);
+        _addExam(event);
         break;
 
       case DoLoadAllExamsEvent():
-        _doLoadAllExams();
+        _loadAllExams();
         break;
 
       case DoLoadExamByIdEvent():
-        _doLoadExamById(event.examId);
+        _loadExamById(event.examId);
         break;
 
       case DoLoadExamsBySubjectEvent():
-        _doLoadExamsBySubject(event.subjectId);
+        _loadExamsBySubject(event.subjectId);
         break;
 
       case DoSelectExamEvent():
-        _doSelectExam(event.examId);
+        _selectExam(event.examId);
         break;
 
       case DoClearSelectionEvent():
-        _doClearSelection();
+        _clearSelection();
         break;
 
       case DoFilterByDateEvent():
-        _doFilterByDate(event.startDate, event.endDate);
+        _filterByDate(event.startDate, event.endDate);
         break;
     }
   }
@@ -133,146 +133,133 @@ class ExamsViewModel extends Cubit<ExamsStates> {
         numberOfQuestions: int.parse(numberOfQuestionsController.text),
         isActive: true,
       );
-      _doAddExam(event);
+      _addExam(event);
     }
   }
 
-  Future<void> _doAddExam(DoAddExamEvent event) async {
-    emit(state.copyWith(addExamState: BaseState<ExamEntity>(isLoading: true)));
+  Future<void> _addExam(DoAddExamEvent event) async {
+    emit(state.copyWith(
+      addExamState: BaseState<ExamEntity>(isLoading: true),
+    ));
 
-    try {
-      final exam = ExamEntity(
-        id: null,
-        title: event.title,
-        subject: event.subject,
-        duration: event.duration,
-        numberOfQuestions: event.numberOfQuestions,
-        isActive: event.isActive, date: DateTime.now(),
-      );
+    final exam = ExamEntity(
+      id: null,
+      title: event.title,
+      subject: event.subject,
+      duration: event.duration,
+      numberOfQuestions: event.numberOfQuestions,
+      isActive: event.isActive,
+      date: DateTime.now(),
+    );
 
-      final result = await _addExamUseCase.invoke(exam);
+    final response = await _addExamUseCase.invoke(exam);
 
-      emit(state.copyWith(
-        addExamState: BaseState<ExamEntity>(
-          isLoading: false,
-          data: result,
-        ),
-      ));
-
-      doIntent(DoLoadAllExamsEvent());
-      
-    } catch (e) {
-      emit(state.copyWith(
-        addExamState: BaseState<ExamEntity>(
-          isLoading: false,
-          errorMessage: e.toString(),
-        ),
-      ));
+    switch (response) {
+      case SuccessResponse<ExamEntity>():
+        emit(state.copyWith(
+          addExamState: BaseState<ExamEntity>(
+            isLoading: false,
+            data: response.data,
+          ),
+        ));
+        doIntent(DoLoadAllExamsEvent());
+      case ErrorResponse<ExamEntity>():
+        emit(state.copyWith(
+          addExamState: BaseState<ExamEntity>(
+            isLoading: false,
+            errorMessage: response.errorMessage,
+          ),
+        ));
     }
   }
 
-  Future<void> _doLoadAllExams() async {
-    emit(state.copyWith(loadAllExamsState: BaseState<List<ExamEntity>>(isLoading: true)));
+  Future<void> _loadAllExams() async {
+    emit(state.copyWith(
+      loadAllExamsState: BaseState<List<ExamEntity>>(isLoading: true),
+    ));
 
-    try {
-      final result = await _getExamUseCase.invoke();
-      
-      switch (result) {
-        case Success<List<ExamEntity>>():
-          emit(state.copyWith(
-            loadAllExamsState: BaseState<List<ExamEntity>>(
-              isLoading: false,
-              data: result.data,
-            ),
-          ));
-        case Failure<List<ExamEntity>>():
-          emit(state.copyWith(
-            loadAllExamsState: BaseState<List<ExamEntity>>(
-              isLoading: false,
-              errorMessage: result.exception.toString(),
-            ),
-          ));
-        case Loading<List<ExamEntity>>():
-          break;
-      }
-    } catch (e) {
-      emit(state.copyWith(
-        loadAllExamsState: BaseState<List<ExamEntity>>(
-          isLoading: false,
-          errorMessage: e.toString(),
-        ),
-      ));
+    final response = await _getExamUseCase.invoke();
+
+    switch (response) {
+      case SuccessResponse<List<ExamEntity>>():
+        emit(state.copyWith(
+          loadAllExamsState: BaseState<List<ExamEntity>>(
+            isLoading: false,
+            data: response.data,
+          ),
+        ));
+      case ErrorResponse<List<ExamEntity>>():
+        emit(state.copyWith(
+          loadAllExamsState: BaseState<List<ExamEntity>>(
+            isLoading: false,
+            errorMessage: response.errorMessage,
+          ),
+        ));
     }
   }
 
-  Future<void> _doLoadExamById(String examId) async {
-    emit(state.copyWith(loadExamByIdState: BaseState<ExamEntity>(isLoading: true)));
+  Future<void> _loadExamById(String examId) async {
+    emit(state.copyWith(
+      loadExamByIdState: BaseState<ExamEntity>(isLoading: true),
+    ));
 
-    try {
-      final result = await _getExamByIdUseCase.invoke(examId);
+    final response = await _getExamByIdUseCase.invoke(examId);
 
-      emit(state.copyWith(
-        loadExamByIdState: BaseState<ExamEntity>(
-          isLoading: false,
-          data: result,
-        ),
-      ));
-    } catch (e) {
-      emit(state.copyWith(
-        loadExamByIdState: BaseState<ExamEntity>(
-          isLoading: false,
-          errorMessage: e.toString(),
-        ),
-      ));
+    switch (response) {
+      case SuccessResponse<ExamEntity>():
+        emit(state.copyWith(
+          loadExamByIdState: BaseState<ExamEntity>(
+            isLoading: false,
+            data: response.data,
+          ),
+        ));
+      case ErrorResponse<ExamEntity>():
+        emit(state.copyWith(
+          loadExamByIdState: BaseState<ExamEntity>(
+            isLoading: false,
+            errorMessage: response.errorMessage,
+          ),
+        ));
     }
   }
 
-  Future<void> _doLoadExamsBySubject(String subjectId) async {
-    emit(state.copyWith(loadExamsBySubjectState: BaseState<List<ExamEntity>>(isLoading: true)));
+  Future<void> _loadExamsBySubject(String subjectId) async {
+    emit(state.copyWith(
+      loadExamsBySubjectState: BaseState<List<ExamEntity>>(isLoading: true),
+    ));
 
-    try {
-      final result = await _getExamsBySubjectUseCase.invoke(subjectId);
+    final response = await _getExamsBySubjectUseCase.invoke(subjectId);
 
-      switch (result) {
-        case Success<List<ExamEntity>>():
-          emit(state.copyWith(
-            loadExamsBySubjectState: BaseState<List<ExamEntity>>(
-              isLoading: false,
-              data: result.data,
-            ),
-          ));
-        case Failure<List<ExamEntity>>():
-          emit(state.copyWith(
-            loadExamsBySubjectState: BaseState<List<ExamEntity>>(
-              isLoading: false,
-              errorMessage: result.exception.toString(),
-            ),
-          ));
-        case Loading<List<ExamEntity>>():
-          break;
-      }
-    } catch (e) {
-      emit(state.copyWith(
-        loadExamsBySubjectState: BaseState<List<ExamEntity>>(
-          isLoading: false,
-          errorMessage: e.toString(),
-        ),
-      ));
+    switch (response) {
+      case SuccessResponse<List<ExamEntity>>():
+        emit(state.copyWith(
+          loadExamsBySubjectState: BaseState<List<ExamEntity>>(
+            isLoading: false,
+            data: response.data,
+          ),
+        ));
+      case ErrorResponse<List<ExamEntity>>():
+        emit(state.copyWith(
+          loadExamsBySubjectState: BaseState<List<ExamEntity>>(
+            isLoading: false,
+            errorMessage: response.errorMessage,
+          ),
+        ));
     }
   }
 
-  void _doSelectExam(String examId) {
-    print('Exam selected: $examId');
+  void _selectExam(String examId) {
+    // يمكن إضافة logic للـ selection هنا
   }
 
-  void _doClearSelection() {
+  void _clearSelection() {
     emit(state.copyWith(
       loadExamByIdState: null,
     ));
   }
 
-  void _doFilterByDate(DateTime startDate, DateTime endDate) {
-    print('Filtering exams from $startDate to $endDate');
+  void _filterByDate(DateTime startDate, DateTime endDate) {
+    // يمكن إضافة logic للـ filtering هنا
   }
 
   @override

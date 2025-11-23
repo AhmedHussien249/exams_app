@@ -1,13 +1,10 @@
-import 'package:exams_app/features/subject_tab/domain/entities/exam_entity.dart';
-import 'package:exams_app/features/subject_tab/domain/result.dart';
+// exam_remote_datasource_contract.dart
+import 'package:exams_app/features/subject_tab/data/model/exam_dto.dart';
+import 'package:exams_app/features/subject_tab/data/model/exam_response.dart';
 
 abstract class ExamRemoteDatasourceContract {
-  Future<Result<List<ExamEntity>>> getAllExams({int page = 1, int perPage = 20});
-  Future<Result<List<ExamEntity>>> getExamsBySubject(
-    String subject, {
-    int page = 1,
-    int perPage = 20,
-  });
-  Future<ExamEntity> getExamById(String id);
-  Future<ExamEntity> addExam(ExamEntity exam);
+  Future<List<ExamResponse>> getAllExams();
+  Future<List<ExamDto>> getExamById(String id);
+  Future<List<ExamResponse>> getExamsBySubject(String subject);
+  Future<List<ExamDto>> addExam(ExamDto exam);
 }

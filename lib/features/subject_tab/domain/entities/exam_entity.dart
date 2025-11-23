@@ -1,4 +1,4 @@
-import 'package:exams_app/features/subject_tab/api/model/exam_dto.dart';
+import 'package:exams_app/features/subject_tab/data/model/exam_dto.dart';
 
 class ExamEntity {
   final String? id;

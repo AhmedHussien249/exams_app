@@ -88,10 +88,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i396.ExamRepositoryImpl>(
-      () => _i396.ExamRepositoryImpl(gh<_i557.ExamRemoteDatasourceContract>()),
-    );
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
+    gh.lazySingleton<_i268.ExamApiClient>(
+      () => _i268.ExamApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i427.LoginApiClient>(
       () => _i427.LoginApiClient(gh<_i361.Dio>()),
     );
@@ -101,6 +101,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i447.ForgetPasswordRemoteDataSourceContract>(
       () => _i742.ForgetPasswordRemoteDatasourceImple(gh<_i421.ApiClient>()),
     );
+    
+    
+    gh.factory<_i396.ExamRepositoryImpl>(
+      () => _i396.ExamRepositoryImpl(gh<_i557.ExamRemoteDatasourceContract>()),
+    );
+    gh.factory<_i338.ExamRepository>(() => gh<_i396.ExamRepositoryImpl>()); 
+    
     gh.factory<_i491.AddExamUseCase>(
       () => _i491.AddExamUseCase(gh<_i338.ExamRepository>()),
     );
@@ -113,20 +120,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i361.GetExamUseCase>(
       () => _i361.GetExamUseCase(gh<_i338.ExamRepository>()),
     );
-    gh.lazySingleton<_i268.ApiClient>(
-      () => _i268.ApiClient(gh<_i361.Dio>(), baseUrl: gh<String>()),
-    );
     gh.factory<_i880.ForgetPasswordRepoContract>(
       () => _i880.ForgetPasswordRepoImple(
         gh<_i447.ForgetPasswordRemoteDataSourceContract>(),
       ),
     );
-    gh.factory<_i685.ExamsViewModel>(
-      () => _i685.ExamsViewModel(
+    gh.factory<_i685.ExamsCubit>(
+      () => _i685.ExamsCubit(
         gh<_i361.GetExamUseCase>(),
         gh<_i491.AddExamUseCase>(),
         gh<_i781.GetExamByIdUsecase>(),
         gh<_i541.GetExamBySubjectsUseCase>(),
+      ),
+    );
+    gh.factory<_i557.ExamRemoteDatasourceContract>(
+      () => _i586.ExamRemoteDatasourceImpl(
+        gh<_i268.ExamApiClient>(),
+        gh<_i59.AppPreferences>(),
       ),
     );
     gh.factory<_i334.ForgetPasswordUseCase>(
@@ -140,9 +150,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i416.ForgetPasswordViewModel>(
       () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
-    );
-    gh.factory<_i586.ExamRemoteDatasourceImpl>(
-      () => _i586.ExamRemoteDatasourceImpl(gh<_i268.ApiClient>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
