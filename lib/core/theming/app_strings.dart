@@ -9,6 +9,7 @@ class AppStrings {
   static const String back = "Back";
   static const String skip = "Skip";
   static const String done = "Done";
+  static const String search = "search";
   static const String defaultLanguageCode = "en";
   static const String apiStatusSuccess = "success";
   // ============= LOGIN SCREEN =============
@@ -119,11 +120,12 @@ class AppStrings {
   static const String loadingResettingPassword = "Resetting password...";
 
   // ============= GENERAL =============
-  
-
 }
-class NavStrings {
+
+class HomeStrings {
   static const String explore = 'Explore';
   static const String result = 'Result';
   static const String profile = 'Profile';
+  static const String logo = 'Survey';
+  static const String browseBySubject = "Browse by subject";
 }

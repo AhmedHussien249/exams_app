@@ -5,7 +5,7 @@ import 'package:exams_app/core/app_router/app_router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-   await configureDependencies();
+  await configureDependencies();
 
   runApp(const MyApp());
 }
@@ -18,13 +18,10 @@ class MyApp extends StatelessWidget {
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       splitScreenMode: true,
-    minTextAdapt: true,
-      builder: (context, child) =>
-       MaterialApp.router(
+      minTextAdapt: true,
+      builder: (context, child) => MaterialApp.router(
         title: 'Exams App',
-        theme: ThemeData(
-         
-        ),
+        theme: ThemeData(),
         routerConfig: AppRouter.router,
       ),
     );

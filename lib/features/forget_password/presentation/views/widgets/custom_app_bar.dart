@@ -7,14 +7,14 @@ class CustomAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Row(
-          children: [
-           Padding(
-             padding: const EdgeInsets.only(right: 8),
-             child: const Icon(Icons.arrow_back),
-           ),
-            Text(AppStrings.passwordLabel,style: TextStyles.font20Black,),
-          ],
-        );
+    return Row(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: const Icon(Icons.arrow_back),
+        ),
+        Text(AppStrings.passwordLabel, style: TextStyles.font20Black),
+      ],
+    );
   }
 }
