@@ -27,125 +27,182 @@ class EmailVerificationScreenBody extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: BlocConsumer<ForgetPasswordViewModel, ForgetPasswordStates>(
-            listener: (context, state) {
-              final verifyResetCodeState = state.verifyResetCodeState;
+          child: MultiBlocListener(
+            listeners: [
+              BlocListener<ForgetPasswordViewModel, ForgetPasswordStates>(
+                listenWhen: (previous, current) =>
+                    previous.verifyResetCodeState !=
+                    current.verifyResetCodeState,
+                listener: (context, state) {
+                  final verifyResetCodeState = state.verifyResetCodeState;
 
-              if (verifyResetCodeState?.isLoading ?? false) {
-                log("📤 Verifying code...");
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (_) => Center(child: CircularProgressIndicator()),
-                );
-              }
+                  if (verifyResetCodeState?.isLoading ?? false) {
+                    log("📤 Verifying code...");
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (_) =>
+                          Center(child: CircularProgressIndicator()),
+                    );
+                  } else if (verifyResetCodeState?.data != null) {
+                    log(
+                      " Code verified: ${verifyResetCodeState?.data!.status}",
+                    );
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
 
-              if (verifyResetCodeState?.data != null) {
-                log(" Code verified: ${verifyResetCodeState?.data!.status}");
-                if (Navigator.canPop(context)) {
-                  Navigator.pop(context);
-                }
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      AppStrings.codeVerified +
-                          (verifyResetCodeState?.data!.status ?? ''),
-
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    backgroundColor: Colors.green,
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-
-                onNext?.call();
-              }
-
-              if (verifyResetCodeState?.errorMessage != null) {
-                log(" Verify error: ${verifyResetCodeState?.errorMessage}");
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      verifyResetCodeState!.errorMessage!,
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    backgroundColor: Colors.red,
-                    duration: Duration(seconds: 4),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-              }
-            },
-            builder: (context, state) {
-              return SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 8, top: 16),
-                      child: CustomAppBar(),
-                    ),
-                    verticalSpace(40),
-                    Text(
-                      AppStrings.emailVerification,
-                      style: TextStyles.font18Black,
-                    ),
-                    verticalSpace(16),
-                    Text(
-                      AppStrings.verificationInstruction,
-                      style: TextStyles.font14GrayLight.copyWith(
-                        color: ColorsManager.textGrayDark,
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          AppStrings.codeVerified +
+                              (verifyResetCodeState?.data!.status ?? ''),
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
                       ),
-                      textAlign: TextAlign.center,
-                    ),
-                    verticalSpace(32),
-                    BuildPinPut(controller: viewModel.verifyCodeController),
-                    verticalSpace(24),
-                    DidnotReciveCode(
-                      onTap: () {
-                        final email =
-                            viewModel.userEmail ??
-                            viewModel.emailController.text.trim();
+                    );
 
-                        if (email.isEmpty) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(AppStrings.errorEmailNotFound),
-                              backgroundColor: Colors.red,
-                            ),
-                          );
-                          return;
-                        }
+                    onNext?.call();
+                  } else if (verifyResetCodeState?.errorMessage != null) {
+                    log(" Verify error: ${verifyResetCodeState?.errorMessage}");
 
-                        log("📤 Resending code to: $email");
-                        viewModel.doIntent(ValidateEmailEvent());
-                      },
-                    ),
-                    verticalSpace(48),
-                    ContinueButton(
-                      onPressed: () {
-                        final code = viewModel.verifyCodeController.text;
-                        if (code.length == 6) {
-                          final email = viewModel.userEmail ?? "";
-                          log("📤 Verifying code: $code for email: $email");
-                          viewModel.doIntent(VerifyCodeEvent(email, code));
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                AppStrings.validationEnterCompleteCode,
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          verifyResetCodeState!.errorMessage!,
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        backgroundColor: Colors.red,
+                        duration: Duration(seconds: 4),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  }
+                },
+              ),
+              BlocListener<ForgetPasswordViewModel, ForgetPasswordStates>(
+                listenWhen: (previous, current) =>
+                    previous.resendCodeState != current.resendCodeState,
+                listener: (context, state) {
+                  final resendCodeState = state.resendCodeState;
+
+                  if (resendCodeState?.isLoading ?? false) {
+                    log("📤 Resending code...");
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (_) =>
+                          Center(child: CircularProgressIndicator()),
+                    );
+                  } else if (resendCodeState?.data != null) {
+                    log("✅ Resend Success: ${resendCodeState?.data!.info}");
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          resendCodeState!.data!.info ??
+                              AppStrings.successCodeSent,
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        backgroundColor: Colors.green,
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                    viewModel.doIntent(ResetResendCodeState());
+                  } else if (resendCodeState?.errorMessage != null) {
+                    log(" Resend Error: ${resendCodeState?.errorMessage}");
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          resendCodeState!.errorMessage!,
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        backgroundColor: Colors.red,
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  }
+                },
+              ),
+            ],
+            child: BlocBuilder<ForgetPasswordViewModel, ForgetPasswordStates>(
+              builder: (context, state) {
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8, top: 16),
+                        child: CustomAppBar(),
+                      ),
+                      verticalSpace(40),
+                      Text(
+                        AppStrings.emailVerification,
+                        style: TextStyles.font18Black,
+                      ),
+                      verticalSpace(16),
+                      Text(
+                        AppStrings.verificationInstruction,
+                        style: TextStyles.font14GrayLight.copyWith(
+                          color: ColorsManager.textGrayDark,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      verticalSpace(32),
+                      BuildPinPut(controller: viewModel.verifyCodeController),
+                      verticalSpace(24),
+                      DidnotReciveCode(
+                        onTap: () {
+                          final email =
+                              viewModel.userEmail ??
+                              viewModel.emailController.text.trim();
+                          if (email.isNotEmpty) {
+                            viewModel.doIntent(ResendCodeEvent(email));
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(AppStrings.errorEmailNotFound),
+                                backgroundColor: Colors.red,
                               ),
-                              backgroundColor: Colors.orange,
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ],
-                ),
-              );
-            },
+                            );
+                          }
+                        },
+                      ),
+                      verticalSpace(48),
+                      ContinueButton(
+                        onPressed: () {
+                          final code = viewModel.verifyCodeController.text;
+                          if (code.length == 6) {
+                            final email = viewModel.userEmail ?? "";
+                            log("📤 Verifying code: $code for email: $email");
+                            viewModel.doIntent(VerifyCodeEvent(email, code));
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  AppStrings.validationEnterCompleteCode,
+                                ),
+                                backgroundColor: Colors.orange,
+                              ),
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),

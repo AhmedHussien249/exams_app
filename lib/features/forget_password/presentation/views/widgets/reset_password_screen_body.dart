@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
@@ -13,6 +14,7 @@ import 'package:exams_app/features/forget_password/presentation/views/widgets/cu
 import 'package:exams_app/features/forget_password/presentation/views/widgets/password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ResetPasswordScreenBody extends StatelessWidget {
   final VoidCallback? onBack;
@@ -28,17 +30,36 @@ class ResetPasswordScreenBody extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: BlocConsumer<ForgetPasswordViewModel, ForgetPasswordStates>(
+            listenWhen: (previous, current) =>
+                previous.resetPasswordState != current.resetPasswordState &&
+                previous.resendCodeState == current.resendCodeState,
             listener: (context, state) {
+              if (state.resendCodeState?.isLoading == true ||
+                  state.resendCodeState?.data != null) {
+                return;
+              }
               final resetPasswordState = state.resetPasswordState;
               if (resetPasswordState?.isLoading ?? false) {
                 log("Showing loading dialog...");
               }
               if (resetPasswordState?.data != null) {
                 log("${resetPasswordState?.data!.message}");
-                onSuccess?.call(); // انتقل لصفحة النجاح
+                GoRouter.of(context).pushReplacement(
+                  AppRouter.router.namedLocation(Routes.loginName),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(resetPasswordState!.data!.message),
+                    backgroundColor: Colors.green,
+                  ),
+                );
               }
+
               if (resetPasswordState?.errorMessage != null) {
                 log("Error: ${resetPasswordState?.errorMessage}");
+                if (Navigator.canPop(context)) {
+                  Navigator.pop(context);
+                }
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(resetPasswordState!.errorMessage!),
@@ -50,7 +71,7 @@ class ResetPasswordScreenBody extends StatelessWidget {
             builder: (context, state) {
               return SingleChildScrollView(
                 child: Form(
-                  key: viewModel.formKey, // مهم جداً!
+                  key: viewModel.resetPasswordFormKey,
                   child: Column(
                     children: [
                       Padding(
@@ -75,8 +96,13 @@ class ResetPasswordScreenBody extends StatelessWidget {
                         controller: viewModel.passwordController,
                         textHint: AppStrings.newPasswordHint,
                         textLabel: AppStrings.passwordLabel,
-                        validator: FormValidators.validatePassword,
-                        isObscureText: true,
+                        validator: (value) {
+                          return FormValidators.validateConfirmPassword(
+                            value,
+                            viewModel.passwordController.text,
+                          );
+                        },
+                        isObscureText: state.isNewPasswordObscure,
                         onToggleVisibility: () {
                           viewModel.doIntent(
                             ToggleNewPasswordVisibilityEvent(),
@@ -89,7 +115,6 @@ class ResetPasswordScreenBody extends StatelessWidget {
                         textHint: AppStrings.confirmPasswordHint,
                         textLabel: AppStrings.confirmPasswordHint,
                         validator: (value) {
-                          // هنا بنعمل validation للـ confirm password
                           return FormValidators.validateConfirmPassword(
                             value,
                             viewModel.passwordController.text,
@@ -105,9 +130,9 @@ class ResetPasswordScreenBody extends StatelessWidget {
                       verticalSpace(48),
                       ContinueButton(
                         onPressed: () {
-                          final form = viewModel.formKey.currentState!;
+                          final form =
+                              viewModel.resetPasswordFormKey.currentState!;
                           if (form.validate()) {
-                            // لو الـ validation نجح، ابعت الريكويست
                             viewModel.doIntent(
                               ResetPasswordEvent(
                                 viewModel.userEmail ?? "",

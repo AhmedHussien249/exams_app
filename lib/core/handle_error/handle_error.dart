@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:exams_app/core/constants/api_errors_constants';
+import 'package:exams_app/core/constants/api_errors_constants.dart';
 
 class ErrorHandler {
   static String handleError(dynamic error) {

@@ -26,7 +26,18 @@ class ForgetPasswordScreenBody extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: BlocConsumer<ForgetPasswordViewModel, ForgetPasswordStates>(
+          listenWhen: (previous, current) =>
+              previous.forgetPasswordState != current.forgetPasswordState &&
+              previous.resendCodeState == current.resendCodeState,
           listener: (context, state) {
+            // Safety check: If resend code is active, do not react to forget password state
+            // This prevents accidental navigation if state.copyWith retained old success state
+            // and listenWhen logic failed or was bypassed.
+            if (state.resendCodeState?.isLoading == true ||
+                state.resendCodeState?.data != null) {
+              return;
+            }
+
             final forgetPasswordState = state.forgetPasswordState;
 
             if (forgetPasswordState?.isLoading ?? false) {
@@ -36,9 +47,7 @@ class ForgetPasswordScreenBody extends StatelessWidget {
                 barrierDismissible: false,
                 builder: (_) => Center(child: CircularProgressIndicator()),
               );
-            }
-
-            if (forgetPasswordState?.data != null) {
+            } else if (forgetPasswordState?.data != null) {
               log("✅ Success: ${forgetPasswordState?.data!.info}");
 
               if (Navigator.canPop(context)) {
@@ -59,10 +68,12 @@ class ForgetPasswordScreenBody extends StatelessWidget {
               );
 
               onNext?.call();
-            }
-
-            if (forgetPasswordState?.errorMessage != null) {
+            } else if (forgetPasswordState?.errorMessage != null) {
               log(" Error: ${forgetPasswordState?.errorMessage}");
+
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              }
 
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -77,7 +88,7 @@ class ForgetPasswordScreenBody extends StatelessWidget {
                     label: AppStrings.retry,
                     textColor: Colors.white,
                     onPressed: () {
-                      final form = viewModel.formKey.currentState!;
+                      final form = viewModel.emailFormKey.currentState!;
                       if (form.validate()) {
                         viewModel.doIntent(ValidateEmailEvent());
                       }
@@ -90,7 +101,7 @@ class ForgetPasswordScreenBody extends StatelessWidget {
           builder: (context, state) {
             return SingleChildScrollView(
               child: Form(
-                key: viewModel.formKey,
+                key: viewModel.emailFormKey,
                 child: Column(
                   children: [
                     Padding(
@@ -111,7 +122,7 @@ class ForgetPasswordScreenBody extends StatelessWidget {
                     verticalSpace(48),
                     ContinueButton(
                       onPressed: () {
-                        final form = viewModel.formKey.currentState!;
+                        final form = viewModel.emailFormKey.currentState!;
                         if (form.validate()) {
                           viewModel.doIntent(ValidateEmailEvent());
                         }

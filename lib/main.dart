@@ -1,6 +1,5 @@
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/app_router/app_router.dart';
-import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

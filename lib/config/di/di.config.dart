@@ -70,6 +70,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
+    gh.factory<_i427.LoginApiClient>(
+      () => _i427.LoginApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i523.SignUpApiClient>(
+      () => _i523.SignUpApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i447.ForgetPasswordRemoteDataSourceContract>(
       () => _i742.ForgetPasswordRemoteDatasourceImple(gh<_i421.ApiClient>()),
     );
@@ -81,19 +87,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i334.ForgetPasswordUseCase>(
       () => _i334.ForgetPasswordUseCase(gh<_i880.ForgetPasswordRepoContract>()),
     );
-    gh.factory<_i416.ForgetPasswordViewModel>(
-      () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
-    gh.factory<_i427.LoginApiClient>(
-      () => _i427.LoginApiClient(gh<_i361.Dio>()),
-    );
-    gh.factory<_i523.SignUpApiClient>(
-      () => _i523.SignUpApiClient(gh<_i361.Dio>()),
-    );
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i549.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
     );
     gh.factory<_i588.SignUpRemoteDatasourceContract>(
       () => _i45.SignUpRemoteDatasourceImpl(gh<_i523.SignUpApiClient>()),
+    );
+    gh.factory<_i416.ForgetPasswordViewModel>(
+      () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(

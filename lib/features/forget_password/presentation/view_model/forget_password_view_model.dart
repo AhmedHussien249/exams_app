@@ -9,16 +9,20 @@ import 'package:exams_app/features/forget_password/presentation/view_model/forge
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+
 @injectable
 class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
   final ForgetPasswordUseCase _forgetPasswordUseCase;
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> emailFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> resetPasswordFormKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController verifyCodeController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   String? userEmail;
-  ForgetPasswordViewModel(this._forgetPasswordUseCase) : super(ForgetPasswordStates());
+  ForgetPasswordViewModel(this._forgetPasswordUseCase)
+    : super(ForgetPasswordStates());
 
   void doIntent(ForgetPasswordEvent event) {
     switch (event) {
@@ -36,120 +40,154 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
         emit(state.copyWith());
       case ValidateEmailEvent():
         userEmail = emailController.text.trim();
-        _validateEmail();      
+        _validateEmail();
       case ValidateCodeEvent():
-       _validateCode();
+        _validateCode();
       case ValidateNewPasswordEvent():
-         _validateNewPassword();
+        _validateNewPassword();
+      case ResendCodeEvent():
+        _resendCode(event);
+      case ResetResendCodeState():
+        emit(
+          state.copyWith(resendCodeState: BaseState<ForgetPasswordEntity>()),
+        );
     }
   }
 
   Future<void> _forgetPassword(SubmitEmailEvent event) async {
-    emit(state.copyWith(
-      forgetPasswordState: BaseState<ForgetPasswordEntity>(isLoading: true)
-    ));
-    
-    final response = await _forgetPasswordUseCase.callForgetPassword(event.email);
-    
+    emit(
+      state.copyWith(
+        forgetPasswordState: BaseState<ForgetPasswordEntity>(isLoading: true),
+      ),
+    );
+
+    final response = await _forgetPasswordUseCase.callForgetPassword(
+      event.email,
+    );
+
     switch (response) {
       case SuccessResponse<ForgetPasswordEntity>():
-        emit(state.copyWith(
-          forgetPasswordState: BaseState<ForgetPasswordEntity>(
-            isLoading: false,
-            data: response.data
+        emit(
+          state.copyWith(
+            forgetPasswordState: BaseState<ForgetPasswordEntity>(
+              isLoading: false,
+              data: response.data,
+            ),
+            currentEmail: event.email,
           ),
-          currentEmail: event.email
-        ));
+        );
       case ErrorResponse<ForgetPasswordEntity>():
-        emit(state.copyWith(
-          forgetPasswordState: BaseState(
-            isLoading: false,
-            errorMessage: response.errorMessage
-          )
-        ));
+        emit(
+          state.copyWith(
+            forgetPasswordState: BaseState(
+              isLoading: false,
+              errorMessage: response.errorMessage,
+            ),
+          ),
+        );
     }
   }
 
   Future<void> _verifyResetCode(VerifyCodeEvent event) async {
-  emit(state.copyWith(
-      verifyResetCodeState: BaseState<VerifyResetCodeEntity>(isLoading: true)
-    ));
-  final response = await _forgetPasswordUseCase.callVerifyResetCode(event.code);
-  
-  switch (response) {
-    case SuccessResponse<VerifyResetCodeEntity>():
-      emit(state.copyWith(
-        verifyResetCodeState: BaseState<VerifyResetCodeEntity>(
-          isLoading: false,
-          data: response.data
-        )
-      ));
-    case ErrorResponse<VerifyResetCodeEntity>():
-      emit(state.copyWith(
-        verifyResetCodeState: BaseState<VerifyResetCodeEntity>(
-          isLoading: false,
-          errorMessage: response.errorMessage
-        ),
-      ));
+    emit(
+      state.copyWith(
+        verifyResetCodeState: BaseState<VerifyResetCodeEntity>(isLoading: true),
+      ),
+    );
+    final response = await _forgetPasswordUseCase.callVerifyResetCode(
+      event.code,
+    );
+
+    switch (response) {
+      case SuccessResponse<VerifyResetCodeEntity>():
+        emit(
+          state.copyWith(
+            verifyResetCodeState: BaseState<VerifyResetCodeEntity>(
+              isLoading: false,
+              data: response.data,
+            ),
+          ),
+        );
+      case ErrorResponse<VerifyResetCodeEntity>():
+        emit(
+          state.copyWith(
+            verifyResetCodeState: BaseState<VerifyResetCodeEntity>(
+              isLoading: false,
+              errorMessage: response.errorMessage,
+            ),
+          ),
+        );
+    }
   }
-}
+
   Future<void> _resetPassword(ResetPasswordEvent event) async {
-    emit(state.copyWith(
-      resetPasswordState: BaseState<ResetPasswordEntity>(isLoading: true),
-    ));
+    emit(
+      state.copyWith(
+        resetPasswordState: BaseState<ResetPasswordEntity>(isLoading: true),
+      ),
+    );
 
     final response = await _forgetPasswordUseCase.callResetPassword(
       event.email,
-      event.newPassword
+      event.newPassword,
     );
 
     switch (response) {
       case SuccessResponse<ResetPasswordEntity>():
-        emit(state.copyWith(
-          resetPasswordState: BaseState<ResetPasswordEntity>(
-            isLoading: false,
-            data: response.data,
+        emit(
+          state.copyWith(
+            resetPasswordState: BaseState<ResetPasswordEntity>(
+              isLoading: false,
+              data: response.data,
+            ),
           ),
-        ));
+        );
 
       case ErrorResponse<ResetPasswordEntity>():
-        emit(state.copyWith(
-          resetPasswordState: BaseState<ResetPasswordEntity>(
-            isLoading: false,
-            errorMessage: response.errorMessage,
+        emit(
+          state.copyWith(
+            resetPasswordState: BaseState<ResetPasswordEntity>(
+              isLoading: false,
+              errorMessage: response.errorMessage,
+            ),
           ),
-        ));
+        );
     }
   }
 
   void _toggleNewPasswordVisibility() {
-    emit(state.copyWith(
-      isNewPasswordObscure: !state.isNewPasswordObscure,
-    ));
+    emit(state.copyWith(isNewPasswordObscure: !state.isNewPasswordObscure));
   }
 
   void _toggleConfirmPasswordVisibility() {
-    emit(state.copyWith(
-      isConfirmPasswordObscure: !state.isConfirmPasswordObscure,
-    ));
+    emit(
+      state.copyWith(isConfirmPasswordObscure: !state.isConfirmPasswordObscure),
+    );
   }
+
   void _validateEmail() {
-  if (formKey.currentState?.validate() ?? false) {
-    final event = SubmitEmailEvent(emailController.text.trim());
-    _forgetPassword(event);
-  }
-}
-void _validateCode() {
-    if (formKey.currentState?.validate() ?? false) {
-      final event = VerifyCodeEvent(
-        state.currentEmail ?? '',
-        verifyCodeController.text.trim(),
-      );
-      _verifyResetCode(event);
+    if (emailFormKey.currentState?.validate() ?? false) {
+      final event = SubmitEmailEvent(emailController.text.trim());
+      _forgetPassword(event);
     }
   }
-void _validateNewPassword() {
-    if (formKey.currentState?.validate() ?? false) {
+
+  void _validateCode() {
+    // Code validation is usually done on change or submit, but if we needed a form key:
+    // We don't have a specific form key for the code input in this design,
+    // usually it's just the pin put field.
+    // If we needed one, we'd add verifyCodeFormKey.
+    // For now, assuming direct validation or no form key needed for just the pin put.
+
+    final event = VerifyCodeEvent(
+      state.currentEmail ?? '',
+      verifyCodeController.text.trim(),
+    );
+    _verifyResetCode(event);
+  }
+
+  void _validateNewPassword() {
+    if (resetPasswordFormKey.currentState?.validate() ?? false) {
       final event = ResetPasswordEvent(
         state.currentEmail ?? '',
         passwordController.text,
@@ -158,7 +196,41 @@ void _validateNewPassword() {
       _resetPassword(event);
     }
   }
- @override
+
+  Future<void> _resendCode(ResendCodeEvent event) async {
+    emit(
+      state.copyWith(
+        resendCodeState: BaseState<ForgetPasswordEntity>(isLoading: true),
+      ),
+    );
+
+    final response = await _forgetPasswordUseCase.callForgetPassword(
+      event.email,
+    );
+
+    switch (response) {
+      case SuccessResponse<ForgetPasswordEntity>():
+        emit(
+          state.copyWith(
+            resendCodeState: BaseState<ForgetPasswordEntity>(
+              isLoading: false,
+              data: response.data,
+            ),
+          ),
+        );
+      case ErrorResponse<ForgetPasswordEntity>():
+        emit(
+          state.copyWith(
+            resendCodeState: BaseState(
+              isLoading: false,
+              errorMessage: response.errorMessage,
+            ),
+          ),
+        );
+    }
+  }
+
+  @override
   Future<void> close() {
     emailController.dispose();
     verifyCodeController.dispose();
@@ -166,6 +238,4 @@ void _validateNewPassword() {
     confirmPasswordController.dispose();
     return super.close();
   }
-  
-  
 }

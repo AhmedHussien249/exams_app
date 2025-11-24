@@ -4,34 +4,33 @@ import 'package:exams_app/features/forget_password/Domain/entities/reset_passwor
 import 'package:exams_app/features/forget_password/Domain/entities/verifiy_reset_code_entity.dart';
 
 class ForgetPasswordStates {
-   BaseState<ForgetPasswordEntity>? forgetPasswordState;
-   BaseState<VerifyResetCodeEntity>? verifyResetCodeState;
-   BaseState<ResetPasswordEntity>? resetPasswordState;
+  BaseState<ForgetPasswordEntity>? forgetPasswordState;
+  BaseState<VerifyResetCodeEntity>? verifyResetCodeState;
+  BaseState<ResetPasswordEntity>? resetPasswordState;
 
-  
   final bool isNewPasswordObscure;
   final bool isConfirmPasswordObscure;
   final bool isButtonEnabled;
 
-  
   final String? currentEmail;
 
-  
- 
+  BaseState<ForgetPasswordEntity>? resendCodeState;
 
-   ForgetPasswordStates({
+  ForgetPasswordStates({
     this.forgetPasswordState,
     this.verifyResetCodeState,
     this.resetPasswordState,
+    this.resendCodeState,
     this.isNewPasswordObscure = true,
     this.isConfirmPasswordObscure = true,
     this.isButtonEnabled = false,
     this.currentEmail,
   });
-ForgetPasswordStates copyWith({
+  ForgetPasswordStates copyWith({
     BaseState<ForgetPasswordEntity>? forgetPasswordState,
     BaseState<VerifyResetCodeEntity>? verifyResetCodeState,
     BaseState<ResetPasswordEntity>? resetPasswordState,
+    BaseState<ForgetPasswordEntity>? resendCodeState,
     bool? isNewPasswordObscure,
     bool? isConfirmPasswordObscure,
     bool? isButtonEnabled,
@@ -41,6 +40,7 @@ ForgetPasswordStates copyWith({
       forgetPasswordState: forgetPasswordState ?? this.forgetPasswordState,
       verifyResetCodeState: verifyResetCodeState ?? this.verifyResetCodeState,
       resetPasswordState: resetPasswordState ?? this.resetPasswordState,
+      resendCodeState: resendCodeState ?? this.resendCodeState,
       isNewPasswordObscure: isNewPasswordObscure ?? this.isNewPasswordObscure,
       isConfirmPasswordObscure:
           isConfirmPasswordObscure ?? this.isConfirmPasswordObscure,
@@ -48,5 +48,4 @@ ForgetPasswordStates copyWith({
       currentEmail: currentEmail ?? this.currentEmail,
     );
   }
- 
 }
