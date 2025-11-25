@@ -26,8 +26,8 @@ Question _$QuestionFromJson(Map<String, dynamic> json) => Question(
   answers: (json['answers'] as List<dynamic>?)
       ?.map((e) => Answer.fromJson(e as Map<String, dynamic>))
       .toList(),
-  type: $enumDecodeNullable(_$TypeEnumMap, json['type']),
-  correct: $enumDecodeNullable(_$CorrectEnumMap, json['correct']),
+  type: json['type'] as String?,
+  correct: json['correct'] as String?,
   subject: json['subject'] as String?,
   exam: json['exam'] == null
       ? null
@@ -41,20 +41,11 @@ Map<String, dynamic> _$QuestionToJson(Question instance) => <String, dynamic>{
   '_id': instance.id,
   'question': instance.question,
   'answers': instance.answers,
-  'type': _$TypeEnumMap[instance.type],
-  'correct': _$CorrectEnumMap[instance.correct],
+  'type': instance.type,
+  'correct': instance.correct,
   'subject': instance.subject,
   'exam': instance.exam,
   'createdAt': instance.createdAt?.toIso8601String(),
-};
-
-const _$TypeEnumMap = {Type.SINGLE_CHOICE: 'single_choice'};
-
-const _$CorrectEnumMap = {
-  Correct.A1: 'A1',
-  Correct.A2: 'A2',
-  Correct.A3: 'A3',
-  Correct.A4: 'A4',
 };
 
 Answer _$AnswerFromJson(Map<String, dynamic> json) => Answer(
@@ -65,6 +56,13 @@ Answer _$AnswerFromJson(Map<String, dynamic> json) => Answer(
 Map<String, dynamic> _$AnswerToJson(Answer instance) => <String, dynamic>{
   'answer': instance.answer,
   'key': _$CorrectEnumMap[instance.key],
+};
+
+const _$CorrectEnumMap = {
+  Correct.A1: 'A1',
+  Correct.A2: 'A2',
+  Correct.A3: 'A3',
+  Correct.A4: 'A4',
 };
 
 Exam _$ExamFromJson(Map<String, dynamic> json) => Exam(
