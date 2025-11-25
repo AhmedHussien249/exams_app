@@ -1,5 +1,7 @@
 // lib/core/routing/app_router.dart
 
+import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
 import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
@@ -23,13 +25,13 @@ class Routes {
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.loginPath,
+    initialLocation: _getInitialRoute(),
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
-        path: Routes.loginPath,              // '/login'
-        name: Routes.loginName,              // 'login'
-        builder: (context, state) =>  LoginScreen(),
+        path: Routes.loginPath,
+        name: Routes.loginName,
+        builder: (context, state) => LoginScreen(),
       ),
 
       /// ====== SIGN UP SCREEN ======
@@ -52,4 +54,16 @@ class AppRouter {
       ),
     ],
   );
+  static String _getInitialRoute() {
+    final prefs = getIt<AppPreferences>();
+
+    final bool isLoggedIn = prefs.isLoggedIn();
+    final bool isRemembered = prefs.isRemembered();
+
+    if (isLoggedIn && isRemembered) {
+      return Routes.homePath;
+    }
+
+    return Routes.loginPath;
+  }
 }

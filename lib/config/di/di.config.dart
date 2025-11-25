@@ -29,7 +29,7 @@ import '../../features/forget_password/Domain/use_cases/forget_password_use_case
 import '../../features/forget_password/presentation/view_model/forget_password_view_model.dart'
     as _i416;
 import '../../features/login/api/api_client/login_api_service.dart' as _i427;
-import '../../features/login/api/darasources/login_remote_datasource_impl.dart'
+import '../../features/login/api/datasources/login_remote_datasource_impl.dart'
     as _i549;
 import '../../features/login/data/datasources/login_remote_datasource_contract.dart'
     as _i815;
