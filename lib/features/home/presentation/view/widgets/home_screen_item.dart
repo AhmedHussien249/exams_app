@@ -10,7 +10,7 @@ class HomeScreenItem extends StatelessWidget {
     required this.title,
   });
   final String title;
-  final String imagePath; 
+  final String imagePath;
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -18,12 +18,12 @@ class HomeScreenItem extends StatelessWidget {
       color: ColorsManager.textWhite,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
       child: SizedBox(
-        height: 90.h, 
+        height: 90.h,
         width: double
-            .infinity, 
+            .infinity,
         child: InkWell(
           onTap: () {
-          
+
             debugPrint('Language setting tapped!');
           },
 
