@@ -1,5 +1,6 @@
 class AppStrings {
   static const String appTitle = "Exams App";
+  static const String exams = "Exams";
   static const String cancel = "Cancel";
   static const String ok = "OK";
   static const String retry = "Retry";
@@ -12,6 +13,8 @@ class AppStrings {
   static const String start = "Start";
   static const String defaultLanguageCode = "en";
   static const String apiStatusSuccess = "success";
+  static const String apiStatusError = "error:";
+  static const String tryagain = "try again";
   static const String search = "search";
   // ============= LOGIN SCREEN =============
 
@@ -29,6 +32,7 @@ class AppStrings {
 
   static const String userNameLabel = "User name";
   static const String userNameHint = "Enter your user name";
+  
   static const String firstNameLabel = "First name";
   static const String firstNameHint = "Enter your first name";
   static const String lastNameLabel = "Last name";
@@ -102,6 +106,9 @@ class AppStrings {
   static const String errorServerError = "Server error. Please try again later";
   static const String errorUnknown = "Something went wrong. Please try again";
   static const String errorEmailNotFound = "Email not found";
+  static const String errorUnauthorized = "Unauthorized access"; // Added
+  static const String errorMapping = "Data mapping error"; // Added
+  static const String timeOut = "Time Out!";
 
   // ============= SUCCESS MESSAGES =============
 
@@ -127,8 +134,30 @@ class AppStrings {
   static const String textdetails ="Lorem ipsum dolor sit amet consectetur.";
 
 
+  // ============= Exam =============
+
+  static const String selectTheCorrectlysentence =
+      "Select the correctly punctuated sentence.";
+
+  static const String finish = "Finish";
+
+  static const String viewScore = "View score";
+  static const String examScore = "Exam score";
+  static const String yourScore = "Your Score";
+  static const String correct = "correct";
+  static const String incorrect = "incorrect";
+  static const String showResults = "Show results";
+  static const String startAgain = "Start again";
+
   // ============= GENERAL =============
+
+  // ============= QUESTIONS REPO =============
+  static const String noDataFound = "No data found";
+  static const String examDurationNotFound = "Exam duration not found.";
+  static const String noQuestionText = "No question text";
 }
+
+
 
 class HomeStrings {
   static const String explore = 'Explore';

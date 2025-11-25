@@ -12,6 +12,7 @@ class AppTextButton extends StatelessWidget {
   final String buttonText;
   final TextStyle textStyle;
   final VoidCallback onPressed;
+  final Color? borderColor;
   const AppTextButton({
     super.key,
     this.borderRadius,
@@ -23,6 +24,7 @@ class AppTextButton extends StatelessWidget {
     required this.buttonText,
     required this.textStyle,
     required this.onPressed,
+    this.borderColor,
   });
 
   @override
@@ -32,6 +34,7 @@ class AppTextButton extends StatelessWidget {
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 16.0),
+            side: BorderSide(color: borderColor ?? Colors.transparent),
           ),
         ),
         backgroundColor: WidgetStatePropertyAll(
