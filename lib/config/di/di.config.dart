@@ -14,7 +14,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
-import '../../core/interceptor/auth_interceptor.dart' as _i144;
+import '../../core/interceptors/auth_interceptors.dart' as _i41;
 import '../../core/storage/app_preferences.dart' as _i59;
 import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
 import '../../features/exam_tab/api/data_sources/get_all_exams_remote_datasource_imple.dart'
@@ -105,17 +105,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i144.AuthInterceptor>(
-      () => _i144.AuthInterceptor(gh<_i59.AppPreferences>()),
-    );
-    gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i144.AuthInterceptor>()));
-    gh.factory<_i270.AuthInterceptor>(
-      () => _i270.AuthInterceptor(gh<_i59.AppPreferences>()),
-    );
     gh.factory<_i41.AuthInterceptor>(
       () => _i41.AuthInterceptor(gh<_i59.AppPreferences>()),
     );
-    gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i270.AuthInterceptor>()));
+    gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i41.AuthInterceptor>()));
     gh.lazySingleton<_i776.ApiClient>(() => _i776.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i970.ApiClient>(() => _i970.ApiClient(gh<_i361.Dio>()));
@@ -131,6 +124,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i447.ForgetPasswordRemoteDataSourceContract>(
       () => _i742.ForgetPasswordRemoteDatasourceImple(gh<_i421.ApiClient>()),
     );
+    gh.factory<_i970.QuestionsRemoteDataSourceContract>(
+      () => _i709.QuestionsRemoteDataSourceImpl(gh<_i849.QuestionsApiClient>()),
+    );
     gh.factory<_i480.HomeRemoteDatasourceContract>(
       () => _i746.HomeRemoteDatasourceImpe(gh<_i970.ApiClient>()),
     );
@@ -138,6 +134,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i880.ForgetPasswordRepoImple(
         gh<_i447.ForgetPasswordRemoteDataSourceContract>(),
       ),
+    );
+    gh.factory<_i396.HomeRepoContract>(
+      () => _i14.HomeRepoImple(gh<_i480.HomeRemoteDatasourceContract>()),
     );
     gh.factory<_i46.QuestionsRepoContract>(
       () =>
@@ -154,6 +153,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i1061.GetQuestionsUseCase>(
       () => _i1061.GetQuestionsUseCase(gh<_i46.QuestionsRepoContract>()),
+    );
+    gh.factory<_i155.GetAllExamsRemoteDataSourceContract>(
+      () => _i343.GetAllExamsRemoteDataSourceImple(gh<_i776.ApiClient>()),
+    );
+    gh.factory<_i815.LoginRemoteDatasourceContract>(
+      () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
     );
     gh.factory<_i912.QuestionsViewModel>(
       () => _i912.QuestionsViewModel(gh<_i1061.GetQuestionsUseCase>()),

@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:exams_app/core/constants/api_constants.dart';
-import 'package:exams_app/core/interceptor/auth_interceptor.dart';
+import 'package:exams_app/core/interceptors/auth_interceptors.dart';
 import 'package:injectable/injectable.dart';
 
 @module
