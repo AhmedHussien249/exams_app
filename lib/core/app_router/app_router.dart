@@ -2,6 +2,11 @@
 
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/storage/app_preferences.dart';
+import 'package:exams_app/features/exam_tab/domain/entities/exam_entity.dart';
+import 'package:exams_app/features/exam_tab/presentation/view_model/exams_events.dart';
+import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_model.dart';
+import 'package:exams_app/features/exam_tab/presentation/views/screens/exam_details_view.dart';
+import 'package:exams_app/features/exam_tab/presentation/views/screens/exam_tap_view.dart';
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
 import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
@@ -9,6 +14,7 @@ import 'package:exams_app/features/questions/presentation/views/screens/exam_sco
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 /// ====== Define all routes and route names ======
@@ -60,10 +66,34 @@ class AppRouter {
         name: Routes.forgetPasswordFlowName,
         builder: (context, state) => const ForgetPasswordPageView(),
       ),
+
+      /// ====== HOME SCREEN ======
       GoRoute(
         path: Routes.homePath,
         name: Routes.homeName,
         builder: (context, state) => const HomeScreen(),
+      ),
+
+      /// ====== EXAM TAP SCREEN ======
+      GoRoute(
+        path: Routes.examTapPath,
+        name: Routes.examTapName,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (_) =>
+                getIt<ExamsViewModel>()..doIntent(GetAllExamsEvents()),
+            child: const ExamTapView(),
+          );
+        },
+      ),
+
+      GoRoute(
+        name: Routes.examDetailsName,
+        path: Routes.examDetailsPath,
+        builder: (context, state) {
+          final exam = state.extra as ExamEntity;
+          return ExamDetailsView(exam: exam);
+        },
       ),
 
       /// ====== EXAM SCREEN ======

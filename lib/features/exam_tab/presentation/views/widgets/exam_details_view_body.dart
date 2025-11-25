@@ -113,7 +113,7 @@ class ExamDetailsViewBody extends StatelessWidget {
                 textStyle:
                     TextStyles.font16Black.copyWith(color: Colors.white),
                 onPressed: () {
-                
+                  context.pushNamed(Routes.questionName, extra: exam.id);
                 },
               ),
             ],

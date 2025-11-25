@@ -34,9 +34,9 @@ class Question {
   @JsonKey(name: "answers")
   List<Answer>? answers;
   @JsonKey(name: "type")
-  Type? type;
+  String? type;
   @JsonKey(name: "correct")
-  Correct? correct;
+  String? correct;
   @JsonKey(name: "subject")
   String? subject;
   @JsonKey(name: "exam")
