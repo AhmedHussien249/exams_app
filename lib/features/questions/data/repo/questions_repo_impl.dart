@@ -68,7 +68,7 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
       questionText: apiQuestion.question ?? AppStrings.noQuestionText,
       options: apiQuestion.answers?.map((a) => a.answer ?? '').toList() ?? [],
       answerKeys:
-          apiQuestion.answers?.map((a) => a.key?.name ?? '').toList() ?? [],
+          apiQuestion.answers?.map((a) => a.key ?? '').toList() ?? [],
       correctKey: apiQuestion.correct ?? '',
       type: type,
     );
