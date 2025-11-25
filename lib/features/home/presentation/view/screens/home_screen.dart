@@ -1,6 +1,6 @@
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/custom_bottum_navigation_bar.dart';
+import 'package:exams_app/features/home/presentation/view/widgets/custom_buttom_navigation_bar.dart';
 import 'package:exams_app/features/home/presentation/view/widgets/home_screen_body.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_events.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_view_model.dart';

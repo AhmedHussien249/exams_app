@@ -1,6 +1,7 @@
 // lib/core/routing/app_router.dart
 
 import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/exam_tab/domain/entities/exam_entity.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_events.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_model.dart';
