@@ -40,8 +40,8 @@ import '../../features/home/domain/use_case/home_use_case.dart' as _i353;
 import '../../features/home/presentation/view_model/home_view_model.dart'
     as _i77;
 import '../../features/login/api/api_client/login_api_service.dart' as _i427;
-import '../../features/login/api/darasources/login_remote_datasource_impl.dart'
-    as _i549;
+import '../../features/login/api/datasources/login_remote_datasource_impl.dart'
+    as _i927;
 import '../../features/login/data/datasources/login_remote_datasource_contract.dart'
     as _i815;
 import '../../features/login/data/repo/login_repository_impl.dart' as _i201;
@@ -108,14 +108,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i334.ForgetPasswordUseCase>(
       () => _i334.ForgetPasswordUseCase(gh<_i880.ForgetPasswordRepoContract>()),
     );
-    gh.factory<_i815.LoginRemoteDatasourceContract>(
-      () => _i549.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
-    );
     gh.factory<_i588.SignUpRemoteDatasourceContract>(
       () => _i45.SignUpRemoteDatasourceImpl(gh<_i523.SignUpApiClient>()),
     );
     gh.factory<_i416.ForgetPasswordViewModel>(
       () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
+    );
+    gh.factory<_i815.LoginRemoteDatasourceContract>(
+      () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(

@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:exams_app/core/constants/api_errors_constants';
+import 'package:exams_app/core/constants/api_errors_constants.dart';
 
 class ErrorHandler {
   static String handleError(dynamic error) {
@@ -45,8 +45,8 @@ class ErrorHandler {
       final data = error.response?.data;
       if (data is Map<String, dynamic>) {
         return data['message']?.toString() ??
-            data['error']?.toString() ??
-            defaultMessage;
+               data['error']?.toString() ??
+               defaultMessage;
       }
       return defaultMessage;
     } catch (e) {
