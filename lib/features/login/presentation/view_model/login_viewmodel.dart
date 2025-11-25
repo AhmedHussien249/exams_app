@@ -66,8 +66,12 @@ class LoginViewModel extends Cubit<LoginStates> {
   }
 
   void _addListeners() {
-    emailController.addListener(() => doIntent(UpdateButtonState()));
-    passwordController.addListener(() => doIntent(UpdateButtonState()));
+    emailController.addListener(_onTextChanged);
+    passwordController.addListener(_onTextChanged);
+  }
+
+  void _onTextChanged() {
+    doIntent(UpdateButtonState());
   }
 
   void _loadRememberMe() {
@@ -76,6 +80,8 @@ class LoginViewModel extends Cubit<LoginStates> {
   }
 
   void _removeListenersAndDispose() {
+    emailController.removeListener(_onTextChanged);
+    passwordController.removeListener(_onTextChanged);
     emailController.dispose();
     passwordController.dispose();
   }
@@ -103,7 +109,11 @@ class LoginViewModel extends Cubit<LoginStates> {
   }
 
   Future<void> _doLogin(DoLoginEvent event) async {
-    emit(state.copyWith(loginState: BaseState<UserEntity>(isLoading: true)));
+    emit(
+      state.copyWith(
+        loginState: BaseState<UserEntity>(isLoading: true, errorMessage: null),
+      ),
+    );
 
     final response = await _loginUseCase.call(
       email: event.email,

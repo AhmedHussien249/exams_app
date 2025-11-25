@@ -7,7 +7,7 @@ import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
-import 'package:exams_app/features/sign_up/data/models/password_field_model.dart';
+import 'package:exams_app/features/sign_up/presentation/models/password_field_model.dart';
 import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_events.dart';
 import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_states.dart';
 import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_view_model.dart';

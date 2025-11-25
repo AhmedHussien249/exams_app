@@ -7,4 +7,4 @@ abstract class PreferencesModule {
   @lazySingleton
   Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
 }
-  
+

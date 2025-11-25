@@ -1,7 +1,7 @@
 // lib/features/sign_up/presentation/views/widgets/signup_form_fields.dart
 
 import 'package:exams_app/core/helpers/spacing.dart';
-import 'package:exams_app/features/sign_up/data/models/password_field_model.dart';
+import 'package:exams_app/features/sign_up/presentation/models/password_field_model.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/email_field.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/name_fields_row.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/password_field_row.dart';

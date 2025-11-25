@@ -34,12 +34,12 @@ class Routes {
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.loginPath,
+    initialLocation: _getInitialRoute(),
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(
-        path: Routes.loginPath, // '/login'
-        name: Routes.loginName, // 'login'
+        path: Routes.loginPath,
+        name: Routes.loginName,
         builder: (context, state) => LoginScreen(),
       ),
 
@@ -83,4 +83,16 @@ class AppRouter {
 
     ],
   );
+  static String _getInitialRoute() {
+    final prefs = getIt<AppPreferences>();
+
+    final bool isLoggedIn = prefs.isLoggedIn();
+    final bool isRemembered = prefs.isRemembered();
+
+    if (isLoggedIn && isRemembered) {
+      return Routes.homePath;
+    }
+
+    return Routes.loginPath;
+  }
 }

@@ -12,10 +12,12 @@ class AppTextFormField extends StatelessWidget {
   final String hintText;
   final bool? isObscureText;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final Color? backgroundColor;
   final TextEditingController? controller;
   final Function(String?) validator;
   final String? labelText;
+  final BorderRadius? borderRadius;
 
   const AppTextFormField({
     super.key,
@@ -31,6 +33,8 @@ class AppTextFormField extends StatelessWidget {
     this.controller,
     required this.validator,
     this.labelText,
+    this.prefixIcon,
+    this.borderRadius,
   });
 
   @override
@@ -62,7 +66,7 @@ class AppTextFormField extends StatelessWidget {
             enabledBorder ??
             OutlineInputBorder(
               borderSide: BorderSide(
-                color: ColorsManager.textGrayDark,
+                color: ColorsManager.textGrayLight,
                 width: 1.3.w,
               ),
               //    borderRadius: BorderRadius.circular(12.r),
@@ -81,6 +85,8 @@ class AppTextFormField extends StatelessWidget {
         hintStyle: hintStyle ?? TextStyles.font14GrayLight,
         hintText: hintText,
         suffixIcon: suffixIcon,
+        prefixIcon: prefixIcon,
+        prefixIconColor: ColorsManager.textGrayLight,
         fillColor: backgroundColor ?? ColorsManager.textWhite,
         filled: true,
       ),
