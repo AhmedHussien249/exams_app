@@ -48,21 +48,12 @@ Map<String, dynamic> _$QuestionToJson(Question instance) => <String, dynamic>{
   'createdAt': instance.createdAt?.toIso8601String(),
 };
 
-Answer _$AnswerFromJson(Map<String, dynamic> json) => Answer(
-  answer: json['answer'] as String?,
-  key: $enumDecodeNullable(_$CorrectEnumMap, json['key']),
-);
+Answer _$AnswerFromJson(Map<String, dynamic> json) =>
+    Answer(answer: json['answer'] as String?, key: json['key'] as String?);
 
 Map<String, dynamic> _$AnswerToJson(Answer instance) => <String, dynamic>{
   'answer': instance.answer,
-  'key': _$CorrectEnumMap[instance.key],
-};
-
-const _$CorrectEnumMap = {
-  Correct.A1: 'A1',
-  Correct.A2: 'A2',
-  Correct.A3: 'A3',
-  Correct.A4: 'A4',
+  'key': instance.key,
 };
 
 Exam _$ExamFromJson(Map<String, dynamic> json) => Exam(
