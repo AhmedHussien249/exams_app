@@ -1,5 +1,3 @@
-// lib/core/validators/form_validators.dart
-
 import 'package:exams_app/core/helpers/app_regex.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 

@@ -1,4 +1,3 @@
-// lib/core/models/password_field_data.dart
 
 import 'package:flutter/material.dart';
 

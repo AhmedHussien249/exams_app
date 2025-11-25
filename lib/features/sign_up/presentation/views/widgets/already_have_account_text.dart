@@ -4,6 +4,7 @@ import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/font_weight_helper.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AlreadyHaveAccountText extends StatelessWidget {
   const AlreadyHaveAccountText({super.key});
@@ -15,7 +16,7 @@ class AlreadyHaveAccountText extends StatelessWidget {
       children: [
         Text(AppStrings.alreadyHaveAccount, style: TextStyles.font14GrayLight),
         GestureDetector(
-          onTap: () => Navigator.pop(context),
+          onTap: () => context.pop(),
           child: Text(
             AppStrings.login,
             style: TextStyles.font14GrayLight.copyWith(
