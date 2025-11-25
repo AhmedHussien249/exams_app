@@ -59,7 +59,7 @@ class AppTextFormField extends StatelessWidget {
                 color: ColorsManager.mainBlue,
                 width: 1.3.w,
               ),
-              borderRadius: borderRadius ?? BorderRadius.circular(0),
+              //   borderRadius: BorderRadius.circular(12.r),
             ),
 
         enabledBorder:
@@ -69,17 +69,17 @@ class AppTextFormField extends StatelessWidget {
                 color: ColorsManager.textGrayLight,
                 width: 1.3.w,
               ),
-              borderRadius: borderRadius ?? BorderRadius.circular(0),
+              //    borderRadius: BorderRadius.circular(12.r),
             ),
 
         errorBorder: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.red, width: 1.3.w),
-          borderRadius: borderRadius ?? BorderRadius.circular(0),
+          //   borderRadius: BorderRadius.circular(12.r),
         ),
 
         focusedErrorBorder: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.red, width: 1.3.w),
-          borderRadius: borderRadius ?? BorderRadius.circular(0),
+          //  borderRadius: BorderRadius.circular(12.r),
         ),
 
         hintStyle: hintStyle ?? TextStyles.font14GrayLight,

@@ -9,9 +9,10 @@ class AppStrings {
   static const String back = "Back";
   static const String skip = "Skip";
   static const String done = "Done";
-  static const String search = "search";
+  static const String start = "Start";
   static const String defaultLanguageCode = "en";
   static const String apiStatusSuccess = "success";
+  static const String search = "search";
   // ============= LOGIN SCREEN =============
 
   static const String emailLabel = "Email";
@@ -118,6 +119,13 @@ class AppStrings {
   static const String loadingSendingCode = "Sending code...";
   static const String loadingVerifying = "Verifying...";
   static const String loadingResettingPassword = "Resetting password...";
+  static const String from = "From:";
+  static const String to = "To:";
+  static const String minutes ="Minutes";
+  static const String question ="Questions";
+  static const String instructions ="Instructions";
+  static const String textdetails ="Lorem ipsum dolor sit amet consectetur.";
+
 
   // ============= GENERAL =============
 }
