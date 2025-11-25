@@ -12,10 +12,12 @@ class AppTextFormField extends StatelessWidget {
   final String hintText;
   final bool? isObscureText;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final Color? backgroundColor;
   final TextEditingController? controller;
   final Function(String?) validator;
   final String? labelText;
+  final BorderRadius? borderRadius;
 
   const AppTextFormField({
     super.key,
@@ -31,6 +33,8 @@ class AppTextFormField extends StatelessWidget {
     this.controller,
     required this.validator,
     this.labelText,
+    this.prefixIcon,
+    this.borderRadius,
   });
 
   @override
@@ -40,57 +44,54 @@ class AppTextFormField extends StatelessWidget {
       decoration: InputDecoration(
         errorMaxLines: 5,
         isDense: true,
-        contentPadding: contentPadding ??
+        contentPadding:
+            contentPadding ??
             EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
 
         labelText: labelText,
         labelStyle: TextStyles.font12GrayDark,
         floatingLabelBehavior: FloatingLabelBehavior.always,
 
-        focusedBorder: focusedBorder ??
+        focusedBorder:
+            focusedBorder ??
             OutlineInputBorder(
               borderSide: BorderSide(
                 color: ColorsManager.mainBlue,
                 width: 1.3.w,
               ),
-           //   borderRadius: BorderRadius.circular(12.r),
+              //   borderRadius: BorderRadius.circular(12.r),
             ),
 
-        enabledBorder: enabledBorder ??
+        enabledBorder:
+            enabledBorder ??
             OutlineInputBorder(
               borderSide: BorderSide(
-                color: ColorsManager.textGrayDark,
+                color: ColorsManager.textGrayLight,
                 width: 1.3.w,
               ),
-          //    borderRadius: BorderRadius.circular(12.r),
+              //    borderRadius: BorderRadius.circular(12.r),
             ),
 
         errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-            width: 1.3.w,
-          ),
-       //   borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide(color: Colors.red, width: 1.3.w),
+          //   borderRadius: BorderRadius.circular(12.r),
         ),
 
         focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-            width: 1.3.w,
-          ),
-        //  borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide(color: Colors.red, width: 1.3.w),
+          //  borderRadius: BorderRadius.circular(12.r),
         ),
 
-        hintStyle: hintStyle ??
-            TextStyles.font14GrayLight,
+        hintStyle: hintStyle ?? TextStyles.font14GrayLight,
         hintText: hintText,
         suffixIcon: suffixIcon,
+        prefixIcon: prefixIcon,
+        prefixIconColor: ColorsManager.textGrayLight,
         fillColor: backgroundColor ?? ColorsManager.textWhite,
         filled: true,
       ),
       obscureText: isObscureText ?? false,
-      style: inputTextStyle ??
-          TextStyles.font16Black.copyWith(fontSize: 14.sp),
+      style: inputTextStyle ?? TextStyles.font16Black.copyWith(fontSize: 14.sp),
       validator: (value) {
         return validator(value);
       },

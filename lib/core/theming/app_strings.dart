@@ -10,10 +10,13 @@ class AppStrings {
   static const String back = "Back";
   static const String skip = "Skip";
   static const String done = "Done";
+  static const String start = "Start";
   static const String defaultLanguageCode = "en";
   static const String apiStatusSuccess = "success";
   static const String apiStatusError = "error:";
   static const String tryagain = "try again";
+  static const String search = "search";
+  // ============= LOGIN SCREEN =============
 
   static const String emailLabel = "Email";
   static const String emailHint = "Enter your email";
@@ -29,6 +32,7 @@ class AppStrings {
 
   static const String userNameLabel = "User name";
   static const String userNameHint = "Enter your user name";
+  
   static const String firstNameLabel = "First name";
   static const String firstNameHint = "Enter your first name";
   static const String lastNameLabel = "Last name";
@@ -122,6 +126,13 @@ class AppStrings {
   static const String loadingSendingCode = "Sending code...";
   static const String loadingVerifying = "Verifying...";
   static const String loadingResettingPassword = "Resetting password...";
+  static const String from = "From:";
+  static const String to = "To:";
+  static const String minutes ="Minutes";
+  static const String question ="Questions";
+  static const String instructions ="Instructions";
+  static const String textdetails ="Lorem ipsum dolor sit amet consectetur.";
+
 
   // ============= Exam =============
 
@@ -146,8 +157,12 @@ class AppStrings {
   static const String noQuestionText = "No question text";
 }
 
-class NavStrings {
+
+
+class HomeStrings {
   static const String explore = 'Explore';
   static const String result = 'Result';
   static const String profile = 'Profile';
+  static const String logo = 'Survey';
+  static const String browseBySubject = "Browse by subject";
 }

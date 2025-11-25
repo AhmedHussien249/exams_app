@@ -8,12 +8,8 @@ class VerifyResetCodeResponse {
   VerifyResetCodeResponse({this.status});
 
   factory VerifyResetCodeResponse.fromJson(Map<String, dynamic> json) =>
-      VerifyResetCodeResponse(
-        status: json['status'] as String?,
-      );
-       VerifyResetCodeEntity toEntity() {
-    return VerifyResetCodeEntity(
-      status: status ?? 'success',
-    );
+      VerifyResetCodeResponse(status: json['status'] as String?);
+  VerifyResetCodeEntity toEntity() {
+    return VerifyResetCodeEntity(status: status ?? 'success');
   }
 }

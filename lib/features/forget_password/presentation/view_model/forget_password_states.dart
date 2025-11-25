@@ -4,22 +4,17 @@ import 'package:exams_app/features/forget_password/Domain/entities/reset_passwor
 import 'package:exams_app/features/forget_password/Domain/entities/verifiy_reset_code_entity.dart';
 
 class ForgetPasswordStates {
-   BaseState<ForgetPasswordEntity>? forgetPasswordState;
-   BaseState<VerifyResetCodeEntity>? verifyResetCodeState;
-   BaseState<ResetPasswordEntity>? resetPasswordState;
+  BaseState<ForgetPasswordEntity>? forgetPasswordState;
+  BaseState<VerifyResetCodeEntity>? verifyResetCodeState;
+  BaseState<ResetPasswordEntity>? resetPasswordState;
 
-  
   final bool isNewPasswordObscure;
   final bool isConfirmPasswordObscure;
   final bool isButtonEnabled;
 
-  
   final String? currentEmail;
 
-  
- 
-
-   ForgetPasswordStates({
+  ForgetPasswordStates({
     this.forgetPasswordState,
     this.verifyResetCodeState,
     this.resetPasswordState,
@@ -28,7 +23,7 @@ class ForgetPasswordStates {
     this.isButtonEnabled = false,
     this.currentEmail,
   });
-ForgetPasswordStates copyWith({
+  ForgetPasswordStates copyWith({
     BaseState<ForgetPasswordEntity>? forgetPasswordState,
     BaseState<VerifyResetCodeEntity>? verifyResetCodeState,
     BaseState<ResetPasswordEntity>? resetPasswordState,
@@ -48,5 +43,4 @@ ForgetPasswordStates copyWith({
       currentEmail: currentEmail ?? this.currentEmail,
     );
   }
- 
 }

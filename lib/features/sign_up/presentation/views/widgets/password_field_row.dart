@@ -5,16 +5,13 @@ import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
 import 'package:exams_app/core/form_validator/form_validators.dart';
-import 'package:exams_app/features/sign_up/data/models/password_field_model.dart';
+import 'package:exams_app/features/sign_up/presentation/models/password_field_model.dart';
 import 'package:flutter/material.dart';
 
 class PasswordFieldsRow extends StatelessWidget {
   final PasswordFieldData data;
 
-  const PasswordFieldsRow({
-    super.key,
-    required this.data,
-  });
+  const PasswordFieldsRow({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
