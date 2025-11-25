@@ -7,35 +7,31 @@ class TextStyles {
   static TextStyle font20Black = TextStyle(
     fontSize: 20.sp,
     fontWeight: FontWeightHelper.medium,
-    color: ColorsManager.textBlack
+    color: ColorsManager.textBlack,
   );
   static TextStyle font14GrayLight = TextStyle(
     fontSize: 14.sp,
     fontWeight: FontWeightHelper.regular,
-    color: ColorsManager.textGrayLight
+    color: ColorsManager.textGrayLight,
   );
   static TextStyle font12GrayDark = TextStyle(
     fontSize: 12.sp,
     fontWeight: FontWeightHelper.regular,
-    color: ColorsManager.textGrayDark
+    color: ColorsManager.textGrayDark,
   );
   static TextStyle font16White = TextStyle(
     fontSize: 16.sp,
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.textWhite,
-  
-    
   );
   static TextStyle font16Black = TextStyle(
     fontSize: 16.sp,
     fontWeight: FontWeightHelper.regular,
-    color: ColorsManager.textBlack
-    
+    color: ColorsManager.textBlack,
   );
   static TextStyle font18Black = TextStyle(
     fontSize: 18.sp,
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.textBlack,
-    
   );
 }

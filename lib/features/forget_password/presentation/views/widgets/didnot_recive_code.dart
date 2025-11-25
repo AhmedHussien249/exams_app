@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 
 class DidnotReciveCode extends StatelessWidget {
   const DidnotReciveCode({super.key, this.onTap});
-final void Function()? onTap;
+  final void Function()? onTap;
   @override
   Widget build(BuildContext context) {
     return Row(

@@ -11,6 +11,7 @@ import 'package:exams_app/features/forget_password/data/models/reset_password/re
 import 'package:exams_app/features/forget_password/data/models/reset_password/reset_password_response.dart';
 import 'package:exams_app/features/forget_password/data/models/verify_reset_code/verify_reset_code_request.dart';
 import 'package:injectable/injectable.dart';
+
 @Injectable(as: ForgetPasswordRepoContract)
 class ForgetPasswordRepoImple implements ForgetPasswordRepoContract {
   final ForgetPasswordRemoteDataSourceContract _dataSource;
@@ -19,39 +20,44 @@ class ForgetPasswordRepoImple implements ForgetPasswordRepoContract {
 
   @override
   Future<BaseResponse<ForgetPasswordEntity>> forgetPassword(
-    ForgetPasswordRequest request
+    ForgetPasswordRequest request,
   ) async {
     final response = await _dataSource.forgetPassword(request);
-    
+
     return switch (response) {
-      SuccessResponse<ForgetPasswordResponse>() => 
-        SuccessResponse(data: response.data.toEntity()),
-      ErrorResponse<ForgetPasswordResponse>() => 
-        ErrorResponse(errorMessage: response.errorMessage),
+      SuccessResponse<ForgetPasswordResponse>() => SuccessResponse(
+        data: response.data.toEntity(),
+      ),
+      ErrorResponse<ForgetPasswordResponse>() => ErrorResponse(
+        errorMessage: response.errorMessage,
+      ),
     };
   }
 
   @override
-  Future<BaseResponse<ResetPasswordEntity>> resetPassword(ResetPasswordRequest request)
- async {
-     final response = await _dataSource.resetPassword(request);
-    
+  Future<BaseResponse<ResetPasswordEntity>> resetPassword(
+    ResetPasswordRequest request,
+  ) async {
+    final response = await _dataSource.resetPassword(request);
+
     return switch (response) {
-      SuccessResponse<ResetPasswordResponse>() => 
-        SuccessResponse(data: response.data.toEntity()),
-      ErrorResponse<ResetPasswordResponse>() => 
-        ErrorResponse(errorMessage: response.errorMessage),
+      SuccessResponse<ResetPasswordResponse>() => SuccessResponse(
+        data: response.data.toEntity(),
+      ),
+      ErrorResponse<ResetPasswordResponse>() => ErrorResponse(
+        errorMessage: response.errorMessage,
+      ),
     };
-    
   }
+
   @override
-   Future<BaseResponse<VerifyResetCodeEntity>> verifyResetCode(VerifyResetCodeRequest request)async {
-    final response=await _dataSource.verifyResetCode(request);
-     return switch (response) {
+  Future<BaseResponse<VerifyResetCodeEntity>> verifyResetCode(
+    VerifyResetCodeRequest request,
+  ) async {
+    final response = await _dataSource.verifyResetCode(request);
+    return switch (response) {
       SuccessResponse() => SuccessResponse(data: response.data.toEntity()),
       ErrorResponse() => ErrorResponse(errorMessage: response.errorMessage),
     };
-    
   }
-  
 }

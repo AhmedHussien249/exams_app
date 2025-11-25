@@ -6,11 +6,12 @@ import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'login_api_service.g.dart';
+
 @injectable
 @RestApi(baseUrl: ApiConstants.apiBaseUrl)
 abstract class LoginApiClient {
   @factoryMethod
-factory LoginApiClient(Dio dio) = _LoginApiClient;
+  factory LoginApiClient(Dio dio) = _LoginApiClient;
 
   @POST(ApiConstants.login)
   Future<LoginResponse> login(@Body() LoginRequest loginRequest);
