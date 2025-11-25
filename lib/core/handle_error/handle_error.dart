@@ -11,7 +11,8 @@ class ErrorHandler {
 
   static String _handleDioError(DioException error) {
     return switch (error.type) {
-      DioExceptionType.connectionTimeout => ApiErrorsConstants.connectionTimeoutError,
+      DioExceptionType.connectionTimeout =>
+        ApiErrorsConstants.connectionTimeoutError,
       DioExceptionType.sendTimeout => ApiErrorsConstants.sendTimeoutError,
       DioExceptionType.receiveTimeout => ApiErrorsConstants.receiveTimeoutError,
       DioExceptionType.badResponse => _handleBadResponse(error),
@@ -36,7 +37,10 @@ class ErrorHandler {
     };
   }
 
-  static String _extractErrorMessage(DioException error, String defaultMessage) {
+  static String _extractErrorMessage(
+    DioException error,
+    String defaultMessage,
+  ) {
     try {
       final data = error.response?.data;
       if (data is Map<String, dynamic>) {

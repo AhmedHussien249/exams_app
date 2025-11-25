@@ -11,10 +11,7 @@ import 'package:flutter/material.dart';
 class PasswordFieldsRow extends StatelessWidget {
   final PasswordFieldData data;
 
-  const PasswordFieldsRow({
-    super.key,
-    required this.data,
-  });
+  const PasswordFieldsRow({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {

@@ -8,12 +8,12 @@ class PasswordSubTittleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Text(
-                  AppStrings.forgetPasswordInstruction,
-                  style: TextStyles.font14GrayLight.copyWith(
-                    color: ColorsManager.textGrayDark,
-                  ),
-                  textAlign: TextAlign.center,
-                );
+    return Text(
+      AppStrings.forgetPasswordInstruction,
+      style: TextStyles.font14GrayLight.copyWith(
+        color: ColorsManager.textGrayDark,
+      ),
+      textAlign: TextAlign.center,
+    );
   }
 }

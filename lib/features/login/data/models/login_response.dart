@@ -39,7 +39,7 @@ class User {
   @JsonKey(name: "isVerified")
   bool? isVerified;
   @JsonKey(name: "createdAt")
-  DateTime? createdAt; 
+  DateTime? createdAt;
 
   User({
     this.id,
@@ -57,7 +57,6 @@ class User {
 
   Map<String, dynamic> toJson() => _$UserToJson(this);
 
-  
   UserEntity toDomain() {
     return UserEntity(
       username: username ?? '',

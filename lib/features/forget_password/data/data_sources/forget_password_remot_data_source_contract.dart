@@ -7,7 +7,13 @@ import 'package:exams_app/features/forget_password/data/models/verify_reset_code
 import 'package:exams_app/features/forget_password/data/models/verify_reset_code/verify_reset_code_response.dart';
 
 abstract class ForgetPasswordRemoteDataSourceContract {
-  Future<BaseResponse<ForgetPasswordResponse>> forgetPassword(ForgetPasswordRequest request);
-  Future<BaseResponse<VerifyResetCodeResponse>>verifyResetCode(VerifyResetCodeRequest request);
-   Future<BaseResponse<ResetPasswordResponse>>resetPassword(ResetPasswordRequest request);
+  Future<BaseResponse<ForgetPasswordResponse>> forgetPassword(
+    ForgetPasswordRequest request,
+  );
+  Future<BaseResponse<VerifyResetCodeResponse>> verifyResetCode(
+    VerifyResetCodeRequest request,
+  );
+  Future<BaseResponse<ResetPasswordResponse>> resetPassword(
+    ResetPasswordRequest request,
+  );
 }
