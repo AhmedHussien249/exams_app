@@ -10,7 +10,7 @@ import 'package:exams_app/features/home/presentation/view/screens/home_screen.da
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/exam_score.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
-import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
+import 'package:exams_app/features/results/domain/entity/exam_result_entity.dart';
 import 'package:exams_app/features/results/presentation/views/screens/result_details_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
 import 'package:flutter/material.dart';
@@ -131,7 +131,7 @@ class AppRouter {
         path: Routes.resultDetailsPath,
         name: Routes.resultDetailsName,
         builder: (context, state) {
-          final result = state.extra as CachedExamResult;
+          final result = state.extra as ExamResultEntity;
           return ResultDetailsScreen(result: result);
         },
       ),

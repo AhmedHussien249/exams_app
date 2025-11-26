@@ -75,11 +75,15 @@ import '../../features/questions/domain/use_case/get_questions_use_case.dart'
     as _i1061;
 import '../../features/questions/presentation/view_model/questions_view_model.dart'
     as _i912;
+import '../../features/results/data/data_source/results_local_data_source_contract.dart'
+    as _i1037;
 import '../../features/results/data/repo/results_repo_impl.dart' as _i47;
 import '../../features/results/domain/repos/results_repo_contract.dart'
     as _i779;
 import '../../features/results/domain/usecases/get_results_use_case.dart'
     as _i780;
+import '../../features/results/local_data/data_source/results_local_data_source_impl.dart'
+    as _i923;
 import '../../features/results/presentation/view_model/results_view_model.dart'
     as _i245;
 import '../../features/sign_up/api/api_client/sign_up_api_client.dart' as _i523;
@@ -112,8 +116,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
+    gh.factory<_i1037.ResultsLocalDataSourceContract>(
+      () => _i923.ResultsLocalDataSourceImpl(gh<_i59.AppPreferences>()),
+    );
     gh.factory<_i779.ResultsRepoContract>(
-      () => _i47.ResultsRepoImpl(gh<_i59.AppPreferences>()),
+      () => _i47.ResultsRepoImpl(gh<_i1037.ResultsLocalDataSourceContract>()),
     );
     gh.factory<_i41.AuthInterceptor>(
       () => _i41.AuthInterceptor(gh<_i59.AppPreferences>()),

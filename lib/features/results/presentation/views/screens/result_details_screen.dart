@@ -4,14 +4,14 @@ import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
-import 'package:exams_app/features/results/data/models/cached_exam_result.dart'; // تأكد من المسار
+import 'package:exams_app/features/results/domain/entity/exam_result_entity.dart';
 import 'package:exams_app/features/results/presentation/views/widgets/question_result_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ResultDetailsScreen extends StatelessWidget {
-  final CachedExamResult result;
+  final ExamResultEntity result;
 
   const ResultDetailsScreen({super.key, required this.result});
 

@@ -1,6 +1,6 @@
 import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/config/base_state/base_state.dart';
-import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
+import 'package:exams_app/features/results/domain/entity/exam_result_entity.dart';
 import 'package:exams_app/features/results/domain/usecases/get_results_use_case.dart';
 import 'package:exams_app/features/results/presentation/view_model/results_events.dart';
 import 'package:exams_app/features/results/presentation/view_model/results_states.dart';
@@ -20,7 +20,7 @@ class ResultsViewModel extends Cubit<ResultsStates> {
     }
   }
 
-  Future<void> _getResults() async {
+Future<void> _getResults() async {
     emit(state.copyWith(
       resultsState: BaseState(isLoading: true),
     ));
@@ -28,11 +28,11 @@ class ResultsViewModel extends Cubit<ResultsStates> {
     final response = await _getResultsUseCase.call();
 
     switch (response) {
-      case SuccessResponse<List<CachedExamResult>>():
+      case SuccessResponse<List<ExamResultEntity>>():
         emit(state.copyWith(
           resultsState: BaseState(isLoading: false, data: response.data),
         ));
-      case ErrorResponse<List<CachedExamResult>>():
+      case ErrorResponse<List<ExamResultEntity>>():
         emit(state.copyWith(
           resultsState: BaseState(
             isLoading: false,

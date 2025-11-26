@@ -61,10 +61,12 @@ class AnswerResultRow extends StatelessWidget {
             child: Icon(icon, color: Colors.white, size: 16.sp),
           ),
           horizontalSpace(12),
-          Text(
-            text,
-            style: TextStyles.font14GrayLight.copyWith(
-              color: ColorsManager.textBlack,
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyles.font14GrayLight.copyWith(
+                color: ColorsManager.textBlack,
+              ),
             ),
           ),
         ],
