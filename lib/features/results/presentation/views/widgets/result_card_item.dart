@@ -1,19 +1,22 @@
+
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
+import 'package:exams_app/features/results/data/models/cached_exam_result.dart'; // تأكد من المسار
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ResultCardItem extends StatelessWidget {
-  const ResultCardItem({super.key});
+  final CachedExamResult result;
+  const ResultCardItem({super.key, required this.result});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(Routes.resultDetailsName);
+        context.pushNamed(Routes.resultDetailsName, extra: result);
       },
       child: Container(
         padding: EdgeInsets.all(16.r),
@@ -28,7 +31,8 @@ class ResultCardItem extends StatelessWidget {
             ),
           ],
           border: Border.all(
-              color: ColorsManager.textGrayLight.withOpacity(0.2)),
+            color: ColorsManager.textGrayLight.withOpacity(0.2),
+          ),
         ),
         child: Row(
           children: [
@@ -49,19 +53,28 @@ class ResultCardItem extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('High level',
-                          style: TextStyles.font16Black
-                              .copyWith(fontWeight: FontWeight.bold)),
-                      Text('30 Minutes',
-                          style: TextStyles.font12GrayDark
-                              .copyWith(color: ColorsManager.mainBlue)),
+                      Text(
+                        result.examTitle,
+                        style: TextStyles.font16Black.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        '${result.duration} Minutes',
+                        style: TextStyles.font12GrayDark.copyWith(
+                          color: ColorsManager.mainBlue,
+                        ),
+                      ),
                     ],
                   ),
                   verticalSpace(4),
-                  Text('20 Question', style: TextStyles.font14GrayLight),
+                  Text(
+                    '${result.totalQuestions} Questions',
+                    style: TextStyles.font14GrayLight,
+                  ),
                   verticalSpace(8),
                   Text(
-                    '18 corrected answers in 25 min.',
+                    '${result.correctAnswersCount} corrected answers.',
                     style: TextStyles.font14GrayLight.copyWith(
                       color: ColorsManager.mainBlue,
                       fontWeight: FontWeight.bold,

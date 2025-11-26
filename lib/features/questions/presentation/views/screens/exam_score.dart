@@ -37,7 +37,7 @@ class ExamScoreScreen extends StatelessWidget {
             color: ColorsManager.textBlack,
             size: 20.sp,
           ),
-          onPressed: () => context.pop(),
+          onPressed: () => GoRouter.of(context).pushReplacementNamed(Routes.homeName)
         ),
         title: Text(AppStrings.examScore, style: TextStyles.font20Black),
       ),

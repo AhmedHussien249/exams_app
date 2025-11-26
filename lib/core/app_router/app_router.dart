@@ -1,5 +1,3 @@
-// lib/core/routing/app_router.dart
-
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/exam_tab/domain/entities/exam_entity.dart';
@@ -12,6 +10,7 @@ import 'package:exams_app/features/home/presentation/view/screens/home_screen.da
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/exam_score.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
+import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
 import 'package:exams_app/features/results/presentation/views/screens/result_details_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
 import 'package:flutter/material.dart';
@@ -127,11 +126,14 @@ class AppRouter {
         },
       ),
 
-      /// ====== ANSWERS SCREEN ======
+      /// ====== ANSWERS SCREEN (UPDATED) ======
       GoRoute(
         path: Routes.resultDetailsPath,
         name: Routes.resultDetailsName,
-        builder: (context, state) => const ResultDetailsScreen(),
+        builder: (context, state) {
+          final result = state.extra as CachedExamResult;
+          return ResultDetailsScreen(result: result);
+        },
       ),
     ],
   );

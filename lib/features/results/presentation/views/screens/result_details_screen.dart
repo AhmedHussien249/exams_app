@@ -1,13 +1,18 @@
+// lib/features/results/presentation/views/screens/result_details_screen.dart
+
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
+import 'package:exams_app/features/results/data/models/cached_exam_result.dart'; // تأكد من المسار
 import 'package:exams_app/features/results/presentation/views/widgets/question_result_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ResultDetailsScreen extends StatelessWidget {
-  const ResultDetailsScreen({super.key});
+  final CachedExamResult result;
+
+  const ResultDetailsScreen({super.key, required this.result});
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +36,16 @@ class ResultDetailsScreen extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.all(16.w),
         child: ListView.separated(
-          itemCount: 4,
+          itemCount: result.questions.length,
           separatorBuilder: (context, index) => verticalSpace(24),
           itemBuilder: (context, index) {
-            return const QuestionResultCard();
+            final question = result.questions[index];
+            return QuestionResultCard(
+              questionText: question.questionText,
+              options: question.options,
+              selectedAnswer: question.selectedAnswer,
+              correctAnswer: question.correctAnswer,
+            );
           },
         ),
       ),

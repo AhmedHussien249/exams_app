@@ -1,3 +1,4 @@
+
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/results/presentation/views/widgets/answer_result_row.dart';
@@ -5,7 +6,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionResultCard extends StatelessWidget {
-  const QuestionResultCard({super.key});
+  final String questionText;
+  final List<String> options;
+  final String selectedAnswer;
+  final String correctAnswer;
+
+  const QuestionResultCard({
+    super.key,
+    required this.questionText,
+    required this.options,
+    required this.selectedAnswer,
+    required this.correctAnswer,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,34 +36,24 @@ class QuestionResultCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Select the correctly punctuated sentence.',
+            questionText,
             style: TextStyles.font16Black
                 .copyWith(fontWeight: FontWeight.w600),
           ),
           verticalSpace(16),
-          const AnswerResultRow(
-            text: 'Its going to rain today.',
-            isCorrect: true,
-            isSelected: true,
-          ),
-          verticalSpace(10),
-          const AnswerResultRow(
-            text: 'It\'s going to rain today.',
-            isCorrect: false,
-            isSelected: false,
-          ),
-          verticalSpace(10),
-          const AnswerResultRow(
-            text: 'Its going to rain today.',
-            isCorrect: false,
-            isSelected: true,
-          ),
-          verticalSpace(10),
-          const AnswerResultRow(
-            text: 'Its going to rain today.',
-            isCorrect: false,
-            isSelected: false,
-          ),
+          ...options.map((optionText) {
+            final isCorrect = (optionText == correctAnswer);
+            final isSelected = (optionText == selectedAnswer);
+
+            return Padding(
+              padding: EdgeInsets.only(bottom: 10.h),
+              child: AnswerResultRow(
+                text: optionText,
+                isCorrect: isCorrect,
+                isSelected: isSelected,
+              ),
+            );
+          }),
         ],
       ),
     );

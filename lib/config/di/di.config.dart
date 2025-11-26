@@ -80,6 +80,8 @@ import '../../features/results/domain/repos/results_repo_contract.dart'
     as _i779;
 import '../../features/results/domain/usecases/get_results_use_case.dart'
     as _i780;
+import '../../features/results/presentation/view_model/results_cubit.dart'
+    as _i72;
 import '../../features/sign_up/api/api_client/sign_up_api_client.dart' as _i523;
 import '../../features/sign_up/api/data_source/sign_up_remote_datasource_impl.dart'
     as _i45;
@@ -170,6 +172,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
+    );
+    gh.factory<_i72.ResultsCubit>(
+      () => _i72.ResultsCubit(gh<_i780.GetResultsUseCase>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
