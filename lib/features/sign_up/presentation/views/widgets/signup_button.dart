@@ -21,9 +21,7 @@ class SignupButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppTextButton(
       buttonText: AppStrings.signUp,
-      textStyle: TextStyles.font16White.copyWith(
-        color: isEnabled ? ColorsManager.textWhite : ColorsManager.textGrayLight,
-      ),
+      textStyle: TextStyles.font16White,
       onPressed: isEnabled ? onPressed : () {},
       borderRadius: 24.r,
       buttonHeight: 48.h,
