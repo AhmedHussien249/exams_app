@@ -1,5 +1,6 @@
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/results/presentation/view_model/results_events.dart';
@@ -21,7 +22,7 @@ class ResultsScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: ColorsManager.textWhite,
         appBar: AppBar(
-          title: Text('Results', style: TextStyles.font20Black),
+          title: Text(AppStrings.results, style: TextStyles.font20Black),
           backgroundColor: ColorsManager.textWhite,
           elevation: 0,
           centerTitle: true,
@@ -46,7 +47,7 @@ class ResultsScreen extends StatelessWidget {
             if (resultsState?.data == null || resultsState!.data!.isEmpty) {
               return Center(
                 child: Text(
-                  "No exams taken yet.",
+                  AppStrings.noExamsTakenYet,
                   style: TextStyles.font16Black,
                 ),
               );

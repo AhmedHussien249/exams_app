@@ -1,4 +1,3 @@
-
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/assets.dart';
@@ -26,13 +25,13 @@ class ResultCardItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),
           ],
           border: Border.all(
-            color: ColorsManager.textGrayLight.withOpacity(0.2),
+            color: ColorsManager.textGrayLight.withValues(alpha: 0.2),
           ),
         ),
         child: Row(

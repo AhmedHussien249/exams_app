@@ -18,16 +18,16 @@ class AnswerResultRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color bgColor = ColorsManager.pintPutColor.withOpacity(0.3);
+    Color bgColor = ColorsManager.pintPutColor.withValues(alpha: 0.3);
     Color borderColor = Colors.transparent;
     IconData? icon;
 
     if (isCorrect) {
-      bgColor = ColorsManager.green.withOpacity(0.2);
+      bgColor = ColorsManager.green.withValues(alpha: 0.2);
       borderColor = ColorsManager.green;
       icon = Icons.check;
     } else if (isSelected && !isCorrect) {
-      bgColor = ColorsManager.red.withOpacity(0.2);
+      bgColor = ColorsManager.red.withValues(alpha: 0.2);
       borderColor = ColorsManager.red;
       icon = Icons.close;
     }

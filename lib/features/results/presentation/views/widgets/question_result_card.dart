@@ -1,4 +1,3 @@
-
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/results/presentation/views/widgets/answer_result_row.dart';
@@ -28,7 +27,9 @@ class QuestionResultCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withOpacity(0.05), blurRadius: 10),
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+          ),
         ],
         border: Border.all(color: Colors.grey.shade200),
       ),
@@ -37,8 +38,7 @@ class QuestionResultCard extends StatelessWidget {
         children: [
           Text(
             questionText,
-            style: TextStyles.font16Black
-                .copyWith(fontWeight: FontWeight.w600),
+            style: TextStyles.font16Black.copyWith(fontWeight: FontWeight.w600),
           ),
           verticalSpace(16),
           ...options.map((optionText) {

@@ -32,7 +32,7 @@ class AppStrings {
 
   static const String userNameLabel = "User name";
   static const String userNameHint = "Enter your user name";
-  
+
   static const String firstNameLabel = "First name";
   static const String firstNameHint = "Enter your first name";
   static const String lastNameLabel = "Last name";
@@ -155,6 +155,12 @@ class AppStrings {
   static const String noDataFound = "No data found";
   static const String examDurationNotFound = "Exam duration not found.";
   static const String noQuestionText = "No question text";
+
+  // ============= results =============
+  static const String failedToLoadResults = "Failed to load results:";
+  static const String answers = "Answers";
+  static const String noExamsTakenYet = "No exams taken yet.";
+  static const String results = "Results";
 }
 
 

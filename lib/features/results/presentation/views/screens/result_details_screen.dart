@@ -1,6 +1,7 @@
 // lib/features/results/presentation/views/screens/result_details_screen.dart
 
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/results/data/models/cached_exam_result.dart'; // تأكد من المسار
@@ -27,7 +28,7 @@ class ResultDetailsScreen extends StatelessWidget {
           ),
           onPressed: () => context.pop(),
         ),
-        title: Text('Answers', style: TextStyles.font20Black),
+        title: Text('${AppStrings.answers} ', style: TextStyles.font20Black),
         backgroundColor: ColorsManager.textWhite,
         elevation: 0,
         centerTitle: true,
