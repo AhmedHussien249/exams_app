@@ -20,8 +20,8 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
 
     return switch (response) {
       SuccessResponse<api.QuestionsResponse>() => _mapSuccessResponse(
-        response.data,
-      ),
+          response.data,
+        ),
       ErrorResponse<api.QuestionsResponse>() =>
         ErrorResponse<QuestionsDataEntity>(errorMessage: response.errorMessage),
     };
@@ -37,7 +37,10 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
         );
       }
 
-      final duration = data.questions!.first.exam?.duration;
+      final firstQuestion = data.questions!.first;
+      final duration = firstQuestion.exam?.duration;
+      final title = firstQuestion.exam?.title ?? "Unknown Exam";
+
       if (duration == null) {
         return ErrorResponse<QuestionsDataEntity>(
           errorMessage: AppStrings.examDurationNotFound,
@@ -51,6 +54,7 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
       final entity = QuestionsDataEntity(
         questions: questionEntities,
         durationInMinutes: duration,
+        examTitle: title,
       );
       return SuccessResponse<QuestionsDataEntity>(data: entity);
     } catch (e) {
