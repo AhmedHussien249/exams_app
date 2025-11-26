@@ -3,22 +3,26 @@ import 'dart:developer';
 
 import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/config/base_state/base_state.dart';
+import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/questions/domain/entities/question_data_entity.dart';
 import 'package:exams_app/features/questions/domain/use_case/get_questions_use_case.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_events.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_states.dart';
+import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:intl/intl.dart';
 
 @injectable
 class QuestionsViewModel extends Cubit<QuestionsStates> {
   final GetQuestionsUseCase _getQuestionsUseCase;
+  final AppPreferences _appPreferences;
 
   Timer? _timer;
   final PageController pageController = PageController();
 
-  QuestionsViewModel(this._getQuestionsUseCase) : super(QuestionsStates()) {
+  QuestionsViewModel(this._getQuestionsUseCase, this._appPreferences) : super(QuestionsStates()) {
     doIntent(InitQuestions());
   }
 
@@ -162,26 +166,58 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
     log("Submitting Exam. Answers: ${state.userAnswers}", name: "QuestionsVM");
 
     int correct = 0;
+    List<CachedQuestionResult> cachedQuestions = [];
     for (final question in state.questions) {
       final userAnswerKey = state.userAnswers[question.id];
-      if (userAnswerKey == null) continue;
+      String selectedAnswerText = "";
+      if (userAnswerKey != null) {
+        int keyIndex = question.answerKeys.indexOf(userAnswerKey);
+        if (keyIndex != -1 && keyIndex < question.options.length) {
+          selectedAnswerText = question.options[keyIndex];
+        }
+      }
+      String correctAnswerText = "";
+      int correctIndex = question.answerKeys.indexOf(question.correctKey);
+        if (correctIndex != -1 && correctIndex < question.options.length) {
+          correctAnswerText = question.options[correctIndex];
+        }
 
-      if (userAnswerKey == question.correctKey) {
+      bool isCorrect = (userAnswerKey == question.correctKey);
+      if (isCorrect) {
         correct++;
       }
+     cachedQuestions.add(CachedQuestionResult(
+        questionText: question.questionText,
+        options: question.options,
+        selectedAnswer: selectedAnswerText,
+        correctAnswer: correctAnswerText,
+        isCorrect: isCorrect,
+      ));
     }
 
     final total = state.questions.length;
     final incorrect = total - correct;
     final scorePercent = total == 0 ? 0 : ((correct / total) * 100).toInt();
+    String examTitle = "Finished Exam";
+
+    final cachedResult = CachedExamResult(
+      examId: state.questions.firstOrNull?.id ?? 'unknown',
+      examTitle: examTitle,
+      date: DateFormat('dd/MM/yyyy - hh:mm a').format(DateTime.now()),
+      duration: state.examState?.data?.durationInMinutes ?? 0,
+      score: scorePercent,
+      totalQuestions: total,
+      correctAnswersCount: correct,
+      questions: cachedQuestions,
+    );
+
+    _appPreferences.saveExamResult(cachedResult); 
 
     final result = QuestionsResult(
       scorePercentage: scorePercent,
       correctAnswers: correct,
       incorrectAnswers: incorrect,
     );
-
-    log("Result: $correct / $total ($scorePercent%)", name: "QuestionsVM");
 
     emit(
       state.copyWith(submitState: BaseState(isLoading: false, data: result)),

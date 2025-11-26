@@ -160,9 +160,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
     );
-    gh.factory<_i912.QuestionsViewModel>(
-      () => _i912.QuestionsViewModel(gh<_i1061.GetQuestionsUseCase>()),
-    );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
         gh<_i815.LoginRemoteDatasourceContract>(),
@@ -178,6 +175,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i208.SignUpRepoContract>(
       () => _i27.SignUpRepoImpl(
         gh<_i588.SignUpRemoteDatasourceContract>(),
+        gh<_i59.AppPreferences>(),
+      ),
+    );
+    gh.factory<_i912.QuestionsViewModel>(
+      () => _i912.QuestionsViewModel(
+        gh<_i1061.GetQuestionsUseCase>(),
         gh<_i59.AppPreferences>(),
       ),
     );
