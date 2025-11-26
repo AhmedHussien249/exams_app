@@ -1,6 +1,7 @@
 
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/assets.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/results/data/models/cached_exam_result.dart'; // تأكد من المسار
@@ -43,7 +44,7 @@ class ResultCardItem extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: Image.asset("assets/images/Profit.png"),
+              child: Image.asset(Assets.examTabImage),
             ),
             horizontalSpace(16),
             Expanded(
