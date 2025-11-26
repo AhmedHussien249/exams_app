@@ -12,6 +12,7 @@ import 'package:exams_app/features/home/presentation/view/screens/home_screen.da
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/exam_score.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';
+import 'package:exams_app/features/results/presentation/views/screens/answers_screen.dart';
 import 'package:exams_app/features/sign_up/presentation/views/screens/sign_up_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,6 +40,8 @@ class Routes {
   static const String examTapName = 'examTap';
   static const String examDetailsPath = '/exam-details';
   static const String examDetailsName = 'examDetails';
+  static const String resultDetailsPath = '/result-details';
+  static const String resultDetailsName = 'resultDetails';
 }
 
 /// ====== Main App Router ======
@@ -122,6 +125,13 @@ class AppRouter {
             incorrectAnswers: results['incorrectAnswers'] as int,
           );
         },
+      ),
+
+      /// ====== ANSWERS SCREEN ======
+      GoRoute(
+        path: Routes.resultDetailsPath,
+        name: Routes.resultDetailsName,
+        builder: (context, state) => const ResultDetailsScreen(),
       ),
     ],
   );
