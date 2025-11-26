@@ -1,4 +1,3 @@
-// lib/features/results/presentation/views/screens/result_details_screen.dart
 
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
