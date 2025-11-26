@@ -9,6 +9,7 @@ import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/core/widgets/app_text_button.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/score_circle_widget.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/score_details_widget.dart';
+import 'package:exams_app/features/results/data/mappers/exam_result_mapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -73,9 +74,15 @@ class ExamScoreScreen extends StatelessWidget {
                 final history = appPreferences.getCachedResults();
 
                 if (history.isNotEmpty) {
-                  final latestResult = history.first;
-                  context.pushNamed(Routes.resultDetailsName,
-                      extra: latestResult);
+                  final latestResultModel = history.first; // ده Model
+
+                  // 2. حولنا الـ Model لـ Entity هنا
+                  final latestResultEntity = latestResultModel.toEntity();
+
+                  context.pushNamed(
+                    Routes.resultDetailsName,
+                    extra: latestResultEntity,
+                  );
                 }
               },
             ),
