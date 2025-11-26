@@ -198,7 +198,7 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
     final total = state.questions.length;
     final incorrect = total - correct;
     final scorePercent = total == 0 ? 0 : ((correct / total) * 100).toInt();
-    String examTitle = "Finished Exam";
+     String examTitle = state.examState?.data?.examTitle ?? "Unknown Exam";
 
     final cachedResult = CachedExamResult(
       examId: state.questions.firstOrNull?.id ?? 'unknown',
@@ -208,10 +208,10 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
       score: scorePercent,
       totalQuestions: total,
       correctAnswersCount: correct,
-      questions: cachedQuestions,
+      questions: cachedQuestions, correctAnswers:  correct,
     );
 
-    _appPreferences.saveExamResult(cachedResult); 
+    _appPreferences.saveExamResult(cachedResult);
 
     final result = QuestionsResult(
       scorePercentage: scorePercent,

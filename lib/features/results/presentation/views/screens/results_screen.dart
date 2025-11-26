@@ -2,7 +2,9 @@ import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
-import 'package:exams_app/features/results/presentation/view_model/results_cubit.dart';
+import 'package:exams_app/features/results/presentation/view_model/results_events.dart';
+import 'package:exams_app/features/results/presentation/view_model/results_states.dart';
+import 'package:exams_app/features/results/presentation/view_model/results_view_model.dart';
 import 'package:exams_app/features/results/presentation/views/widgets/result_card_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +16,8 @@ class ResultsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<ResultsCubit>()..getResults(),
+      create: (context) =>
+          getIt<ResultsViewModel>()..doIntent(GetHistoryResultsEvent()),
       child: Scaffold(
         backgroundColor: ColorsManager.textWhite,
         appBar: AppBar(
@@ -23,25 +26,43 @@ class ResultsScreen extends StatelessWidget {
           elevation: 0,
           centerTitle: true,
         ),
-        body: BlocBuilder<ResultsCubit, ResultsState>(
+        body: BlocBuilder<ResultsViewModel, ResultsStates>(
           builder: (context, state) {
-            if (state is ResultsEmpty) {
-              return const Center(child: Text("No exams taken yet."));
-            } else if (state is ResultsLoaded) {
-              return Padding(
-                padding: EdgeInsets.all(16.w),
-                child: ListView.separated(
-                  itemCount: state.results.length,
-                  separatorBuilder: (context, index) => verticalSpace(16),
-                  itemBuilder: (context, index) {
-                    final result = state.results[index];
-                    // بنبعت الموديل كامل عشان نعرض تفاصيله
-                    return ResultCardItem(result: result);
-                  },
+            final resultsState = state.resultsState;
+
+            if (resultsState?.isLoading ?? false) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (resultsState?.errorMessage != null) {
+              return Center(
+                child: Text(
+                  resultsState!.errorMessage!,
+                  style: const TextStyle(color: Colors.red),
                 ),
               );
             }
-            return const Center(child: CircularProgressIndicator());
+
+            if (resultsState?.data == null || resultsState!.data!.isEmpty) {
+              return Center(
+                child: Text(
+                  "No exams taken yet.",
+                  style: TextStyles.font16Black,
+                ),
+              );
+            }
+
+            return Padding(
+              padding: EdgeInsets.all(16.w),
+              child: ListView.separated(
+                itemCount: resultsState.data!.length,
+                separatorBuilder: (context, index) => verticalSpace(16),
+                itemBuilder: (context, index) {
+                  final result = resultsState.data![index];
+                  return ResultCardItem(result: result);
+                },
+              ),
+            );
           },
         ),
       ),

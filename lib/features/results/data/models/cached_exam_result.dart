@@ -18,7 +18,7 @@ class CachedExamResult {
     required this.score,
     required this.totalQuestions,
     required this.correctAnswersCount,
-    required this.questions,
+    required this.questions, required int correctAnswers,
   });
 
   Map<String, dynamic> toMap() {
@@ -44,7 +44,7 @@ class CachedExamResult {
       totalQuestions: map['totalQuestions']?.toInt() ?? 0,
       correctAnswersCount: map['correctAnswersCount']?.toInt() ?? 0,
       questions: List<CachedQuestionResult>.from(
-          map['questions']?.map((x) => CachedQuestionResult.fromMap(x)) ?? []),
+          map['questions']?.map((x) => CachedQuestionResult.fromMap(x)) ?? []), correctAnswers: map['correctAnswers']?.toInt() ?? 0,
     );
   }
 

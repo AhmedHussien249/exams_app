@@ -1,3 +1,4 @@
+import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
 import 'package:exams_app/features/results/domain/repos/results_repo_contract.dart';
@@ -10,7 +11,12 @@ class ResultsRepoImpl implements ResultsRepoContract {
   ResultsRepoImpl(this._appPreferences);
 
   @override
-  List<CachedExamResult> getHistoryResults() {
-    return _appPreferences.getCachedResults();
+  Future<BaseResponse<List<CachedExamResult>>> getHistoryResults() async {
+    try {
+      final results = _appPreferences.getCachedResults();
+      return SuccessResponse(data: results);
+    } catch (e) {
+      return ErrorResponse(errorMessage: "Failed to load results: $e");
+    }
   }
 }
