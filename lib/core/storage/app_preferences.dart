@@ -166,7 +166,15 @@ class AppPreferences {
 
   // 🔹 Get All Cached Results
   List<CachedExamResult> getCachedResults() {
+    String? currentUserId = getUserId();
+
+    if (currentUserId == null) return [];
+
     List<String> currentList = _prefs.getStringList(_keyCachedResults) ?? [];
-    return currentList.map((e) => CachedExamResult.fromJson(e)).toList();
+
+    return currentList
+        .map((e) => CachedExamResult.fromJson(e))
+        .where((element) => element.userId == currentUserId)
+        .toList();
   }
 }

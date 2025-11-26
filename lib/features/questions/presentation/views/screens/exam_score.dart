@@ -74,9 +74,8 @@ class ExamScoreScreen extends StatelessWidget {
                 final history = appPreferences.getCachedResults();
 
                 if (history.isNotEmpty) {
-                  final latestResultModel = history.first; // ده Model
+                  final latestResultModel = history.first;
 
-                  // 2. حولنا الـ Model لـ Entity هنا
                   final latestResultEntity = latestResultModel.toEntity();
 
                   context.pushNamed(

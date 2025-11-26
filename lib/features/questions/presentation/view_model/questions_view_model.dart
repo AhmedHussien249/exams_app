@@ -22,7 +22,8 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
   Timer? _timer;
   final PageController pageController = PageController();
 
-  QuestionsViewModel(this._getQuestionsUseCase, this._appPreferences) : super(QuestionsStates()) {
+  QuestionsViewModel(this._getQuestionsUseCase, this._appPreferences)
+    : super(QuestionsStates()) {
     doIntent(InitQuestions());
   }
 
@@ -178,29 +179,33 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
       }
       String correctAnswerText = "";
       int correctIndex = question.answerKeys.indexOf(question.correctKey);
-        if (correctIndex != -1 && correctIndex < question.options.length) {
-          correctAnswerText = question.options[correctIndex];
-        }
+      if (correctIndex != -1 && correctIndex < question.options.length) {
+        correctAnswerText = question.options[correctIndex];
+      }
 
       bool isCorrect = (userAnswerKey == question.correctKey);
       if (isCorrect) {
         correct++;
       }
-     cachedQuestions.add(CachedQuestionResult(
-        questionText: question.questionText,
-        options: question.options,
-        selectedAnswer: selectedAnswerText,
-        correctAnswer: correctAnswerText,
-        isCorrect: isCorrect,
-      ));
+      cachedQuestions.add(
+        CachedQuestionResult(
+          questionText: question.questionText,
+          options: question.options,
+          selectedAnswer: selectedAnswerText,
+          correctAnswer: correctAnswerText,
+          isCorrect: isCorrect,
+        ),
+      );
     }
 
     final total = state.questions.length;
     final incorrect = total - correct;
     final scorePercent = total == 0 ? 0 : ((correct / total) * 100).toInt();
-     String examTitle = state.examState?.data?.examTitle ?? "Unknown Exam";
-
+    String examTitle = state.examState?.data?.examTitle ?? "Unknown Exam";
+    final currentUserId = _appPreferences.getUserId() ?? '';
+    log("Saving Exam for User ID: $currentUserId", name: "QuestionsViewModel");
     final cachedResult = CachedExamResult(
+      userId: currentUserId,
       examId: state.questions.firstOrNull?.id ?? 'unknown',
       examTitle: examTitle,
       date: DateFormat('dd/MM/yyyy - hh:mm a').format(DateTime.now()),
@@ -208,7 +213,7 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
       score: scorePercent,
       totalQuestions: total,
       correctAnswersCount: correct,
-      questions: cachedQuestions, correctAnswers:  correct,
+      questions: cachedQuestions,
     );
 
     _appPreferences.saveExamResult(cachedResult);

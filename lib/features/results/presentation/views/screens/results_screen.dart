@@ -21,50 +21,66 @@ class ResultsScreen extends StatelessWidget {
           getIt<ResultsViewModel>()..doIntent(GetHistoryResultsEvent()),
       child: Scaffold(
         backgroundColor: ColorsManager.textWhite,
-        appBar: AppBar(
-          title: Text(AppStrings.results, style: TextStyles.font20Black),
-          backgroundColor: ColorsManager.textWhite,
-          elevation: 0,
-          centerTitle: true,
-        ),
-        body: BlocBuilder<ResultsViewModel, ResultsStates>(
-          builder: (context, state) {
-            final resultsState = state.resultsState;
+        body: SafeArea(
+          child: Column(
+           crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              verticalSpace(16),
 
-            if (resultsState?.isLoading ?? false) {
-              return const Center(child: CircularProgressIndicator());
-            }
-
-            if (resultsState?.errorMessage != null) {
-              return Center(
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
-                  resultsState!.errorMessage!,
-                  style: const TextStyle(color: Colors.red),
+                  AppStrings.results,
+                  style: TextStyles.font20Black,
                 ),
-              );
-            }
-
-            if (resultsState?.data == null || resultsState!.data!.isEmpty) {
-              return Center(
-                child: Text(
-                  AppStrings.noExamsTakenYet,
-                  style: TextStyles.font16Black,
-                ),
-              );
-            }
-
-            return Padding(
-              padding: EdgeInsets.all(16.w),
-              child: ListView.separated(
-                itemCount: resultsState.data!.length,
-                separatorBuilder: (context, index) => verticalSpace(16),
-                itemBuilder: (context, index) {
-                  final result = resultsState.data![index];
-                  return ResultCardItem(result: result);
-                },
               ),
-            );
-          },
+
+              verticalSpace(40),
+
+              Expanded(
+                child: BlocBuilder<ResultsViewModel, ResultsStates>(
+                  builder: (context, state) {
+                    final resultsState = state.resultsState;
+
+                    if (resultsState?.isLoading ?? false) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+
+                    if (resultsState?.errorMessage != null) {
+                      return Center(
+                        child: Text(
+                          resultsState!.errorMessage!,
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                      );
+                    }
+
+                    if (resultsState?.data == null ||
+                        resultsState!.data!.isEmpty) {
+                      return Center(
+                        child: Text(
+                          AppStrings.noExamsTakenYet,
+                          style: TextStyles.font16Black,
+                        ),
+                      );
+                    }
+
+                    return Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: ListView.separated(
+                        itemCount: resultsState.data!.length,
+                        separatorBuilder: (context, index) => verticalSpace(16),
+                        itemBuilder: (context, index) {
+                          final result = resultsState.data![index];
+                          return ResultCardItem(result: result);
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

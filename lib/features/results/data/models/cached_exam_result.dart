@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 class CachedExamResult {
+  final String userId;
   final String examId;
   final String examTitle;
   final String date;
@@ -11,6 +12,7 @@ class CachedExamResult {
   final List<CachedQuestionResult> questions;
 
   CachedExamResult({
+    required this.userId,
     required this.examId,
     required this.examTitle,
     required this.date,
@@ -18,11 +20,12 @@ class CachedExamResult {
     required this.score,
     required this.totalQuestions,
     required this.correctAnswersCount,
-    required this.questions, required int correctAnswers,
+    required this.questions,
   });
 
   Map<String, dynamic> toMap() {
     return {
+      'userId': userId,
       'examId': examId,
       'examTitle': examTitle,
       'date': date,
@@ -36,6 +39,7 @@ class CachedExamResult {
 
   factory CachedExamResult.fromMap(Map<String, dynamic> map) {
     return CachedExamResult(
+      userId: map['userId'] ?? '',
       examId: map['examId'] ?? '',
       examTitle: map['examTitle'] ?? 'Unknown Exam',
       date: map['date'] ?? '',
@@ -44,7 +48,7 @@ class CachedExamResult {
       totalQuestions: map['totalQuestions']?.toInt() ?? 0,
       correctAnswersCount: map['correctAnswersCount']?.toInt() ?? 0,
       questions: List<CachedQuestionResult>.from(
-          map['questions']?.map((x) => CachedQuestionResult.fromMap(x)) ?? []), correctAnswers: map['correctAnswers']?.toInt() ?? 0,
+          map['questions']?.map((x) => CachedQuestionResult.fromMap(x)) ?? []),
     );
   }
 
