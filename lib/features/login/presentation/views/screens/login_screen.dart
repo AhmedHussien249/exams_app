@@ -83,6 +83,7 @@ class _LoginScreenBody extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: Form(
                 key: viewModel.formKey,
+                autovalidateMode: state.autovalidateMode,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

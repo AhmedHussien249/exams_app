@@ -73,7 +73,7 @@ class _SignupScreenView extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: Form(
                 key: viewModel.formKey,
-                autovalidateMode: AutovalidateMode.disabled,
+                autovalidateMode: state.autovalidateMode,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
