@@ -1,5 +1,7 @@
+import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/font_weight_helper.dart';
@@ -32,13 +34,13 @@ class ExamScoreScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: ColorsManager.textBlack,
-            size: 20.sp,
-          ),
-          onPressed: () => GoRouter.of(context).pushReplacementNamed(Routes.homeName)
-        ),
+            icon: Icon(
+              Icons.arrow_back_ios,
+              color: ColorsManager.textBlack,
+              size: 20.sp,
+            ),
+            onPressed: () =>
+                GoRouter.of(context).pushReplacementNamed(Routes.homeName)),
         title: Text(AppStrings.examScore, style: TextStyles.font20Black),
       ),
       body: Padding(
@@ -54,7 +56,6 @@ class ExamScoreScreen extends StatelessWidget {
               children: [
                 ScoreCircleWidget(scorePercentage: scorePercentage),
                 horizontalSpace(24),
-
                 Expanded(
                   child: ScoreDetailsWidget(
                     correctAnswers: correctAnswers,
@@ -64,16 +65,21 @@ class ExamScoreScreen extends StatelessWidget {
               ],
             ),
             const Spacer(),
-
             AppTextButton(
               buttonText: AppStrings.showResults,
               textStyle: TextStyles.font16White,
               onPressed: () {
-                // TODO: Add navigation to results details screen
+                final appPreferences = getIt<AppPreferences>();
+                final history = appPreferences.getCachedResults();
+
+                if (history.isNotEmpty) {
+                  final latestResult = history.first;
+                  context.pushNamed(Routes.resultDetailsName,
+                      extra: latestResult);
+                }
               },
             ),
             verticalSpace(16),
-
             SizedBox(
               height: 50.h,
               child: AppTextButton(
@@ -85,7 +91,7 @@ class ExamScoreScreen extends StatelessWidget {
                 backgroundColor: Colors.white,
                 borderColor: ColorsManager.mainBlue,
                 onPressed: () {
-                  context.pushReplacementNamed(Routes.questionName);
+                  context.pushReplacementNamed(Routes.examTapName);
                 },
               ),
             ),

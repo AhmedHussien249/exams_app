@@ -33,7 +33,7 @@ class ExamDetailsViewBody extends StatelessWidget {
               /// Back button
               CustomAppBarr(
                 onBackPressed: () {
-                  context.pop();
+                  GoRouter.of(context).pushReplacementNamed(Routes.examTapName);
                 },
               ),
 
