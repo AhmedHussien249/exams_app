@@ -1,5 +1,6 @@
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/assets.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
@@ -60,7 +61,7 @@ class ResultCardItem extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${result.duration} Minutes',
+                        '${result.duration} ${AppStrings.minutes}',
                         style: TextStyles.font12GrayDark.copyWith(
                           color: ColorsManager.mainBlue,
                         ),
@@ -69,12 +70,12 @@ class ResultCardItem extends StatelessWidget {
                   ),
                   verticalSpace(4),
                   Text(
-                    '${result.totalQuestions} Questions',
+                    '${result.totalQuestions} ${AppStrings.question}',
                     style: TextStyles.font14GrayLight,
                   ),
                   verticalSpace(8),
                   Text(
-                    '${result.correctAnswersCount} corrected answers.',
+                    '${result.correctAnswersCount} ${AppStrings.correctedAnswers}',
                     style: TextStyles.font14GrayLight.copyWith(
                       color: ColorsManager.mainBlue,
                       fontWeight: FontWeight.bold,

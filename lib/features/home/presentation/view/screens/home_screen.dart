@@ -1,4 +1,5 @@
 import 'package:exams_app/config/di/di.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/features/home/presentation/view/widgets/custom_buttom_navigation_bar.dart';
 import 'package:exams_app/features/home/presentation/view/widgets/home_screen_body.dart';
@@ -25,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: const HomeScreenBody(),
     ),
     const ResultsScreen(),
-    const Scaffold(body: Center(child: Text("Profile Screen"))),
+    const Scaffold(body: Center(child: Text(AppStrings.profileScreen))),
   ];
 
   @override

@@ -109,6 +109,10 @@ class AppStrings {
   static const String errorUnauthorized = "Unauthorized access"; // Added
   static const String errorMapping = "Data mapping error"; // Added
   static const String timeOut = "Time Out!";
+  static const String initializing = "Initializing...";
+  static const String errorLabel = "Error: ";
+  static const String profileScreen = "Profile Screen";
+  static const String loading = "Loading";
 
   // ============= SUCCESS MESSAGES =============
 
@@ -128,11 +132,10 @@ class AppStrings {
   static const String loadingResettingPassword = "Resetting password...";
   static const String from = "From:";
   static const String to = "To:";
-  static const String minutes ="Minutes";
-  static const String question ="Questions";
-  static const String instructions ="Instructions";
-  static const String textdetails ="Lorem ipsum dolor sit amet consectetur.";
-
+  static const String minutes = "Minutes";
+  static const String question = "Questions";
+  static const String instructions = "Instructions";
+  static const String textdetails = "Lorem ipsum dolor sit amet consectetur.";
 
   // ============= Exam =============
 
@@ -146,6 +149,7 @@ class AppStrings {
   static const String yourScore = "Your Score";
   static const String correct = "correct";
   static const String incorrect = "incorrect";
+  static const String correctedAnswers = "corrected answers.";
   static const String showResults = "Show results";
   static const String startAgain = "Start again";
 
@@ -162,8 +166,6 @@ class AppStrings {
   static const String noExamsTakenYet = "No exams taken yet.";
   static const String results = "Results";
 }
-
-
 
 class HomeStrings {
   static const String explore = 'Explore';
