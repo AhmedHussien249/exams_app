@@ -147,13 +147,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i970.QuestionsRemoteDataSourceContract>(
       () => _i709.QuestionsRemoteDataSourceImpl(gh<_i849.QuestionsApiClient>()),
     );
-    gh.factory<_i480.HomeRemoteDatasourceContract>(
-      () => _i746.HomeRemoteDatasourceImpe(gh<_i970.ApiClient>()),
-    );
     gh.factory<_i880.ForgetPasswordRepoContract>(
       () => _i880.ForgetPasswordRepoImple(
         gh<_i447.ForgetPasswordRemoteDataSourceContract>(),
       ),
+    );
+    gh.factory<_i480.HomeRemoteDatasourceContract>(
+      () => _i746.HomeRemoteDatasourceImpe(gh<_i970.ApiClient>()),
     );
     gh.factory<_i396.HomeRepoContract>(
       () => _i14.HomeRepoImple(gh<_i480.HomeRemoteDatasourceContract>()),

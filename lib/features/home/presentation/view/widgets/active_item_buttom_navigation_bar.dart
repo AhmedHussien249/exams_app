@@ -4,7 +4,7 @@ import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 
 class ActiveItem extends StatelessWidget {
-  ActiveItem({super.key, required this.icon, required this.name, this.onTap});
+  const ActiveItem({super.key, required this.icon, required this.name, this.onTap});
   final IconData icon;
   final String name;
   final void Function()? onTap;
@@ -24,7 +24,7 @@ class ActiveItem extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: ColorsManager.mainBlue.withOpacity(0.1),
+                color: ColorsManager.mainBlue.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
 

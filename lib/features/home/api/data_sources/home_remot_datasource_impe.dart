@@ -6,13 +6,13 @@ import 'package:injectable/injectable.dart';
 
 @Injectable(as: HomeRemoteDatasourceContract)
 class HomeRemoteDatasourceImpe implements HomeRemoteDatasourceContract {
-  final ApiClient _ApiClient;
+  final ApiClient _apiClient;
 
-  HomeRemoteDatasourceImpe(this._ApiClient);
+  HomeRemoteDatasourceImpe(this._apiClient);
   @override
   Future<BaseResponse<List<Subject>>> getAllSubjects() async {
     try {
-      final response = await _ApiClient.getAllSubjects();
+      final response = await _apiClient.getAllSubjects();
       List<Subject> data = response.subjects ?? [];
       return SuccessResponse<List<Subject>>(data: data);
     } catch (e) {
@@ -20,5 +20,5 @@ class HomeRemoteDatasourceImpe implements HomeRemoteDatasourceContract {
     }
   }
 
-  
+
 }

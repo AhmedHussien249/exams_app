@@ -20,7 +20,7 @@ class CustomButtomNavigationBar extends StatelessWidget {
         color: const Color(0xffEDEFF3),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, -2),
           ),
@@ -28,7 +28,7 @@ class CustomButtomNavigationBar extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: BottomNavigationBarItems.asMap().entries.map((e) {
+        children: bottomNavigationBarItems.asMap().entries.map((e) {
           var index = e.key;
           var entity = e.value;
           return Expanded(
