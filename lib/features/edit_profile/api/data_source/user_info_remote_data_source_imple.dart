@@ -8,21 +8,17 @@ import 'package:injectable/injectable.dart';
 class UserInfoRemoteDataSourceImple implements UserInfoRemoteDataSource {
   final ApiClient _apiClient;
   UserInfoRemoteDataSourceImple(this._apiClient);
-  
+
   @override
   Future<BaseResponse<User>> getLoggedUserInfo() async {
     try {
       final response = await _apiClient.getLoggedUserInfo();
-      
-     
+
       if (response.user == null) {
-        return ErrorResponse(
-          errorMessage: 'User data not found'
-        );
+        return ErrorResponse(errorMessage: 'User data not found');
       }
-      
+
       return SuccessResponse(data: response.user!);
-      
     } on Exception catch (e) {
       return ErrorResponse(errorMessage: e.toString());
     }

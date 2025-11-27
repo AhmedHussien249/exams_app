@@ -1,3 +1,3 @@
 sealed class UserInfoEvents {}
 
-class GetUserInfoEvent  extends UserInfoEvents {}
+class GetUserInfoEvent extends UserInfoEvents {}

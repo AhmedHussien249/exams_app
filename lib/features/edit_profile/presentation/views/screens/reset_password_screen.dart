@@ -7,8 +7,6 @@ class ResetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: ResetPasswordScreenBody(),
-    );
+    return Scaffold(body: ResetPasswordScreenBody());
   }
 }

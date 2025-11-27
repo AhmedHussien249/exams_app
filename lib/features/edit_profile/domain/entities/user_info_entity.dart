@@ -6,7 +6,6 @@ class UserInfoEntity {
   final String email;
   final String phone;
 
-
   UserInfoEntity({
     required this.id,
     required this.username,
@@ -14,6 +13,5 @@ class UserInfoEntity {
     required this.lastName,
     required this.email,
     required this.phone,
- 
   });
 }

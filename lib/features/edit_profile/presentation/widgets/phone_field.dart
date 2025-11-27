@@ -33,10 +33,8 @@ class PasswordField extends StatelessWidget {
       suffixIcon: Padding(
         padding: const EdgeInsets.only(right: 12.0),
         child: TextButton(
-          onPressed: () {
-          
-          },
-          child:  Text(
+          onPressed: () {},
+          child: Text(
             AppStrings.change,
             style: TextStyles.font14GrayLight.copyWith(
               color: ColorsManager.mainBlue,

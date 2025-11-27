@@ -4,6 +4,7 @@ import 'package:exams_app/features/edit_profile/data/models/user_info_response/u
 import 'package:exams_app/features/edit_profile/domain/entities/user_info_entity.dart';
 import 'package:exams_app/features/edit_profile/domain/repo/get_user_info_repo.dart';
 import 'package:injectable/injectable.dart';
+
 @Injectable(as: GetUserInfoRepoContract)
 class GetUserInfoRepoImple implements GetUserInfoRepoContract {
   final UserInfoRemoteDataSource _infoRemoteDataSource;

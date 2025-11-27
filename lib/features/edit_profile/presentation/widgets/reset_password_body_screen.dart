@@ -35,11 +35,7 @@ class ResetPasswordScreenBody extends StatelessWidget {
             hintText: AppStrings.confirmPasswordHint,
           ),
           verticalSpace(54),
-          UpdateButton(onPressed: ()
-          {
-
-          }, isEnabled: false)
-          
+          UpdateButton(onPressed: () {}, isEnabled: false),
         ],
       ),
     );

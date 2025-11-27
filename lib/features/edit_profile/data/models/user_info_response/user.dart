@@ -31,6 +31,12 @@ class User {
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserToJson(this);
-  UserInfoEntity toDomain()=> UserInfoEntity(id: id??"" , username: username??"", firstName: firstName??"", lastName: lastName??"", email: email??"", phone: phone??"");
- 
+  UserInfoEntity toDomain() => UserInfoEntity(
+    id: id ?? "",
+    username: username ?? "",
+    firstName: firstName ?? "",
+    lastName: lastName ?? "",
+    email: email ?? "",
+    phone: phone ?? "",
+  );
 }
