@@ -24,7 +24,7 @@ class UpdateButton extends StatelessWidget {
       textStyle: TextStyles.font16White.copyWith(
         color: isEnabled
             ? ColorsManager.textWhite
-            : ColorsManager.textGrayLight,
+            : ColorsManager.textWhite,
       ),
       onPressed: isEnabled ? onPressed : () {},
       borderRadius: 24.r,

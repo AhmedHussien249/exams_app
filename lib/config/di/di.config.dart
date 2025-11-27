@@ -37,6 +37,8 @@ import '../../features/edit_profile/domain/use_cases/change_password_use_case.da
     as _i722;
 import '../../features/edit_profile/domain/use_cases/get_user_info_use_case.dart'
     as _i684;
+import '../../features/edit_profile/presentation/view_model/change_password/change_password_view_model.dart'
+    as _i1057;
 import '../../features/edit_profile/presentation/view_model/get_user_info/get_user_info_view_model.dart'
     as _i49;
 import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
@@ -253,6 +255,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i875.ExamsViewModel>(
       () => _i875.ExamsViewModel(gh<_i798.GetAllExamsUseCase>()),
+    );
+    gh.factory<_i1057.ChangePasswordViewModel>(
+      () => _i1057.ChangePasswordViewModel(gh<_i722.ChangePasswordUseCase>()),
     );
     return this;
   }

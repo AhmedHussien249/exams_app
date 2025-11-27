@@ -28,7 +28,7 @@ class ErrorHandler {
 
     return switch (statusCode) {
       400 => _extractErrorMessage(error, ApiErrorsConstants.badRequestError),
-      401 => ApiErrorsConstants.unauthorizedError,
+      401 => _extractErrorMessage(error, ApiErrorsConstants.unauthorizedError),
       403 => ApiErrorsConstants.forbiddenError,
       404 => ApiErrorsConstants.notFoundError,
       500 => ApiErrorsConstants.internalServerError,

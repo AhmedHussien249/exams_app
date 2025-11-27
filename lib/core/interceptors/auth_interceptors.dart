@@ -14,7 +14,6 @@ class AuthInterceptor extends Interceptor {
   final _publicPaths = [
     ApiConstants.login,
     ApiConstants.signup,
-    ApiConstants.changePassword,
     ApiConstants.forgetPassword,
     ApiConstants.verifyResetCode,
     ApiConstants.resetPassword,
