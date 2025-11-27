@@ -75,10 +75,7 @@ class ExamDetailsViewBody extends StatelessWidget {
               /// Exam Basic Info
               Row(
                 children: [
-                  Text(
-                    exam.title,
-                    style: TextStyles.font18Black,
-                  ),
+                  Text(exam.title, style: TextStyles.font18Black),
                   horizontalSpace(6.w),
                   const CustomVerticalDivider(),
                   horizontalSpace(6.w),
@@ -110,8 +107,7 @@ class ExamDetailsViewBody extends StatelessWidget {
               /// Start Exam Button
               AppTextButton(
                 buttonText: AppStrings.start,
-                textStyle:
-                    TextStyles.font16Black.copyWith(color: Colors.white),
+                textStyle: TextStyles.font16Black.copyWith(color: Colors.white),
                 onPressed: () {
                   context.pushNamed(Routes.questionName, extra: exam.id);
                 },

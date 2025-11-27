@@ -45,8 +45,8 @@ class ErrorHandler {
       final data = error.response?.data;
       if (data is Map<String, dynamic>) {
         return data['message']?.toString() ??
-               data['error']?.toString() ??
-               defaultMessage;
+            data['error']?.toString() ??
+            defaultMessage;
       }
       return defaultMessage;
     } catch (e) {

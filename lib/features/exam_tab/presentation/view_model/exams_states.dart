@@ -5,17 +5,7 @@ class ExamsStates {
   BaseState<List<ExamEntity>>? getAllExams;
 
   ExamsStates({this.getAllExams});
-    ExamsStates copyWith({
-    BaseState<List<ExamEntity>>? getAllExams,
-    
-
-
-  }) 
-  {
-    return ExamsStates(
-      getAllExams: getAllExams ?? this.getAllExams,
-     
-    
-    );
+  ExamsStates copyWith({BaseState<List<ExamEntity>>? getAllExams}) {
+    return ExamsStates(getAllExams: getAllExams ?? this.getAllExams);
   }
 }

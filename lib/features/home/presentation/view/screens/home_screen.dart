@@ -16,7 +16,8 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: ColorsManager.textWhite,
       bottomNavigationBar: CustomButtomNavigationBar(),
       body: BlocProvider(
-        create: (context) => getIt<HomeViewModel>()..doIntent(GetAllSubjectsEvent()),
+        create: (context) =>
+            getIt<HomeViewModel>()..doIntent(GetAllSubjectsEvent()),
         child: HomeScreenBody(),
       ),
     );

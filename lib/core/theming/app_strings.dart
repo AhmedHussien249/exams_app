@@ -32,7 +32,7 @@ class AppStrings {
 
   static const String userNameLabel = "User name";
   static const String userNameHint = "Enter your user name";
-  
+
   static const String firstNameLabel = "First name";
   static const String firstNameHint = "Enter your first name";
   static const String lastNameLabel = "Last name";
@@ -128,11 +128,10 @@ class AppStrings {
   static const String loadingResettingPassword = "Resetting password...";
   static const String from = "From:";
   static const String to = "To:";
-  static const String minutes ="Minutes";
-  static const String question ="Questions";
-  static const String instructions ="Instructions";
-  static const String textdetails ="Lorem ipsum dolor sit amet consectetur.";
-
+  static const String minutes = "Minutes";
+  static const String question = "Questions";
+  static const String instructions = "Instructions";
+  static const String textdetails = "Lorem ipsum dolor sit amet consectetur.";
 
   // ============= Exam =============
 
@@ -155,9 +154,8 @@ class AppStrings {
   static const String noDataFound = "No data found";
   static const String examDurationNotFound = "Exam duration not found.";
   static const String noQuestionText = "No question text";
+  static const String profile = 'Profile';
 }
-
-
 
 class HomeStrings {
   static const String explore = 'Explore';

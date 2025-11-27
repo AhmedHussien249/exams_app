@@ -32,7 +32,7 @@ class Question {
   @JsonKey(name: "question")
   String? question;
   @JsonKey(name: "answers")
-  List<Answer>?answers;
+  List<Answer>? answers;
   @JsonKey(name: "type")
   String? type;
   @JsonKey(name: "correct")

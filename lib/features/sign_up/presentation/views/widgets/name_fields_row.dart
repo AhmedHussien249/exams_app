@@ -6,13 +6,13 @@ import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:flutter/material.dart';
 
 class NameFieldsRow extends StatelessWidget {
-  final TextEditingController firstNameController;
-  final TextEditingController lastNameController;
+  final TextEditingController? firstNameController;
+  final TextEditingController? lastNameController;
 
   const NameFieldsRow({
     super.key,
-    required this.firstNameController,
-    required this.lastNameController,
+    this.firstNameController,
+    this.lastNameController,
   });
 
   @override

@@ -8,9 +8,9 @@ class CustomVerticalDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-                  width: 1.w,
-                  height: 20.h,
-                  color: ColorsManager.textGrayLight,
-                );
+      width: 1.w,
+      height: 20.h,
+      color: ColorsManager.textGrayLight,
+    );
   }
 }

@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../core/interceptors/auth_interceptors.dart' as _i41;
 import '../../core/storage/app_preferences.dart' as _i59;
+import '../../features/edit_profile/api/api_client/api_client.dart' as _i531;
 import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
 import '../../features/exam_tab/api/data_sources/get_all_exams_remote_datasource_imple.dart'
     as _i343;
@@ -109,6 +110,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i41.AuthInterceptor(gh<_i59.AppPreferences>()),
     );
     gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i41.AuthInterceptor>()));
+    gh.lazySingleton<_i531.ApiClient>(() => _i531.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i776.ApiClient>(() => _i776.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i421.ApiClient>(() => _i421.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i970.ApiClient>(() => _i970.ApiClient(gh<_i361.Dio>()));

@@ -22,7 +22,7 @@ List<BottomNavigationBarEntity> get BottomNavigationBarItems => [
   BottomNavigationBarEntity(
     inActiveIcon: Icons.assignment_outlined,
     activeIcon: Icons.assignment_outlined,
-    name:  HomeStrings.result,
+    name: HomeStrings.result,
   ),
   BottomNavigationBarEntity(
     inActiveIcon: Icons.person_outline,

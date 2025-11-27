@@ -11,7 +11,7 @@ class CustomAppBarr extends StatelessWidget {
 
   const CustomAppBarr({
     super.key,
-     this.title,
+    this.title,
     this.onBackPressed,
     this.showBackButton = true,
   });
@@ -37,7 +37,7 @@ class CustomAppBarr extends StatelessWidget {
               ),
             ),
           ),
-        Text(title??"", style: TextStyles.font20Black),
+        Text(title ?? "", style: TextStyles.font20Black),
       ],
     );
   }

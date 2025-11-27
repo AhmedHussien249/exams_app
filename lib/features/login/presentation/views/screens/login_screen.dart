@@ -115,7 +115,6 @@ class _LoginScreenBody extends StatelessWidget {
 
                       onPressed: () {
                         viewModel.doIntent(ValidateAndSubmit());
-
                       },
                     ),
                     verticalSpace(16),

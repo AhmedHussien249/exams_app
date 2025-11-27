@@ -11,5 +11,4 @@ class HomeUseCase {
   Future<BaseResponse<List<SubjectEntity>>> callAllsubjects() {
     return _homeRepoContract.getAllSubjects();
   }
-
 }

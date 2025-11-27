@@ -19,6 +19,4 @@ class HomeRemoteDatasourceImpe implements HomeRemoteDatasourceContract {
       return ErrorResponse(errorMessage: e.toString());
     }
   }
-
-  
 }

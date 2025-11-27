@@ -21,11 +21,9 @@ class HomeScreenItem extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
       child: SizedBox(
         height: 90.h,
-        width: double
-            .infinity,
+        width: double.infinity,
         child: InkWell(
           onTap: () {
-
             GoRouter.of(context).goNamed(Routes.examTapName);
           },
 

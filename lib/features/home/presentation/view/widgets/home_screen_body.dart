@@ -9,13 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 class HomeScreenBody extends StatelessWidget {
   const HomeScreenBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-   // final homeViewModel = context.read<HomeViewModel>();
-   // homeViewModel.doIntent(GetAllSubjectsEvent());
+    // final homeViewModel = context.read<HomeViewModel>();
+    // homeViewModel.doIntent(GetAllSubjectsEvent());
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -48,7 +49,7 @@ class HomeScreenBody extends StatelessWidget {
                       ),
                     );
                   } else {
-                    return  Skeletonizer(
+                    return Skeletonizer(
                       child: ListView.builder(
                         itemCount: 6,
                         itemBuilder: (context, index) {

@@ -5,23 +5,23 @@ import 'package:exams_app/features/exam_tab/data/data_sources/get_all_exams_remo
 import 'package:exams_app/features/exam_tab/data/models/exam_response/exam.dart';
 import 'package:exams_app/features/exam_tab/api/api_client/api_client.dart';
 import 'package:injectable/injectable.dart';
+
 @Injectable(as: GetAllExamsRemoteDataSourceContract)
-class GetAllExamsRemoteDataSourceImple implements GetAllExamsRemoteDataSourceContract {
+class GetAllExamsRemoteDataSourceImple
+    implements GetAllExamsRemoteDataSourceContract {
   final ApiClient _apiClient;
   GetAllExamsRemoteDataSourceImple(this._apiClient);
 
   @override
-  Future<BaseResponse<List<Exam>>> getAllExams()async {
+  Future<BaseResponse<List<Exam>>> getAllExams() async {
     try {
       final response = await _apiClient.getAllExams();
       List<Exam> exams = response.exams ?? [];
-  return SuccessResponse(data:  exams);
-    }on DioException catch (e) {
+      return SuccessResponse(data: exams);
+    } on DioException catch (e) {
       return ErrorResponse(errorMessage: ErrorHandler.handleError(e));
     } catch (e) {
       return ErrorResponse(errorMessage: "Unexpected error occurred");
     }
-  
- 
-}
+  }
 }

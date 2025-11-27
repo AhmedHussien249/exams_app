@@ -12,7 +12,8 @@ class CustomTapExamItem extends StatelessWidget {
     super.key,
     required this.title,
     required this.duration,
-    required this.numberOfQuestions, this.onTap,
+    required this.numberOfQuestions,
+    this.onTap,
   });
   final String title;
   final num numberOfQuestions;
@@ -29,7 +30,7 @@ class CustomTapExamItem extends StatelessWidget {
         height: 120.h,
         width: double.infinity,
         child: InkWell(
-          onTap:  onTap,
+          onTap: onTap,
 
           child: Padding(
             padding: EdgeInsets.only(top: 12.h, bottom: 12.h),

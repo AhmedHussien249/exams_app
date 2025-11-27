@@ -6,42 +6,42 @@ import 'package:exams_app/features/exam_tab/presentation/view_model/exams_events
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+
 @injectable
 class ExamsViewModel extends Cubit<ExamsStates> {
-  ExamsViewModel( this._examsUseCase): super(ExamsStates());
+  ExamsViewModel(this._examsUseCase) : super(ExamsStates());
   final GetAllExamsUseCase _examsUseCase;
-  void doIntent(ExamsEvents event)
-  {
-    switch(event)
-    {
-      
+  void doIntent(ExamsEvents event) {
+    switch (event) {
       case GetAllExamsEvents():
-       _getAllExams();
-     
-      
+        _getAllExams();
     }
   }
-  
-Future<void>_getAllExams()
-async{
-  
-  emit(state.copyWith(
-    getAllExams: BaseState<List<ExamEntity>>(isLoading: true),
-  ));
-  BaseResponse<List<ExamEntity>> response= await _examsUseCase.call();
-  switch(response)
-  {
-    
-    case SuccessResponse<List<ExamEntity>>():
-     emit(state.copyWith(
-       getAllExams: BaseState<List<ExamEntity>>(data: response.data,isLoading: false),
-     ));
-    case ErrorResponse<List<ExamEntity>>():
-    emit(state.copyWith(
-       getAllExams: BaseState<List<ExamEntity>>(errorMessage: response.errorMessage,isLoading: false),
-     ));
-  }
 
+  Future<void> _getAllExams() async {
+    emit(
+      state.copyWith(getAllExams: BaseState<List<ExamEntity>>(isLoading: true)),
+    );
+    BaseResponse<List<ExamEntity>> response = await _examsUseCase.call();
+    switch (response) {
+      case SuccessResponse<List<ExamEntity>>():
+        emit(
+          state.copyWith(
+            getAllExams: BaseState<List<ExamEntity>>(
+              data: response.data,
+              isLoading: false,
+            ),
+          ),
+        );
+      case ErrorResponse<List<ExamEntity>>():
+        emit(
+          state.copyWith(
+            getAllExams: BaseState<List<ExamEntity>>(
+              errorMessage: response.errorMessage,
+              isLoading: false,
+            ),
+          ),
+        );
+    }
+  }
 }
-}
- 

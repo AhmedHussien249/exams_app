@@ -13,7 +13,6 @@ class ExamTapViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.0.h),
@@ -32,10 +31,8 @@ class ExamTapViewBody extends StatelessWidget {
                       state.getAllExams?.data != null &&
                       state.getAllExams!.data!.isNotEmpty) {
                     return ListViewTapExamBuilder(
-                      
-                      exams: state.getAllExams?.data??[],
+                      exams: state.getAllExams?.data ?? [],
                     );
-                   
                   } else if (state.getAllExams?.errorMessage != null &&
                       state.getAllExams!.errorMessage!.isNotEmpty &&
                       !(state.getAllExams?.isLoading ?? false)) {
@@ -45,13 +42,10 @@ class ExamTapViewBody extends StatelessWidget {
                         style: TextStyle(color: Colors.red),
                       ),
                     );
-                }
-
-                else{
-                  return const Center(child:  CircularProgressIndicator());
-                }
-                }
-              
+                  } else {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                },
               ),
             ),
           ],
