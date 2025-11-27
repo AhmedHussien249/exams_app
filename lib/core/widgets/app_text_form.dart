@@ -9,13 +9,13 @@ class AppTextFormField extends StatelessWidget {
   final InputBorder? enabledBorder;
   final TextStyle? inputTextStyle;
   final TextStyle? hintStyle;
-  final String hintText;
+  final String? hintText;
   final bool? isObscureText;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final Color? backgroundColor;
   final TextEditingController? controller;
-  final Function(String?) validator;
+  final Function(String?)? validator;
   final String? labelText;
   final BorderRadius? borderRadius;
 
@@ -26,12 +26,12 @@ class AppTextFormField extends StatelessWidget {
     this.enabledBorder,
     this.inputTextStyle,
     this.hintStyle,
-    required this.hintText,
+     this.hintText,
     this.isObscureText,
     this.suffixIcon,
     this.backgroundColor,
     this.controller,
-    required this.validator,
+     this.validator,
     this.labelText,
     this.prefixIcon,
     this.borderRadius,
@@ -93,7 +93,7 @@ class AppTextFormField extends StatelessWidget {
       obscureText: isObscureText ?? false,
       style: inputTextStyle ?? TextStyles.font16Black.copyWith(fontSize: 14.sp),
       validator: (value) {
-        return validator(value);
+        return validator!(value);
       },
       autovalidateMode: AutovalidateMode.onUserInteraction,
     );

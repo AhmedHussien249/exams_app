@@ -47,7 +47,7 @@ class Routes {
 /// ====== Main App Router ======
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.editProfilePath,
+    initialLocation: _getInitialRoute(),
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(

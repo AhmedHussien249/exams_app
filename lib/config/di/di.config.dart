@@ -17,6 +17,18 @@ import 'package:shared_preferences/shared_preferences.dart' as _i460;
 import '../../core/interceptors/auth_interceptors.dart' as _i41;
 import '../../core/storage/app_preferences.dart' as _i59;
 import '../../features/edit_profile/api/api_client/api_client.dart' as _i531;
+import '../../features/edit_profile/api/data_source/user_info_remote_data_source_imple.dart'
+    as _i497;
+import '../../features/edit_profile/data/data_source/user_info_remote_data_source_contract.dart'
+    as _i106;
+import '../../features/edit_profile/data/repo/get_user_info_repo_imple.dart'
+    as _i495;
+import '../../features/edit_profile/domain/repo/get_user_info_repo.dart'
+    as _i938;
+import '../../features/edit_profile/domain/use_cases/get_user_info_use_case.dart'
+    as _i684;
+import '../../features/edit_profile/presentation/view_model/get_user_info/get_user_info_view_model.dart'
+    as _i49;
 import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
 import '../../features/exam_tab/api/data_sources/get_all_exams_remote_datasource_imple.dart'
     as _i343;
@@ -147,6 +159,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i334.ForgetPasswordUseCase>(
       () => _i334.ForgetPasswordUseCase(gh<_i880.ForgetPasswordRepoContract>()),
     );
+    gh.factory<_i106.UserInfoRemoteDataSource>(
+      () => _i497.UserInfoRemoteDataSourceImple(gh<_i531.ApiClient>()),
+    );
     gh.factory<_i588.SignUpRemoteDatasourceContract>(
       () => _i45.SignUpRemoteDatasourceImpl(gh<_i523.SignUpApiClient>()),
     );
@@ -161,6 +176,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
+    );
+    gh.factory<_i938.GetUserInfoRepoContract>(
+      () => _i495.GetUserInfoRepoImple(gh<_i106.UserInfoRemoteDataSource>()),
     );
     gh.factory<_i912.QuestionsViewModel>(
       () => _i912.QuestionsViewModel(gh<_i1061.GetQuestionsUseCase>()),
@@ -191,8 +209,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i155.GetAllExamsRemoteDataSourceContract>(),
       ),
     );
+    gh.factory<_i684.GetUserInfoUseCase>(
+      () => _i684.GetUserInfoUseCase(gh<_i938.GetUserInfoRepoContract>()),
+    );
     gh.factory<_i743.SignUpUseCase>(
       () => _i743.SignUpUseCase(gh<_i208.SignUpRepoContract>()),
+    );
+    gh.factory<_i49.GetUserInfoViewModel>(
+      () => _i49.GetUserInfoViewModel(gh<_i684.GetUserInfoUseCase>()),
     );
     gh.factory<_i553.SignUpViewModel>(
       () => _i553.SignUpViewModel(gh<_i743.SignUpUseCase>()),

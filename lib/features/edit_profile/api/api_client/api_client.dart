@@ -11,9 +11,10 @@ part 'api_client.g.dart';
 @lazySingleton
 @RestApi()
 abstract class ApiClient {
+  
   @factoryMethod
   factory ApiClient(Dio dio) = _ApiClient;
-  @GET(ApiConstants.subjects)
+  @GET(ApiConstants.getLoggedUserInfo)
   Future<UserInfoResponse> getLoggedUserInfo();
   
  

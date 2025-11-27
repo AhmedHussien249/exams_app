@@ -16,6 +16,7 @@ class AppStrings {
   static const String apiStatusError = "error:";
   static const String tryagain = "try again";
   static const String search = "search";
+  static const String change = "Change";
   // ============= LOGIN SCREEN =============
 
   static const String emailLabel = "Email";
@@ -139,6 +140,7 @@ class AppStrings {
       "Select the correctly punctuated sentence.";
 
   static const String finish = "Finish";
+  static const String update = "Update";
 
   static const String viewScore = "View score";
   static const String examScore = "Exam score";

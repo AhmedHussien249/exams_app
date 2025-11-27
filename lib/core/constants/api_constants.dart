@@ -12,4 +12,5 @@ class ApiConstants {
   static const String subjects = "/subjects";
   static const String subjectById = "/subjects/{id}";
   static const String getAllExams = "exams";
+  static const String getLoggedUserInfo = "auth/profileData";
 }
