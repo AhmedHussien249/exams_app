@@ -16,6 +16,9 @@ abstract class ApiClient {
   factory ApiClient(Dio dio) = _ApiClient;
   @GET(ApiConstants.getLoggedUserInfo)
   Future<UserInfoResponse> getLoggedUserInfo();
+  @PATCH(ApiConstants.changePassword)
+  Future<void> changePassword();
+
   
  
 }

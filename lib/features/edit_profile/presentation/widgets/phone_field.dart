@@ -2,6 +2,7 @@
 
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
+import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
 import 'package:flutter/material.dart';
 
@@ -35,12 +36,10 @@ class PasswordField extends StatelessWidget {
           onPressed: () {
           
           },
-          child: const Text(
+          child:  Text(
             AppStrings.change,
-            style: TextStyle(
+            style: TextStyles.font14GrayLight.copyWith(
               color: ColorsManager.mainBlue,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
             ),
           ),
         ),

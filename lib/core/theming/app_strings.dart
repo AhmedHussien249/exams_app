@@ -41,6 +41,7 @@ class AppStrings {
   static const String enterPasswordLabel = "Enter password";
   static const String confirmPasswordHint = "Confirm password";
   static const String newPasswordHint = "New password";
+  static const String currentPasswordHint = "Current password";
   static const String phoneLabel = "Phone number";
   static const String phoneHint = "Enter your phone number";
   static const String alreadyHaveAccount = "Already have an account? ";
