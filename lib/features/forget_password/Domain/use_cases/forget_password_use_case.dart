@@ -30,9 +30,10 @@ class ForgetPasswordUseCase {
   }
 
   Future<BaseResponse<VerifyResetCodeEntity>> callVerifyResetCode(
+    String email,
     String resetCode,
   ) {
-    final request = VerifyResetCodeRequest(resetCode: resetCode);
+    final request = VerifyResetCodeRequest(resetCode: resetCode, email: email);
     return _forgetPasswordRepoContract.verifyResetCode(request);
   }
 }

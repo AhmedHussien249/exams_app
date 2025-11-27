@@ -1,24 +1,24 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ScoreCirclePainter extends CustomPainter {
   final int scorePercentage;
   final Color correctColor;
   final Color incorrectColor;
   final Color trackColor;
+  final double strokeWidth;
 
   ScoreCirclePainter({
     required this.scorePercentage,
     required this.correctColor,
     required this.incorrectColor,
     required this.trackColor,
+    required this.strokeWidth,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double strokeWidth = 12.w;
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - strokeWidth) / 2;
 
@@ -67,6 +67,7 @@ class ScoreCirclePainter extends CustomPainter {
     return oldDelegate.scorePercentage != scorePercentage ||
         oldDelegate.correctColor != correctColor ||
         oldDelegate.incorrectColor != incorrectColor ||
-        oldDelegate.trackColor != trackColor;
+        oldDelegate.trackColor != trackColor ||
+        oldDelegate.strokeWidth != strokeWidth;
   }
 }

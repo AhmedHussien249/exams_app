@@ -1,7 +1,6 @@
 import 'package:exams_app/features/home/domain/entities/subject_entity.dart';
 import 'package:exams_app/features/home/presentation/view/widgets/home_screen_item.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ListViewItemsBuilder extends StatelessWidget {
   const ListViewItemsBuilder({super.key, required this.subjects});
@@ -12,10 +11,10 @@ class ListViewItemsBuilder extends StatelessWidget {
       itemCount: subjects.length,
       itemBuilder: (context, index) {
         return Padding(
-          padding: EdgeInsets.only(bottom: 16.h),
+          padding: const EdgeInsets.only(bottom: 16),
           child: HomeScreenItem(
             imagePath: subjects[index].icon,
-            title:subjects[index].name,
+            title: subjects[index].name,
           ),
         );
       },

@@ -11,7 +11,6 @@ import 'package:exams_app/features/questions/presentation/views/widgets/score_ci
 import 'package:exams_app/features/questions/presentation/views/widgets/score_details_widget.dart';
 import 'package:exams_app/features/results/data/mappers/exam_result_mapper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ExamScoreScreen extends StatelessWidget {
@@ -35,74 +34,86 @@ class ExamScoreScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_ios,
-              color: ColorsManager.textBlack,
-              size: 20.sp,
-            ),
-            onPressed: () =>
-                GoRouter.of(context).pushReplacementNamed(Routes.homeName)),
-        title: Text(AppStrings.examScore, style: TextStyles.font20Black),
+          icon: Icon(
+            Icons.arrow_back_ios,
+            color: ColorsManager.textBlack,
+            size: 20,
+          ),
+          onPressed: () =>
+              GoRouter.of(context).pushReplacementNamed(Routes.homeName),
+        ),
+        title: Text(
+          AppStrings.examScore,
+          style: TextStyles.font20Black(context),
+        ),
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            verticalSpace(24),
-            Text(AppStrings.yourScore, style: TextStyles.font18Black),
-            verticalSpace(32),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ScoreCircleWidget(scorePercentage: scorePercentage),
-                horizontalSpace(24),
-                Expanded(
-                  child: ScoreDetailsWidget(
-                    correctAnswers: correctAnswers,
-                    incorrectAnswers: incorrectAnswers,
+                verticalSpace(context, 24),
+                Text(
+                  AppStrings.yourScore,
+                  style: TextStyles.font18Black(context),
+                ),
+                verticalSpace(context, 32),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    ScoreCircleWidget(scorePercentage: scorePercentage),
+                    horizontalSpace(context, 24),
+                    Expanded(
+                      child: ScoreDetailsWidget(
+                        correctAnswers: correctAnswers,
+                        incorrectAnswers: incorrectAnswers,
+                      ),
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                AppTextButton(
+                  buttonText: AppStrings.showResults,
+                  textStyle: TextStyles.font16White(context),
+                  onPressed: () {
+                    final appPreferences = getIt<AppPreferences>();
+                    final history = appPreferences.getCachedResults();
+
+                    if (history.isNotEmpty) {
+                      final latestResultModel = history.first;
+
+                      final latestResultEntity = latestResultModel.toEntity();
+
+                      context.pushNamed(
+                        Routes.resultDetailsName,
+                        extra: latestResultEntity,
+                      );
+                    }
+                  },
+                ),
+                verticalSpace(context, 16),
+                SizedBox(
+                  height: 50,
+                  child: AppTextButton(
+                    buttonText: AppStrings.startAgain,
+                    textStyle: TextStyles.font16Black(context).copyWith(
+                      color: ColorsManager.mainBlue,
+                      fontWeight: FontWeightHelper.medium,
+                    ),
+                    backgroundColor: Colors.white,
+                    borderColor: ColorsManager.mainBlue,
+                    onPressed: () {
+                      context.pushReplacementNamed(Routes.examTapName);
+                    },
                   ),
                 ),
+                verticalSpace(context, 32),
               ],
             ),
-            const Spacer(),
-            AppTextButton(
-              buttonText: AppStrings.showResults,
-              textStyle: TextStyles.font16White,
-              onPressed: () {
-                final appPreferences = getIt<AppPreferences>();
-                final history = appPreferences.getCachedResults();
-
-                if (history.isNotEmpty) {
-                  final latestResultModel = history.first;
-
-                  final latestResultEntity = latestResultModel.toEntity();
-
-                  context.pushNamed(
-                    Routes.resultDetailsName,
-                    extra: latestResultEntity,
-                  );
-                }
-              },
-            ),
-            verticalSpace(16),
-            SizedBox(
-              height: 50.h,
-              child: AppTextButton(
-                buttonText: AppStrings.startAgain,
-                textStyle: TextStyles.font16Black.copyWith(
-                  color: ColorsManager.mainBlue,
-                  fontWeight: FontWeightHelper.medium,
-                ),
-                backgroundColor: Colors.white,
-                borderColor: ColorsManager.mainBlue,
-                onPressed: () {
-                  context.pushReplacementNamed(Routes.examTapName);
-                },
-              ),
-            ),
-            verticalSpace(32),
-          ],
+          ),
         ),
       ),
     );

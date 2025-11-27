@@ -4,7 +4,12 @@ import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 
 class ActiveItem extends StatelessWidget {
-  const ActiveItem({super.key, required this.icon, required this.name, this.onTap});
+  const ActiveItem({
+    super.key,
+    required this.icon,
+    required this.name,
+    this.onTap,
+  });
   final IconData icon;
   final String name;
   final void Function()? onTap;
@@ -30,13 +35,12 @@ class ActiveItem extends StatelessWidget {
 
               child: Icon(icon, color: ColorsManager.mainBlue),
             ),
-            verticalSpace(4),
+            verticalSpace(context, 4),
             Text(
               name,
-              style: TextStyles.font14GrayLight.copyWith(
-                color: ColorsManager.mainBlue,
-                fontSize: 12,
-              ),
+              style: TextStyles.font14GrayLight(
+                context,
+              ).copyWith(color: ColorsManager.mainBlue, fontSize: 12),
             ),
           ],
         ),

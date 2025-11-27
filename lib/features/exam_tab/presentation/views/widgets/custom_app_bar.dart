@@ -2,7 +2,6 @@ import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBarr extends StatelessWidget {
@@ -12,7 +11,7 @@ class CustomAppBarr extends StatelessWidget {
 
   const CustomAppBarr({
     super.key,
-     this.title,
+    this.title,
     this.onBackPressed,
     this.showBackButton = true,
   });
@@ -24,21 +23,25 @@ class CustomAppBarr extends StatelessWidget {
       children: [
         if (showBackButton)
           Padding(
-            padding: EdgeInsets.only(right: 8.w),
+            padding: const EdgeInsets.only(right: 8),
             child: InkWell(
-              onTap: onBackPressed ?? () => GoRouter.of(context).pushReplacementNamed(Routes.homeName),
-              borderRadius: BorderRadius.circular(8.r),
-              child: Padding(
-                padding: EdgeInsets.all(4.w),
+              onTap:
+                  onBackPressed ??
+                  () => GoRouter.of(
+                    context,
+                  ).pushReplacementNamed(Routes.homeName),
+              borderRadius: BorderRadius.circular(8),
+              child: const Padding(
+                padding: EdgeInsets.all(4),
                 child: Icon(
                   Icons.arrow_back_ios,
                   color: ColorsManager.textBlack,
-                  size: 22.sp,
+                  size: 22,
                 ),
               ),
             ),
           ),
-        Text(title??"", style: TextStyles.font20Black),
+        Text(title ?? "", style: TextStyles.font20Black(context)),
       ],
     );
   }

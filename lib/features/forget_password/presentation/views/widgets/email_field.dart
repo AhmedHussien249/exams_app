@@ -1,7 +1,6 @@
 import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EmailField extends StatelessWidget {
   const EmailField({
@@ -21,7 +20,7 @@ class EmailField extends StatelessWidget {
     return AppTextFormField(
       hintText: textHint,
       labelText: textLabel,
-      contentPadding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 18.h),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
       controller: controller,
       validator: FormValidators.validateEmail,
     );

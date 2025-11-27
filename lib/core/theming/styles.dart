@@ -1,36 +1,35 @@
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/font_weight_helper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TextStyles {
-  static TextStyle font20Black = TextStyle(
-    fontSize: 20.sp,
+  static TextStyle font20Black(BuildContext context) => const TextStyle(
+    fontSize: 20,
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.textBlack,
   );
-  static TextStyle font14GrayLight = TextStyle(
-    fontSize: 14.sp,
+  static TextStyle font14GrayLight(BuildContext context) => const TextStyle(
+    fontSize: 14,
     fontWeight: FontWeightHelper.regular,
     color: ColorsManager.textGrayLight,
   );
-  static TextStyle font12GrayDark = TextStyle(
-    fontSize: 12.sp,
+  static TextStyle font12GrayDark(BuildContext context) => const TextStyle(
+    fontSize: 12,
     fontWeight: FontWeightHelper.regular,
     color: ColorsManager.textGrayDark,
   );
-  static TextStyle font16White = TextStyle(
-    fontSize: 16.sp,
+  static TextStyle font16White(BuildContext context) => const TextStyle(
+    fontSize: 16,
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.textWhite,
   );
-  static TextStyle font16Black = TextStyle(
-    fontSize: 16.sp,
+  static TextStyle font16Black(BuildContext context) => const TextStyle(
+    fontSize: 16,
     fontWeight: FontWeightHelper.regular,
     color: ColorsManager.textBlack,
   );
-  static TextStyle font18Black = TextStyle(
-    fontSize: 18.sp,
+  static TextStyle font18Black(BuildContext context) => const TextStyle(
+    fontSize: 18,
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.textBlack,
   );

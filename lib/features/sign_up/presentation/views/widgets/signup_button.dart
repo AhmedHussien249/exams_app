@@ -1,11 +1,8 @@
-// lib/features/sign_up/presentation/views/widgets/signup_button.dart
-
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/core/widgets/app_text_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SignupButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -21,10 +18,10 @@ class SignupButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppTextButton(
       buttonText: AppStrings.signUp,
-      textStyle: TextStyles.font16White,
+      textStyle: TextStyles.font16White(context),
       onPressed: isEnabled ? onPressed : () {},
-      borderRadius: 24.r,
-      buttonHeight: 48.h,
+      borderRadius: 24,
+      buttonHeight: 48,
       backgroundColor: isEnabled
           ? ColorsManager.mainBlue
           : ColorsManager.textGrayLight,

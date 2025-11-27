@@ -21,7 +21,37 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
       TextEditingController();
   String? userEmail;
   ForgetPasswordViewModel(this._forgetPasswordUseCase)
-    : super(ForgetPasswordStates());
+    : super(ForgetPasswordStates()) {
+    emailController.addListener(_validateEmailInput);
+    verifyCodeController.addListener(_validateCodeInput);
+    passwordController.addListener(_validatePasswordInput);
+    confirmPasswordController.addListener(_validatePasswordInput);
+  }
+
+  void _validateEmailInput() {
+    final email = emailController.text.trim();
+    final isValid =
+        email.isNotEmpty &&
+        RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+    emit(state.copyWith(isEmailValid: isValid));
+  }
+
+  void _validateCodeInput() {
+    final code = verifyCodeController.text.trim();
+    final isValid = code.length == 6;
+    emit(state.copyWith(isCodeValid: isValid));
+  }
+
+  void _validatePasswordInput() {
+    final password = passwordController.text;
+    final confirmPassword = confirmPasswordController.text;
+    final isValid =
+        password.isNotEmpty &&
+        confirmPassword.isNotEmpty &&
+        password == confirmPassword &&
+        password.length >= 8; // Assuming min length 8
+    emit(state.copyWith(isPasswordValid: isValid));
+  }
 
   void doIntent(ForgetPasswordEvent event) {
     switch (event) {
@@ -88,6 +118,7 @@ class ForgetPasswordViewModel extends Cubit<ForgetPasswordStates> {
       ),
     );
     final response = await _forgetPasswordUseCase.callVerifyResetCode(
+      event.email,
       event.code,
     );
 

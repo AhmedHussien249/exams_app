@@ -2,7 +2,6 @@ import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/features/exam_tab/domain/entities/exam_entity.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_tap_exam_item.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ListViewTapExamBuilder extends StatelessWidget {
@@ -16,10 +15,10 @@ class ListViewTapExamBuilder extends StatelessWidget {
       itemBuilder: (context, index) {
         final exam = exams[index];
         return Padding(
-          padding: EdgeInsets.only(top: 16.h),
+          padding: const EdgeInsets.only(top: 16),
           child: CustomTapExamItem(
             onTap: () {
-              context.pushNamed(Routes.examDetailsName,extra: exam);
+              context.pushNamed(Routes.examDetailsName, extra: exam);
             },
             title: exams[index].title,
             duration: exams[index].duration,

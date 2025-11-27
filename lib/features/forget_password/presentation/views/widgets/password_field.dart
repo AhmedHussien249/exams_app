@@ -2,7 +2,6 @@
 
 import 'package:exams_app/core/widgets/app_text_form.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PasswordField extends StatelessWidget {
   const PasswordField({
@@ -39,7 +38,7 @@ class PasswordField extends StatelessWidget {
       hintText: textHint,
       validator: validator,
       labelText: textLabel,
-      contentPadding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 18.h),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
     );
   }
 }

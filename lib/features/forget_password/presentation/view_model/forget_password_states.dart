@@ -10,7 +10,9 @@ class ForgetPasswordStates {
 
   final bool isNewPasswordObscure;
   final bool isConfirmPasswordObscure;
-  final bool isButtonEnabled;
+  final bool isEmailValid;
+  final bool isCodeValid;
+  final bool isPasswordValid;
 
   final String? currentEmail;
 
@@ -20,7 +22,9 @@ class ForgetPasswordStates {
     this.resetPasswordState,
     this.isNewPasswordObscure = true,
     this.isConfirmPasswordObscure = true,
-    this.isButtonEnabled = false,
+    this.isEmailValid = false,
+    this.isCodeValid = false,
+    this.isPasswordValid = false,
     this.currentEmail,
   });
   ForgetPasswordStates copyWith({
@@ -29,7 +33,9 @@ class ForgetPasswordStates {
     BaseState<ResetPasswordEntity>? resetPasswordState,
     bool? isNewPasswordObscure,
     bool? isConfirmPasswordObscure,
-    bool? isButtonEnabled,
+    bool? isEmailValid,
+    bool? isCodeValid,
+    bool? isPasswordValid,
     String? currentEmail,
   }) {
     return ForgetPasswordStates(
@@ -39,7 +45,9 @@ class ForgetPasswordStates {
       isNewPasswordObscure: isNewPasswordObscure ?? this.isNewPasswordObscure,
       isConfirmPasswordObscure:
           isConfirmPasswordObscure ?? this.isConfirmPasswordObscure,
-      isButtonEnabled: isButtonEnabled ?? this.isButtonEnabled,
+      isEmailValid: isEmailValid ?? this.isEmailValid,
+      isCodeValid: isCodeValid ?? this.isCodeValid,
+      isPasswordValid: isPasswordValid ?? this.isPasswordValid,
       currentEmail: currentEmail ?? this.currentEmail,
     );
   }

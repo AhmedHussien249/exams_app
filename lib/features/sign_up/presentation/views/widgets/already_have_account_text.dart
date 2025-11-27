@@ -1,4 +1,3 @@
-// ============= Already Have Account Text =============
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/font_weight_helper.dart';
@@ -14,12 +13,15 @@ class AlreadyHaveAccountText extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(AppStrings.alreadyHaveAccount, style: TextStyles.font14GrayLight),
+        Text(
+          AppStrings.alreadyHaveAccount,
+          style: TextStyles.font14GrayLight(context),
+        ),
         GestureDetector(
           onTap: () => context.pop(),
           child: Text(
             AppStrings.login,
-            style: TextStyles.font14GrayLight.copyWith(
+            style: TextStyles.font14GrayLight(context).copyWith(
               color: ColorsManager.mainBlue,
               fontWeight: FontWeightHelper.semiBold,
             ),

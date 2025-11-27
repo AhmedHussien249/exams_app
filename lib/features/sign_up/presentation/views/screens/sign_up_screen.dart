@@ -1,5 +1,3 @@
-// lib/features/sign_up/presentation/views/signup_screen.dart
-
 import 'dart:developer';
 
 import 'package:exams_app/config/di/di.dart';
@@ -17,7 +15,6 @@ import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_but
 import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_form_fields.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class SignupScreen extends StatelessWidget {
@@ -69,48 +66,59 @@ class _SignupScreenView extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            return SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: Form(
-                key: viewModel.formKey,
-                autovalidateMode: state.autovalidateMode,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomAppBar(title: AppStrings.signUp),
-                    verticalSpace(24),
-                    SignupFormFields(
-                      userNameController: viewModel.userNameController,
-                      firstNameController: viewModel.firstNameController,
-                      lastNameController: viewModel.lastNameController,
-                      emailController: viewModel.emailController,
-                      phoneController: viewModel.phoneController,
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 24,
+                  ),
+                  child: Form(
+                    key: viewModel.formKey,
+                    autovalidateMode: state.autovalidateMode,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomAppBar(title: AppStrings.signUp),
+                        verticalSpace(context, 24),
+                        SignupFormFields(
+                          userNameController: viewModel.userNameController,
+                          firstNameController: viewModel.firstNameController,
+                          lastNameController: viewModel.lastNameController,
+                          emailController: viewModel.emailController,
+                          phoneController: viewModel.phoneController,
 
-                      passwordData: PasswordFieldData(
-                        passwordController: viewModel.passwordController,
-                        confirmPasswordController:
-                            viewModel.confirmPasswordController,
-                        isPasswordObscure: state.isPasswordObscure,
-                        isConfirmPasswordObscure:
-                            state.isConfirmPasswordObscure,
-                        onPasswordVisibilityToggle: () {
-                          viewModel.doIntent(TogglePasswordVisibility());
-                        },
-                        onConfirmPasswordVisibilityToggle: () {
-                          viewModel.doIntent(ToggleConfirmPasswordVisibility());
-                        },
-                      ),
+                          passwordData: PasswordFieldData(
+                            passwordController: viewModel.passwordController,
+                            confirmPasswordController:
+                                viewModel.confirmPasswordController,
+                            isPasswordObscure: state.isPasswordObscure,
+                            isConfirmPasswordObscure:
+                                state.isConfirmPasswordObscure,
+                            onPasswordVisibilityToggle: () {
+                              viewModel.doIntent(TogglePasswordVisibility());
+                            },
+                            onConfirmPasswordVisibilityToggle: () {
+                              viewModel.doIntent(
+                                ToggleConfirmPasswordVisibility(),
+                              );
+                            },
+                          ),
+                        ),
+                        verticalSpace(context, 48),
+                        SignupButton(
+                          onPressed: () {
+                            viewModel.doIntent(ValidateAndSubmit());
+                          },
+                          isEnabled: state.isButtonEnabled,
+                        ),
+                        verticalSpace(context, 16),
+                        const AlreadyHaveAccountText(),
+                      ],
                     ),
-                    verticalSpace(48),
-                    SignupButton(
-                      onPressed: () {
-                        viewModel.doIntent(ValidateAndSubmit());
-                      },
-                      isEnabled: state.isButtonEnabled,
-                    ),
-                    verticalSpace(16),
-                    const AlreadyHaveAccountText(),
-                  ],
+                  ),
                 ),
               ),
             );

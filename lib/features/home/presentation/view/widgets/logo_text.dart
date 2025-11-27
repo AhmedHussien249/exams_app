@@ -10,7 +10,9 @@ class LogoText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       HomeStrings.logo,
-      style: TextStyles.font20Black.copyWith(color: ColorsManager.mainBlue),
+      style: TextStyles.font20Black(
+        context,
+      ).copyWith(color: ColorsManager.mainBlue),
     );
   }
 }

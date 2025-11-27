@@ -1,9 +1,6 @@
-// lib/features/sign_up/presentation/views/widgets/custom_app_bar.dart
-
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBar extends StatelessWidget {
@@ -29,17 +26,17 @@ class CustomAppBar extends StatelessWidget {
             child: InkWell(
               onTap: onBackPressed ?? () => GoRouter.of(context).pop(),
               borderRadius: BorderRadius.circular(8),
-              child: Padding(
-                padding: const EdgeInsets.all(4),
+              child: const Padding(
+                padding: EdgeInsets.all(4),
                 child: Icon(
                   Icons.arrow_back_ios,
                   color: ColorsManager.textBlack,
-                  size: 22.sp,
+                  size: 22,
                 ),
               ),
             ),
           ),
-        Text(title, style: TextStyles.font20Black),
+        Text(title, style: TextStyles.font20Black(context)),
       ],
     );
   }

@@ -3,7 +3,6 @@ import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -30,22 +29,24 @@ class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
         icon: Icon(
           Icons.arrow_back_ios,
           color: ColorsManager.textBlack,
-          size: 20.sp,
+          size: 20,
         ),
         onPressed: () => context.pop(),
       ),
-      title: Text(AppStrings.exams, style: TextStyles.font20Black),
+      title: Text(AppStrings.exams, style: TextStyles.font20Black(context)),
       centerTitle: true,
       actions: [
         Padding(
-          padding: EdgeInsets.only(right: 24.w),
+          padding: const EdgeInsets.only(right: 24),
           child: Row(
             children: [
-              Icon(Icons.timer_outlined, color: timerColor, size: 24.sp),
-              horizontalSpace(4),
+              Icon(Icons.timer_outlined, color: timerColor, size: 24),
+              horizontalSpace(context, 4),
               Text(
                 timerText,
-                style: TextStyles.font18Black.copyWith(color: timerColor),
+                style: TextStyles.font18Black(
+                  context,
+                ).copyWith(color: timerColor),
               ),
             ],
           ),
@@ -55,5 +56,5 @@ class QuestionsAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }

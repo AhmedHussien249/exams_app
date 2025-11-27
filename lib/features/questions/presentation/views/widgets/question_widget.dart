@@ -23,8 +23,8 @@ class QuestionWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(question.questionText, style: TextStyles.font18Black),
-          verticalSpace(24),
+          Text(question.questionText, style: TextStyles.font18Black(context)),
+          verticalSpace(context, 24),
           RadioGroup<String>(
             groupValue: selectedAnswerKey,
             onChanged: (value) {

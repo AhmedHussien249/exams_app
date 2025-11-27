@@ -4,7 +4,6 @@ import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/font_weight_helper.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ScoreInfoRow extends StatelessWidget {
   final String title;
@@ -24,28 +23,27 @@ class ScoreInfoRow extends StatelessWidget {
       children: [
         Text(
           title,
-          style: TextStyles.font16Black.copyWith(
+          style: TextStyles.font16Black(context).copyWith(
             color: title == AppStrings.incorrect
                 ? ColorsManager.red
                 : ColorsManager.mainBlue,
             fontWeight: FontWeightHelper.medium,
           ),
         ),
-        horizontalSpace(12),
+        horizontalSpace(context, 12),
         Container(
-          width: 28.r,
-          height: 28.r,
+          width: 28,
+          height: 28,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: color, width: 1.5.w),
+            border: Border.all(color: color, width: 1.5),
           ),
           child: Text(
             "$count",
-            style: TextStyles.font12GrayDark.copyWith(
-              color: color,
-              fontWeight: FontWeightHelper.semiBold,
-            ),
+            style: TextStyles.font12GrayDark(
+              context,
+            ).copyWith(color: color, fontWeight: FontWeightHelper.semiBold),
           ),
         ),
       ],
