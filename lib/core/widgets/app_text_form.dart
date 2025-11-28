@@ -92,9 +92,11 @@ class AppTextFormField extends StatelessWidget {
       ),
       obscureText: isObscureText ?? false,
       style: inputTextStyle ?? TextStyles.font16Black.copyWith(fontSize: 14.sp),
-      validator: (value) {
-        return validator!(value);
-      },
+      validator: validator != null
+          ? (value) {
+              return validator!(value);
+            }
+          : null,
       autovalidateMode: AutovalidateMode.onUserInteraction,
     );
   }

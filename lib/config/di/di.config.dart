@@ -19,28 +19,40 @@ import '../../core/storage/app_preferences.dart' as _i59;
 import '../../features/edit_profile/api/api_client/api_client.dart' as _i531;
 import '../../features/edit_profile/api/data_source/change_password_remote_data_source_imple.dart'
     as _i102;
+import '../../features/edit_profile/api/data_source/update_profile_remote_data_source_imple.dart'
+    as _i169;
 import '../../features/edit_profile/api/data_source/user_info_remote_data_source_imple.dart'
     as _i497;
 import '../../features/edit_profile/data/data_source/change_password_remote_data_source_contract.dart'
     as _i749;
+import '../../features/edit_profile/data/data_source/update_profile_remote_data_source_contract.dart'
+    as _i523;
 import '../../features/edit_profile/data/data_source/user_info_remote_data_source_contract.dart'
     as _i106;
 import '../../features/edit_profile/data/repo/change_password_repo_imple.dart'
     as _i1006;
 import '../../features/edit_profile/data/repo/get_user_info_repo_imple.dart'
     as _i495;
+import '../../features/edit_profile/data/repo/update_profile_repo_imple.dart'
+    as _i935;
 import '../../features/edit_profile/domain/repo/change_password_repo_contract.dart'
     as _i338;
 import '../../features/edit_profile/domain/repo/get_user_info_repo.dart'
     as _i938;
+import '../../features/edit_profile/domain/repo/update_profile_repo_contract.dart'
+    as _i254;
 import '../../features/edit_profile/domain/use_cases/change_password_use_case.dart'
     as _i722;
 import '../../features/edit_profile/domain/use_cases/get_user_info_use_case.dart'
     as _i684;
+import '../../features/edit_profile/domain/use_cases/update_profile_use_case.dart'
+    as _i134;
 import '../../features/edit_profile/presentation/view_model/change_password/change_password_view_model.dart'
     as _i1057;
 import '../../features/edit_profile/presentation/view_model/get_user_info/get_user_info_view_model.dart'
     as _i49;
+import '../../features/edit_profile/presentation/view_model/update_profile/update_profile_view_model.dart'
+    as _i1062;
 import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
 import '../../features/exam_tab/api/data_sources/get_all_exams_remote_datasource_imple.dart'
     as _i343;
@@ -189,6 +201,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i155.GetAllExamsRemoteDataSourceContract>(
       () => _i343.GetAllExamsRemoteDataSourceImple(gh<_i776.ApiClient>()),
     );
+    gh.factory<_i523.UpdateProfileRemoteDataSourceContract>(
+      () => _i169.UpdateProfileRemoteDataSourceImple(gh<_i531.ApiClient>()),
+    );
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
     );
@@ -216,6 +231,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i59.AppPreferences>(),
       ),
     );
+    gh.factory<_i254.UpdateProfileRepoContract>(
+      () => _i935.UpdateProfileRepoImple(
+        gh<_i523.UpdateProfileRemoteDataSourceContract>(),
+      ),
+    );
     gh.factory<_i338.ChangePasswordRepoContract>(
       () => _i1006.ChangePasswordRepoImple(
         gh<_i749.ChangePasswordRemoteDataSourceContract>(),
@@ -241,6 +261,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i553.SignUpViewModel>(
       () => _i553.SignUpViewModel(gh<_i743.SignUpUseCase>()),
     );
+    gh.factory<_i134.UpdateProfileUseCase>(
+      () => _i134.UpdateProfileUseCase(gh<_i254.UpdateProfileRepoContract>()),
+    );
     gh.factory<_i421.LoginViewModel>(
       () => _i421.LoginViewModel(
         gh<_i420.LoginUseCase>(),
@@ -252,6 +275,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i798.GetAllExamsUseCase>(
       () => _i798.GetAllExamsUseCase(gh<_i109.GetAllExamsRepoContract>()),
+    );
+    gh.factory<_i1062.UpdateProfileViewModel>(
+      () => _i1062.UpdateProfileViewModel(gh<_i134.UpdateProfileUseCase>()),
     );
     gh.factory<_i875.ExamsViewModel>(
       () => _i875.ExamsViewModel(gh<_i798.GetAllExamsUseCase>()),

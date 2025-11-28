@@ -26,10 +26,15 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
       TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  
+  bool _isCurrentPasswordVisible = false;
+  bool _isNewPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
+
   @override
   void initState() {
     super.initState();
-    // Add listeners to update button state
+    
     _currentPasswordController.addListener(() => setState(() {}));
     _newPasswordController.addListener(() => setState(() {}));
     _confirmPasswordController.addListener(() => setState(() {}));
@@ -79,14 +84,14 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
                 backgroundColor: Colors.green,
               ),
             );
-            // Clear fields
+           
             _currentPasswordController.clear();
             _newPasswordController.clear();
             _confirmPasswordController.clear();
-            // Navigate back
+          
             Navigator.of(context).pop();
           } else if (changePasswordState.errorMessage != null) {
-            // Error
+            
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(changePasswordState.errorMessage!),
@@ -113,7 +118,21 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
                     controller: _currentPasswordController,
                     labelText: AppStrings.currentPasswordHint,
                     hintText: AppStrings.currentPasswordHint,
-                    isObscureText: true,
+                    isObscureText: !_isCurrentPasswordVisible,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isCurrentPasswordVisible
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: ColorsManager.textGrayLight,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isCurrentPasswordVisible =
+                              !_isCurrentPasswordVisible;
+                        });
+                      },
+                    ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return AppStrings.passwordRequired;
@@ -126,7 +145,20 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
                     controller: _newPasswordController,
                     labelText: AppStrings.newPasswordHint,
                     hintText: AppStrings.newPasswordHint,
-                    isObscureText: true,
+                    isObscureText: !_isNewPasswordVisible,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isNewPasswordVisible
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: ColorsManager.textGrayLight,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isNewPasswordVisible = !_isNewPasswordVisible;
+                        });
+                      },
+                    ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return AppStrings.passwordRequired;
@@ -142,7 +174,21 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
                     controller: _confirmPasswordController,
                     labelText: AppStrings.confirmPasswordHint,
                     hintText: AppStrings.confirmPasswordHint,
-                    isObscureText: true,
+                    isObscureText: !_isConfirmPasswordVisible,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isConfirmPasswordVisible
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: ColorsManager.textGrayLight,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isConfirmPasswordVisible =
+                              !_isConfirmPasswordVisible;
+                        });
+                      },
+                    ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return AppStrings.passwordRequired;
