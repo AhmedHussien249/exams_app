@@ -1,6 +1,5 @@
 class ApiErrorsConstants {
   // Network Errors
-  
 
   static const String connectionTimeoutError =
       "Connection timeout. Please check your internet and try again.";
@@ -10,14 +9,15 @@ class ApiErrorsConstants {
   static const String connectionError =
       "No internet connection. Please check your network.";
   static const String noInternetError =
-      'No internet connection. Please check your network.'; 
+      'No internet connection. Please check your network.';
   static const String networkError =
       'Network error occurred. Please try again.';
 
   // HTTP Status Errors
   static const String badRequestError =
       'Invalid request. Please check your input.';
-  static const String unauthorizedError = 'Session expired. Please login again.';
+  static const String unauthorizedError =
+      'Session expired. Please login again.';
   static const String forbiddenError = 'Access denied.';
   static const String notFoundError = 'Resource not found.';
   static const String internalServerError =
@@ -34,6 +34,4 @@ class ApiErrorsConstants {
   // New errors (These were not duplicates)
   static const String userError = "User data or token is missing.";
   static const String userSessionError = "Failed to save user session:";
-
-  
 }

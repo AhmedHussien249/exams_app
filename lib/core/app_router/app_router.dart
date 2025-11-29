@@ -1,5 +1,7 @@
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/storage/app_preferences.dart';
+import 'package:exams_app/features/edit_profile/presentation/views/screens/edit_profile_screen.dart';
+import 'package:exams_app/features/edit_profile/presentation/views/screens/reset_password_screen.dart';
 import 'package:exams_app/features/exam_tab/domain/entities/exam_entity.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_events.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_model.dart';
@@ -41,6 +43,10 @@ class Routes {
   static const String examDetailsName = 'examDetails';
   static const String resultDetailsPath = '/result-details';
   static const String resultDetailsName = 'resultDetails';
+  static const String editProfilePath = '/edit-profile';
+  static const String editProfileName = 'editprofile';
+  static const String resetPasswordPath = '/reset-password';
+  static const String resetPasswordName = 'resetPassword';
 }
 
 /// ====== Main App Router ======
@@ -105,6 +111,24 @@ class AppRouter {
         builder: (context, state) {
           final examId = state.extra as String;
           return QuestionsScreen(examId: examId);
+        },
+      ),
+
+      /// ====== EDITE PROFILE SCREEN ======
+      GoRoute(
+        path: Routes.editProfilePath,
+        name: Routes.editProfileName,
+        builder: (context, state) {
+          return const EditProfileScreen();
+        },
+      ),
+
+      /// ====== RESET PASSWORD SCREEN ======
+      GoRoute(
+        path: Routes.resetPasswordPath,
+        name: Routes.resetPasswordName,
+        builder: (context, state) {
+          return const ResetPasswordScreen();
         },
       ),
       GoRoute(

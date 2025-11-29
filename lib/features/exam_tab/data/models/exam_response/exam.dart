@@ -27,6 +27,10 @@ class Exam {
   factory Exam.fromJson(Map<String, dynamic> json) => _$ExamFromJson(json);
 
   Map<String, dynamic> toJson() => _$ExamToJson(this);
-   ExamEntity toDomain() =>
-     ExamEntity(title: title??'', duration: duration?? 0, numberOfQuestions:numberOfQuestions??0, id: id??"");
+  ExamEntity toDomain() => ExamEntity(
+    title: title ?? '',
+    duration: duration ?? 0,
+    numberOfQuestions: numberOfQuestions ?? 0,
+    id: id ?? "",
+  );
 }

@@ -16,6 +16,7 @@ class AppStrings {
   static const String apiStatusError = "error:";
   static const String tryagain = "try again";
   static const String search = "search";
+  static const String change = "Change";
   // ============= LOGIN SCREEN =============
 
   static const String emailLabel = "Email";
@@ -40,6 +41,7 @@ class AppStrings {
   static const String enterPasswordLabel = "Enter password";
   static const String confirmPasswordHint = "Confirm password";
   static const String newPasswordHint = "New password";
+  static const String currentPasswordHint = "Current password";
   static const String phoneLabel = "Phone number";
   static const String phoneHint = "Enter your phone number";
   static const String alreadyHaveAccount = "Already have an account? ";
@@ -143,6 +145,7 @@ class AppStrings {
       "Select the correctly punctuated sentence.";
 
   static const String finish = "Finish";
+  static const String update = "Update";
 
   static const String viewScore = "View score";
   static const String examScore = "Exam score";
@@ -165,6 +168,7 @@ class AppStrings {
   static const String answers = "Answers";
   static const String noExamsTakenYet = "No exams taken yet.";
   static const String results = "Results";
+  static const String profile = 'Profile';
 }
 
 class HomeStrings {
