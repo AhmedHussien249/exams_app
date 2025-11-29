@@ -3,10 +3,12 @@ import 'package:exams_app/features/questions/domain/entities/question_entity.dar
 class QuestionsDataEntity {
   final List<QuestionEntity> questions;
   final int durationInMinutes;
+  final String examTitle;
 
   QuestionsDataEntity({
     required this.questions,
     required this.durationInMinutes,
+    required this.examTitle,
   });
 }
 

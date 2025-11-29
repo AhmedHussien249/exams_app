@@ -112,6 +112,10 @@ class SignUpViewModel extends Cubit<SignUpStates> {
       );
 
       _doSignUp(event);
+    } else {
+      emit(
+        state.copyWith(autovalidateMode: AutovalidateMode.onUserInteraction),
+      );
     }
   }
 

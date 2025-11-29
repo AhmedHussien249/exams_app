@@ -7,7 +7,7 @@ class ForgetPasswordPageViewBody extends StatefulWidget {
   const ForgetPasswordPageViewBody({super.key});
 
   @override
-  _ForgetPasswordPageViewBodyState createState() =>
+  State<ForgetPasswordPageViewBody> createState() =>
       _ForgetPasswordPageViewBodyState();
 }
 

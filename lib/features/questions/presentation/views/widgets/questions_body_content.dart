@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_events.dart';
@@ -8,6 +6,8 @@ import 'package:exams_app/features/questions/presentation/view_model/questions_v
 import 'package:exams_app/features/questions/presentation/views/widgets/question_page_view.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/question_progress_indicator.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/questions_navigation_button.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionsBodyContent extends StatelessWidget {
   final QuestionsStates state;
@@ -32,7 +32,7 @@ class QuestionsBodyContent extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text("Error: ${state.examState!.errorMessage}"),
+            Text("${AppStrings.errorLabel}${state.examState!.errorMessage}"),
             verticalSpace(16),
             ElevatedButton(
               onPressed: () => viewModel.doIntent(LoadExamEvent(examId)),
@@ -86,6 +86,6 @@ class QuestionsBodyContent extends StatelessWidget {
       );
     }
 
-    return const Center(child: Text("Initializing..."));
+    return const Center(child: Text(AppStrings.initializing));
   }
 }

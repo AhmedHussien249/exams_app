@@ -19,7 +19,7 @@ class ListViewTapExamBuilder extends StatelessWidget {
           padding: EdgeInsets.only(top: 16.h),
           child: CustomTapExamItem(
             onTap: () {
-              context.goNamed(Routes.examDetailsName,extra: exam);
+              context.pushNamed(Routes.examDetailsName,extra: exam);
             },
             title: exams[index].title,
             duration: exams[index].duration,

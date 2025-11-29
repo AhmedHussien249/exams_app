@@ -32,7 +32,7 @@ class Question {
   @JsonKey(name: "question")
   String? question;
   @JsonKey(name: "answers")
-  List<Answer>?answers;
+  List<Answer>? answers;
   @JsonKey(name: "type")
   String? type;
   @JsonKey(name: "correct")
@@ -77,20 +77,20 @@ class Answer {
 
 enum Correct {
   @JsonValue("A1")
-  A1,
+  a1,
   @JsonValue("A2")
-  A2,
+  a2,
   @JsonValue("A3")
-  A3,
+  a3,
   @JsonValue("A4")
-  A4,
+  a4,
 }
 
 final correctValues = EnumValues({
-  "A1": Correct.A1,
-  "A2": Correct.A2,
-  "A3": Correct.A3,
-  "A4": Correct.A4,
+  "A1": Correct.a1,
+  "A2": Correct.a2,
+  "A3": Correct.a3,
+  "A4": Correct.a4,
 });
 
 @JsonSerializable()
@@ -127,10 +127,10 @@ class Exam {
 
 enum Type {
   @JsonValue("single_choice")
-  SINGLE_CHOICE,
+  singleChoice,
 }
 
-final typeValues = EnumValues({"single_choice": Type.SINGLE_CHOICE});
+final typeValues = EnumValues({"single_choice": Type.singleChoice});
 
 class EnumValues<T> {
   Map<String, T> map;

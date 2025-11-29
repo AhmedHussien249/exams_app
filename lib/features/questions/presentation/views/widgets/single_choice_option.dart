@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SingleChoiceOption extends StatelessWidget {
   final String optionText;
@@ -43,8 +43,6 @@ class SingleChoiceOption extends StatelessWidget {
           children: [
             Radio<String>(
               value: optionKey,
-              groupValue: selectedAnswerKey,
-              onChanged: (value) => onAnswerSelected(index),
               activeColor: ColorsManager.mainBlue,
             ),
             horizontalSpace(8),

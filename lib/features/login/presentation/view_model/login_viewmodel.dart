@@ -105,6 +105,10 @@ class LoginViewModel extends Cubit<LoginStates> {
       );
 
       _doLogin(event);
+    } else {
+      emit(
+        state.copyWith(autovalidateMode: AutovalidateMode.onUserInteraction),
+      );
     }
   }
 

@@ -18,6 +18,7 @@ class AppTextFormField extends StatelessWidget {
   final Function(String?) validator;
   final String? labelText;
   final BorderRadius? borderRadius;
+  final AutovalidateMode? autovalidateMode;
 
   const AppTextFormField({
     super.key,
@@ -35,6 +36,7 @@ class AppTextFormField extends StatelessWidget {
     this.labelText,
     this.prefixIcon,
     this.borderRadius,
+    this.autovalidateMode,
   });
 
   @override
@@ -95,7 +97,7 @@ class AppTextFormField extends StatelessWidget {
       validator: (value) {
         return validator(value);
       },
-      autovalidateMode: AutovalidateMode.onUserInteraction,
+      autovalidateMode: autovalidateMode,
     );
   }
 }

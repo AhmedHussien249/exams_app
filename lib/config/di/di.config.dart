@@ -75,6 +75,17 @@ import '../../features/questions/domain/use_case/get_questions_use_case.dart'
     as _i1061;
 import '../../features/questions/presentation/view_model/questions_view_model.dart'
     as _i912;
+import '../../features/results/data/data_source/results_local_data_source_contract.dart'
+    as _i1037;
+import '../../features/results/data/repo/results_repo_impl.dart' as _i47;
+import '../../features/results/domain/repos/results_repo_contract.dart'
+    as _i779;
+import '../../features/results/domain/usecases/get_results_use_case.dart'
+    as _i780;
+import '../../features/results/local_data/data_source/results_local_data_source_impl.dart'
+    as _i923;
+import '../../features/results/presentation/view_model/results_view_model.dart'
+    as _i245;
 import '../../features/sign_up/api/api_client/sign_up_api_client.dart' as _i523;
 import '../../features/sign_up/api/data_source/sign_up_remote_datasource_impl.dart'
     as _i45;
@@ -105,6 +116,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i59.AppPreferences>(
       () => _i59.AppPreferences(gh<_i460.SharedPreferences>()),
     );
+    gh.factory<_i1037.ResultsLocalDataSourceContract>(
+      () => _i923.ResultsLocalDataSourceImpl(gh<_i59.AppPreferences>()),
+    );
+    gh.factory<_i779.ResultsRepoContract>(
+      () => _i47.ResultsRepoImpl(gh<_i1037.ResultsLocalDataSourceContract>()),
+    );
     gh.factory<_i41.AuthInterceptor>(
       () => _i41.AuthInterceptor(gh<_i59.AppPreferences>()),
     );
@@ -124,16 +141,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i447.ForgetPasswordRemoteDataSourceContract>(
       () => _i742.ForgetPasswordRemoteDatasourceImple(gh<_i421.ApiClient>()),
     );
+    gh.factory<_i780.GetResultsUseCase>(
+      () => _i780.GetResultsUseCase(gh<_i779.ResultsRepoContract>()),
+    );
     gh.factory<_i970.QuestionsRemoteDataSourceContract>(
       () => _i709.QuestionsRemoteDataSourceImpl(gh<_i849.QuestionsApiClient>()),
-    );
-    gh.factory<_i480.HomeRemoteDatasourceContract>(
-      () => _i746.HomeRemoteDatasourceImpe(gh<_i970.ApiClient>()),
     );
     gh.factory<_i880.ForgetPasswordRepoContract>(
       () => _i880.ForgetPasswordRepoImple(
         gh<_i447.ForgetPasswordRemoteDataSourceContract>(),
       ),
+    );
+    gh.factory<_i480.HomeRemoteDatasourceContract>(
+      () => _i746.HomeRemoteDatasourceImpe(gh<_i970.ApiClient>()),
     );
     gh.factory<_i396.HomeRepoContract>(
       () => _i14.HomeRepoImple(gh<_i480.HomeRemoteDatasourceContract>()),
@@ -160,8 +180,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
     );
-    gh.factory<_i912.QuestionsViewModel>(
-      () => _i912.QuestionsViewModel(gh<_i1061.GetQuestionsUseCase>()),
+    gh.factory<_i245.ResultsViewModel>(
+      () => _i245.ResultsViewModel(gh<_i780.GetResultsUseCase>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
@@ -178,6 +198,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i208.SignUpRepoContract>(
       () => _i27.SignUpRepoImpl(
         gh<_i588.SignUpRemoteDatasourceContract>(),
+        gh<_i59.AppPreferences>(),
+      ),
+    );
+    gh.factory<_i912.QuestionsViewModel>(
+      () => _i912.QuestionsViewModel(
+        gh<_i1061.GetQuestionsUseCase>(),
         gh<_i59.AppPreferences>(),
       ),
     );

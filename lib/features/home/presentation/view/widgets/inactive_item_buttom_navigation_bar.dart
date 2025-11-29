@@ -4,7 +4,7 @@ import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 
 class InActiveItem extends StatelessWidget {
-  InActiveItem({super.key, required this.icon, required this.name});
+  const InActiveItem({super.key, required this.icon, required this.name});
   final String name;
   final IconData icon;
   @override

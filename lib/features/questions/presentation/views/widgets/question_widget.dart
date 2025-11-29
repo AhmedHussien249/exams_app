@@ -25,22 +25,33 @@ class QuestionWidget extends StatelessWidget {
         children: [
           Text(question.questionText, style: TextStyles.font18Black),
           verticalSpace(24),
-          ListView.builder(
-            itemCount: question.options.length,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) {
-              final optionText = question.options[index];
-              final optionKey = question.answerKeys[index];
-
-              return SingleChoiceOption(
-                optionText: optionText,
-                optionKey: optionKey,
-                index: index,
-                selectedAnswerKey: selectedAnswerKey,
-                onAnswerSelected: onAnswerSelected,
-              );
+          RadioGroup<String>(
+            groupValue: selectedAnswerKey,
+            onChanged: (value) {
+              if (value != null) {
+                final index = question.answerKeys.indexOf(value);
+                if (index != -1) {
+                  onAnswerSelected(index);
+                }
+              }
             },
+            child: ListView.builder(
+              itemCount: question.options.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                final optionText = question.options[index];
+                final optionKey = question.answerKeys[index];
+
+                return SingleChoiceOption(
+                  optionText: optionText,
+                  optionKey: optionKey,
+                  index: index,
+                  selectedAnswerKey: selectedAnswerKey,
+                  onAnswerSelected: onAnswerSelected,
+                );
+              },
+            ),
           ),
         ],
       ),

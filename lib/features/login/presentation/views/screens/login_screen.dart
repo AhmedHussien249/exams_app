@@ -45,7 +45,7 @@ class _LoginScreenBody extends StatelessWidget {
         barrierDismissible: false,
         builder: (context) => Center(
           child: Semantics(
-            label: 'Loading',
+            label: AppStrings.loading,
             child: CircularProgressIndicator(),
           ),
         ),
@@ -83,6 +83,7 @@ class _LoginScreenBody extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: Form(
                 key: viewModel.formKey,
+                autovalidateMode: state.autovalidateMode,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -115,7 +116,6 @@ class _LoginScreenBody extends StatelessWidget {
 
                       onPressed: () {
                         viewModel.doIntent(ValidateAndSubmit());
-
                       },
                     ),
                     verticalSpace(16),

@@ -1,3 +1,4 @@
+import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,6 +16,7 @@ class AppPreferences {
   static const String _keyProfileImage = 'profileImage';
   static const String _keySavedJobs = 'savedJobs';
   static const String _keySearchHistory = 'searchHistory';
+  static const String _keyCachedResults = 'cachedExamResults';
 
   final SharedPreferences _prefs;
 
@@ -153,5 +155,26 @@ class AppPreferences {
 
   Future<void> clearProfileImage() async {
     await _prefs.remove(_keyProfileImage);
+  }
+
+  // 🔹 Save Exam Result (Add to existing list)
+  Future<void> saveExamResult(CachedExamResult result) async {
+    List<String> currentList = _prefs.getStringList(_keyCachedResults) ?? [];
+    currentList.insert(0, result.toJson());
+    await _prefs.setStringList(_keyCachedResults, currentList);
+  }
+
+  // 🔹 Get All Cached Results
+  List<CachedExamResult> getCachedResults() {
+    String? currentUserId = getUserId();
+
+    if (currentUserId == null) return [];
+
+    List<String> currentList = _prefs.getStringList(_keyCachedResults) ?? [];
+
+    return currentList
+        .map((e) => CachedExamResult.fromJson(e))
+        .where((element) => element.userId == currentUserId)
+        .toList();
   }
 }

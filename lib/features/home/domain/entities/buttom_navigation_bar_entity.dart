@@ -1,5 +1,4 @@
 import 'package:exams_app/core/theming/app_strings.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class BottomNavigationBarEntity {
@@ -13,7 +12,7 @@ class BottomNavigationBarEntity {
   });
 }
 
-List<BottomNavigationBarEntity> get BottomNavigationBarItems => [
+List<BottomNavigationBarEntity> get bottomNavigationBarItems => [
   BottomNavigationBarEntity(
     inActiveIcon: Icons.home,
     activeIcon: Icons.home,
@@ -22,7 +21,7 @@ List<BottomNavigationBarEntity> get BottomNavigationBarItems => [
   BottomNavigationBarEntity(
     inActiveIcon: Icons.assignment_outlined,
     activeIcon: Icons.assignment_outlined,
-    name:  HomeStrings.result,
+    name: HomeStrings.result,
   ),
   BottomNavigationBarEntity(
     inActiveIcon: Icons.person_outline,
