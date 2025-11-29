@@ -21,6 +21,7 @@ class QuestionsScreenBody extends StatelessWidget {
         'scorePercentage': result.scorePercentage,
         'correctAnswers': result.correctAnswers,
         'incorrectAnswers': result.incorrectAnswers,
+        'resultEntity': result.resultEntity,
       },
     );
   }

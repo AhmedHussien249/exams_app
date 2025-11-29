@@ -2,7 +2,7 @@ import 'package:exams_app/config/base_response/base_response.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/features/results/data/data_source/results_local_data_source_contract.dart';
 import 'package:exams_app/features/results/data/mappers/exam_result_mapper.dart';
-import 'package:exams_app/features/results/data/models/cached_exam_result.dart'; // تأكد من استيراد الموديل
+import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
 import 'package:exams_app/features/results/domain/entity/exam_result_entity.dart';
 import 'package:exams_app/features/results/domain/repos/results_repo_contract.dart';
 import 'package:injectable/injectable.dart';

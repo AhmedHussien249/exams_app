@@ -16,9 +16,15 @@ class RowItems extends StatelessWidget {
           child: Image.network(imagePath, width: 50, height: 50),
         ),
         horizontalSpace(context, 8),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 30),
-          child: Text(title, style: TextStyles.font16Black(context)),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 30),
+            child: Text(
+              title,
+              style: TextStyles.font16Black(context),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ),
       ],
     );

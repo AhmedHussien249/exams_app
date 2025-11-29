@@ -146,6 +146,7 @@ class AppRouter {
             scorePercentage: results['scorePercentage'] as int,
             correctAnswers: results['correctAnswers'] as int,
             incorrectAnswers: results['incorrectAnswers'] as int,
+            resultEntity: results['resultEntity'] as ExamResultEntity?,
           );
         },
       ),
@@ -155,7 +156,12 @@ class AppRouter {
         path: Routes.resultDetailsPath,
         name: Routes.resultDetailsName,
         builder: (context, state) {
-          final result = state.extra as ExamResultEntity;
+          final result = state.extra;
+          if (result is! ExamResultEntity) {
+            return const Scaffold(
+              body: Center(child: Text("Invalid result data")),
+            );
+          }
           return ResultDetailsScreen(result: result);
         },
       ),

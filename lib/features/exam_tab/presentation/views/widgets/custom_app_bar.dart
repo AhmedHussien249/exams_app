@@ -1,4 +1,3 @@
-import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
@@ -25,11 +24,7 @@ class CustomAppBarr extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: InkWell(
-              onTap:
-                  onBackPressed ??
-                  () => GoRouter.of(
-                    context,
-                  ).pushReplacementNamed(Routes.homeName),
+              onTap: onBackPressed ?? () => context.pop(),
               borderRadius: BorderRadius.circular(8),
               child: const Padding(
                 padding: EdgeInsets.all(4),

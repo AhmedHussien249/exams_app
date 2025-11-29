@@ -68,19 +68,6 @@ class ResultCardItem extends StatelessWidget {
                     ],
                   ),
                   verticalSpace(context, 4),
-                  Text(
-                    '${result.totalQuestions} ${AppStrings.question}',
-                    style: TextStyles.font14GrayLight(context),
-                  ),
-                  verticalSpace(context, 8),
-                  Text(
-                    '${result.correctAnswersCount} ${AppStrings.correctedAnswers}',
-                    style: TextStyles.font14GrayLight(context).copyWith(
-                      color: ColorsManager.mainBlue,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
-                    ),
-                  ),
                 ],
               ),
             ),

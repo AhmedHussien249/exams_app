@@ -1,7 +1,5 @@
-import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
-import 'package:exams_app/core/storage/app_preferences.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/font_weight_helper.dart';
@@ -9,7 +7,7 @@ import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/core/widgets/app_text_button.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/score_circle_widget.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/score_details_widget.dart';
-import 'package:exams_app/features/results/data/mappers/exam_result_mapper.dart';
+import 'package:exams_app/features/results/domain/entity/exam_result_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,12 +15,14 @@ class ExamScoreScreen extends StatelessWidget {
   final int scorePercentage;
   final int correctAnswers;
   final int incorrectAnswers;
+  final ExamResultEntity? resultEntity;
 
   const ExamScoreScreen({
     super.key,
     required this.scorePercentage,
     required this.correctAnswers,
     required this.incorrectAnswers,
+    this.resultEntity,
   });
 
   @override
@@ -79,17 +79,10 @@ class ExamScoreScreen extends StatelessWidget {
                   buttonText: AppStrings.showResults,
                   textStyle: TextStyles.font16White(context),
                   onPressed: () {
-                    final appPreferences = getIt<AppPreferences>();
-                    final history = appPreferences.getCachedResults();
-
-                    if (history.isNotEmpty) {
-                      final latestResultModel = history.first;
-
-                      final latestResultEntity = latestResultModel.toEntity();
-
+                    if (resultEntity != null) {
                       context.pushNamed(
                         Routes.resultDetailsName,
-                        extra: latestResultEntity,
+                        extra: resultEntity,
                       );
                     }
                   },

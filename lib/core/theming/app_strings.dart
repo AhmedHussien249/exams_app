@@ -146,22 +146,17 @@ class AppStrings {
 
   static const String finish = "Finish";
   static const String update = "Update";
-
+  static const String noDataFound = "No data found";
+  static const String examDurationNotFound = "Exam duration not found.";
+  static const String noQuestionText = "No question text";
   static const String viewScore = "View score";
   static const String examScore = "Exam score";
   static const String yourScore = "Your Score";
   static const String correct = "correct";
   static const String incorrect = "incorrect";
-  static const String correctedAnswers = "corrected answers.";
+  static const String correctAnswers = "Correct Answers";
   static const String showResults = "Show results";
   static const String startAgain = "Start again";
-
-  // ============= GENERAL =============
-
-  // ============= QUESTIONS REPO =============
-  static const String noDataFound = "No data found";
-  static const String examDurationNotFound = "Exam duration not found.";
-  static const String noQuestionText = "No question text";
 
   // ============= results =============
   static const String failedToLoadResults = "Failed to load results:";
