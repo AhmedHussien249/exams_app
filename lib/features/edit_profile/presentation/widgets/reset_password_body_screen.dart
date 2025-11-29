@@ -26,7 +26,6 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
       TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  
   bool _isCurrentPasswordVisible = false;
   bool _isNewPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
@@ -34,7 +33,7 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
   @override
   void initState() {
     super.initState();
-    
+
     _currentPasswordController.addListener(() => setState(() {}));
     _newPasswordController.addListener(() => setState(() {}));
     _confirmPasswordController.addListener(() => setState(() {}));
@@ -84,14 +83,13 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
                 backgroundColor: Colors.green,
               ),
             );
-           
+
             _currentPasswordController.clear();
             _newPasswordController.clear();
             _confirmPasswordController.clear();
-          
+
             Navigator.of(context).pop();
           } else if (changePasswordState.errorMessage != null) {
-            
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(changePasswordState.errorMessage!),
@@ -105,110 +103,116 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
         final isLoading = state.changePassword?.isLoading ?? false;
 
         return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  verticalSpace(20),
-                  CustomAppBar(name: AppStrings.resetPasswordTitle),
-                  verticalSpace(32),
-                  AppTextFormField(
-                    controller: _currentPasswordController,
-                    labelText: AppStrings.currentPasswordHint,
-                    hintText: AppStrings.currentPasswordHint,
-                    isObscureText: !_isCurrentPasswordVisible,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _isCurrentPasswordVisible
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                        color: ColorsManager.textGrayLight,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _isCurrentPasswordVisible =
-                              !_isCurrentPasswordVisible;
-                        });
-                      },
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return AppStrings.passwordRequired;
-                      }
-                      return null;
-                    },
-                  ),
-                  verticalSpace(24),
-                  AppTextFormField(
-                    controller: _newPasswordController,
-                    labelText: AppStrings.newPasswordHint,
-                    hintText: AppStrings.newPasswordHint,
-                    isObscureText: !_isNewPasswordVisible,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _isNewPasswordVisible
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                        color: ColorsManager.textGrayLight,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _isNewPasswordVisible = !_isNewPasswordVisible;
-                        });
-                      },
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return AppStrings.passwordRequired;
-                      }
-                      if (value.length < 6) {
-                        return AppStrings.passwordTooShort;
-                      }
-                      return null;
-                    },
-                  ),
-                  verticalSpace(24),
-                  AppTextFormField(
-                    controller: _confirmPasswordController,
-                    labelText: AppStrings.confirmPasswordHint,
-                    hintText: AppStrings.confirmPasswordHint,
-                    isObscureText: !_isConfirmPasswordVisible,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _isConfirmPasswordVisible
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                        color: ColorsManager.textGrayLight,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _isConfirmPasswordVisible =
-                              !_isConfirmPasswordVisible;
-                        });
-                      },
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return AppStrings.passwordRequired;
-                      }
-                      if (value != _newPasswordController.text) {
-                        return AppStrings.passwordMismatch;
-                      }
-                      return null;
-                    },
-                  ),
-                  verticalSpace(54),
-                  isLoading
-                      ? const CircularProgressIndicator(
-                          color: ColorsManager.mainBlue,
-                        )
-                      : UpdateButton(
-                          onPressed: _handlePasswordChange,
-                          isEnabled: _isFormValid,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      verticalSpace(context, 20),
+                      CustomAppBar(name: AppStrings.resetPasswordTitle),
+                      verticalSpace(context, 32),
+                      AppTextFormField(
+                        controller: _currentPasswordController,
+                        labelText: AppStrings.currentPasswordHint,
+                        hintText: AppStrings.currentPasswordHint,
+                        isObscureText: !_isCurrentPasswordVisible,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _isCurrentPasswordVisible
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            color: ColorsManager.textGrayLight,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _isCurrentPasswordVisible =
+                                  !_isCurrentPasswordVisible;
+                            });
+                          },
                         ),
-                ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return AppStrings.passwordRequired;
+                          }
+                          return null;
+                        },
+                      ),
+                      verticalSpace(context, 24),
+                      AppTextFormField(
+                        controller: _newPasswordController,
+                        labelText: AppStrings.newPasswordHint,
+                        hintText: AppStrings.newPasswordHint,
+                        isObscureText: !_isNewPasswordVisible,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _isNewPasswordVisible
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            color: ColorsManager.textGrayLight,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _isNewPasswordVisible = !_isNewPasswordVisible;
+                            });
+                          },
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return AppStrings.passwordRequired;
+                          }
+                          if (value.length < 6) {
+                            return AppStrings.passwordTooShort;
+                          }
+                          return null;
+                        },
+                      ),
+                      verticalSpace(context, 24),
+                      AppTextFormField(
+                        controller: _confirmPasswordController,
+                        labelText: AppStrings.confirmPasswordHint,
+                        hintText: AppStrings.confirmPasswordHint,
+                        isObscureText: !_isConfirmPasswordVisible,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _isConfirmPasswordVisible
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            color: ColorsManager.textGrayLight,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _isConfirmPasswordVisible =
+                                  !_isConfirmPasswordVisible;
+                            });
+                          },
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return AppStrings.passwordRequired;
+                          }
+                          if (value != _newPasswordController.text) {
+                            return AppStrings.passwordMismatch;
+                          }
+                          return null;
+                        },
+                      ),
+                      verticalSpace(context, 54),
+                      isLoading
+                          ? const CircularProgressIndicator(
+                              color: ColorsManager.mainBlue,
+                            )
+                          : UpdateButton(
+                              onPressed: _handlePasswordChange,
+                              isEnabled: _isFormValid,
+                            ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),

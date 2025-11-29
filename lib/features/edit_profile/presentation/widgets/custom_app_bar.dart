@@ -8,11 +8,16 @@ class CustomAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: const Icon(Icons.arrow_back),
+        InkWell(
+          onTap: () {
+            Navigator.of(context).pop();
+          },
+          child: const Padding(
+            padding: EdgeInsets.only(right: 8),
+            child: Icon(Icons.arrow_back),
+          ),
         ),
-        Text(name, style: TextStyles.font20Black),
+        Text(name, style: TextStyles.font20Black(context)),
       ],
     );
   }

@@ -19,12 +19,16 @@ import '../../core/storage/app_preferences.dart' as _i59;
 import '../../features/edit_profile/api/api_client/api_client.dart' as _i531;
 import '../../features/edit_profile/api/data_source/change_password_remote_data_source_imple.dart'
     as _i102;
+import '../../features/edit_profile/api/data_source/profile_image_local_data_source_impl.dart'
+    as _i856;
 import '../../features/edit_profile/api/data_source/update_profile_remote_data_source_imple.dart'
     as _i169;
 import '../../features/edit_profile/api/data_source/user_info_remote_data_source_imple.dart'
     as _i497;
 import '../../features/edit_profile/data/data_source/change_password_remote_data_source_contract.dart'
     as _i749;
+import '../../features/edit_profile/data/data_source/profile_image_local_data_source_contract.dart'
+    as _i91;
 import '../../features/edit_profile/data/data_source/update_profile_remote_data_source_contract.dart'
     as _i523;
 import '../../features/edit_profile/data/data_source/user_info_remote_data_source_contract.dart'
@@ -33,24 +37,34 @@ import '../../features/edit_profile/data/repo/change_password_repo_imple.dart'
     as _i1006;
 import '../../features/edit_profile/data/repo/get_user_info_repo_imple.dart'
     as _i495;
+import '../../features/edit_profile/data/repo/profile_image_repo_impl.dart'
+    as _i333;
 import '../../features/edit_profile/data/repo/update_profile_repo_imple.dart'
     as _i935;
 import '../../features/edit_profile/domain/repo/change_password_repo_contract.dart'
     as _i338;
-import '../../features/edit_profile/domain/repo/get_user_info_repo.dart'
-    as _i938;
+import '../../features/edit_profile/domain/repo/get_user_info_repo_contract.dart'
+    as _i45;
+import '../../features/edit_profile/domain/repo/profile_image_repo_contract.dart'
+    as _i1044;
 import '../../features/edit_profile/domain/repo/update_profile_repo_contract.dart'
     as _i254;
 import '../../features/edit_profile/domain/use_cases/change_password_use_case.dart'
     as _i722;
+import '../../features/edit_profile/domain/use_cases/get_saved_profile_image_use_case.dart'
+    as _i1022;
 import '../../features/edit_profile/domain/use_cases/get_user_info_use_case.dart'
     as _i684;
+import '../../features/edit_profile/domain/use_cases/pick_profile_image_use_case.dart'
+    as _i106;
 import '../../features/edit_profile/domain/use_cases/update_profile_use_case.dart'
     as _i134;
 import '../../features/edit_profile/presentation/view_model/change_password/change_password_view_model.dart'
     as _i1057;
 import '../../features/edit_profile/presentation/view_model/get_user_info/get_user_info_view_model.dart'
     as _i49;
+import '../../features/edit_profile/presentation/view_model/profie_image/profile_image_view_model.dart'
+    as _i241;
 import '../../features/edit_profile/presentation/view_model/update_profile/update_profile_view_model.dart'
     as _i1062;
 import '../../features/exam_tab/api/api_client/api_client.dart' as _i776;
@@ -156,11 +170,35 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1037.ResultsLocalDataSourceContract>(
       () => _i923.ResultsLocalDataSourceImpl(gh<_i59.AppPreferences>()),
     );
+    gh.factory<_i91.ProfileImageLocalDataSourceContract>(
+      () => _i856.ProfileImageLocalDataSourceImpl(gh<_i59.AppPreferences>()),
+    );
     gh.factory<_i779.ResultsRepoContract>(
       () => _i47.ResultsRepoImpl(gh<_i1037.ResultsLocalDataSourceContract>()),
     );
     gh.factory<_i41.AuthInterceptor>(
       () => _i41.AuthInterceptor(gh<_i59.AppPreferences>()),
+    );
+    gh.factory<_i1044.ProfileImageRepoContract>(
+      () => _i333.ProfileImageRepoImpl(
+        gh<_i91.ProfileImageLocalDataSourceContract>(),
+        gh<_i59.AppPreferences>(),
+      ),
+    );
+    gh.factory<_i1022.GetSavedProfileImageUseCase>(
+      () => _i1022.GetSavedProfileImageUseCase(
+        gh<_i1044.ProfileImageRepoContract>(),
+      ),
+    );
+    gh.factory<_i106.PickProfileImageUseCase>(
+      () =>
+          _i106.PickProfileImageUseCase(gh<_i1044.ProfileImageRepoContract>()),
+    );
+    gh.factory<_i241.ProfileImageViewModel>(
+      () => _i241.ProfileImageViewModel(
+        gh<_i106.PickProfileImageUseCase>(),
+        gh<_i1022.GetSavedProfileImageUseCase>(),
+      ),
     );
     gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i41.AuthInterceptor>()));
     gh.lazySingleton<_i531.ApiClient>(() => _i531.ApiClient(gh<_i361.Dio>()));
@@ -215,6 +253,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i416.ForgetPasswordViewModel>(
       () => _i416.ForgetPasswordViewModel(gh<_i334.ForgetPasswordUseCase>()),
     );
+    gh.factory<_i45.GetUserInfoRepoContract>(
+      () => _i495.GetUserInfoRepoImple(gh<_i106.UserInfoRemoteDataSource>()),
+    );
     gh.factory<_i1061.GetQuestionsUseCase>(
       () => _i1061.GetQuestionsUseCase(gh<_i46.QuestionsRepoContract>()),
     );
@@ -229,6 +270,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i245.ResultsViewModel>(
       () => _i245.ResultsViewModel(gh<_i780.GetResultsUseCase>()),
+    );
+    gh.factory<_i684.GetUserInfoUseCase>(
+      () => _i684.GetUserInfoUseCase(gh<_i45.GetUserInfoRepoContract>()),
     );
     gh.factory<_i909.LoginRepoContract>(
       () => _i201.LoginRepoImpl(
@@ -248,22 +292,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i59.AppPreferences>(),
       ),
     );
-<<<<<<< HEAD
-    gh.factory<_i912.QuestionsViewModel>(
-      () => _i912.QuestionsViewModel(
-        gh<_i1061.GetQuestionsUseCase>(),
-        gh<_i59.AppPreferences>(),
-=======
     gh.factory<_i254.UpdateProfileRepoContract>(
       () => _i935.UpdateProfileRepoImple(
+        gh<_i523.UpdateProfileRemoteDataSourceContract>(),
       ),
     );
     gh.factory<_i338.ChangePasswordRepoContract>(
       () => _i1006.ChangePasswordRepoImple(
+        gh<_i749.ChangePasswordRemoteDataSourceContract>(),
       ),
     );
-    gh.factory<_i684.GetUserInfoUseCase>(
-      () => _i684.GetUserInfoUseCase(gh<_i938.GetUserInfoRepoContract>()),
+    gh.factory<_i912.QuestionsViewModel>(
+      () => _i912.QuestionsViewModel(
+        gh<_i1061.GetQuestionsUseCase>(),
+        gh<_i59.AppPreferences>(),
+      ),
+    );
+    gh.factory<_i77.HomeViewModel>(
+      () => _i77.HomeViewModel(gh<_i353.HomeUseCase>()),
+    );
+    gh.factory<_i109.GetAllExamsRepoContract>(
+      () => _i178.GetAllExamsRepoImple(
+        gh<_i155.GetAllExamsRemoteDataSourceContract>(),
+      ),
     );
     gh.factory<_i743.SignUpUseCase>(
       () => _i743.SignUpUseCase(gh<_i208.SignUpRepoContract>()),

@@ -132,7 +132,6 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
         final updateProfileState = updateState.updateProfile;
         if (updateProfileState != null) {
           if (updateProfileState.data != null) {
-            
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
@@ -145,7 +144,6 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
             _updateOriginalValues();
             context.read<GetUserInfoViewModel>().doIntent(GetUserInfoEvent());
           } else if (updateProfileState.errorMessage != null) {
-            
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(updateProfileState.errorMessage!),
@@ -160,12 +158,10 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
 
         return BlocBuilder<GetUserInfoViewModel, GetUserInfoStates>(
           builder: (context, state) {
-          
             if (state.getUserInfo?.isLoading == true) {
               return const Center(child: CircularProgressIndicator());
             }
 
-           
             if (state.getUserInfo?.errorMessage != null) {
               return Center(
                 child: Column(
@@ -176,7 +172,7 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
                       size: 48,
                       color: Colors.red,
                     ),
-                    verticalSpace(16),
+                    verticalSpace(context, 16),
                     Text(
                       state.getUserInfo?.errorMessage ?? 'An error occurred',
                       textAlign: TextAlign.center,
@@ -187,7 +183,6 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
               );
             }
 
-           
             final userInfo = state.getUserInfo?.data;
 
             if (userInfo != null && !_dataLoaded) {
@@ -199,42 +194,48 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
             }
 
             return SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Form(
-                  key: _formKey,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        verticalSpace(16),
-                        CustomAppBar(name: AppStrings.profile),
-                        verticalSpace(35),
-                        ProfileLogo(),
-                        verticalSpace(24),
-                        UserNameField(controller: _usernameController),
-                        verticalSpace(16),
-                        NameFieldsRow(
-                          firstNameController: _firstNameController,
-                          lastNameController: _lastNameController,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Form(
+                      key: _formKey,
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            verticalSpace(context, 16),
+                            CustomAppBar(name: AppStrings.profile),
+                            verticalSpace(context, 35),
+                            ProfileLogo(userId: userInfo!.id),
+                            verticalSpace(context, 24),
+                            UserNameField(controller: _usernameController),
+                            verticalSpace(context, 16),
+                            NameFieldsRow(
+                              firstNameController: _firstNameController,
+                              lastNameController: _lastNameController,
+                            ),
+                            verticalSpace(context, 16),
+                            EmailField(controller: _emailController),
+                            verticalSpace(context, 16),
+                            PhoneField(controller: _phoneController),
+                            verticalSpace(context, 16),
+                            PasswordField(controller: _passwordController),
+                            verticalSpace(context, 40),
+                            isUpdating
+                                ? const CircularProgressIndicator(
+                                    color: ColorsManager.mainBlue,
+                                  )
+                                : UpdateButton(
+                                    onPressed: _isFormValid
+                                        ? _handleUpdateProfile
+                                        : () {},
+                                    isEnabled: _isFormValid,
+                                  ),
+                          ],
                         ),
-                        verticalSpace(16),
-                        EmailField(controller: _emailController),
-                        verticalSpace(16),
-                        PhoneField(controller: _phoneController),
-                        verticalSpace(16),
-                        PasswordField(controller: _passwordController),
-                        verticalSpace(40),
-                        isUpdating
-                            ? const CircularProgressIndicator(
-                                color: ColorsManager.mainBlue,
-                              )
-                            : UpdateButton(
-                                onPressed: _isFormValid
-                                    ? _handleUpdateProfile
-                                    : () {},
-                                isEnabled: _isFormValid,
-                              ),
-                      ],
+                      ),
                     ),
                   ),
                 ),

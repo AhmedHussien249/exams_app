@@ -5,7 +5,6 @@ import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/core/widgets/app_text_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class UpdateButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -21,14 +20,10 @@ class UpdateButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppTextButton(
       buttonText: AppStrings.update,
-      textStyle: TextStyles.font16White.copyWith(
-        color: isEnabled
-            ? ColorsManager.textWhite
-            : ColorsManager.textWhite,
-      ),
+      textStyle: TextStyles.font16White(context),
       onPressed: isEnabled ? onPressed : () {},
-      borderRadius: 24.r,
-      buttonHeight: 48.h,
+      borderRadius: 24,
+      buttonHeight: 48,
       backgroundColor: isEnabled
           ? ColorsManager.mainBlue
           : ColorsManager.textGrayLight,

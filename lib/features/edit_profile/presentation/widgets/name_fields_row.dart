@@ -30,7 +30,7 @@ class NameFieldsRow extends StatelessWidget {
             ),
           ),
         ),
-        horizontalSpace(12),
+        horizontalSpace(context, 12),
         Expanded(
           child: AppTextFormField(
             controller: lastNameController,

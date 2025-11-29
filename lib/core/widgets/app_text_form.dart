@@ -8,13 +8,13 @@ class AppTextFormField extends StatelessWidget {
   final InputBorder? enabledBorder;
   final TextStyle? inputTextStyle;
   final TextStyle? hintStyle;
-  final String? hintText;
+  final String hintText;
   final bool? isObscureText;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final Color? backgroundColor;
   final TextEditingController? controller;
-  final Function(String?)? validator;
+  final Function(String?) validator;
   final String? labelText;
   final BorderRadius? borderRadius;
   final AutovalidateMode? autovalidateMode;
@@ -26,12 +26,12 @@ class AppTextFormField extends StatelessWidget {
     this.enabledBorder,
     this.inputTextStyle,
     this.hintStyle,
-    this.hintText,
+    required this.hintText,
     this.isObscureText,
     this.suffixIcon,
     this.backgroundColor,
     this.controller,
-    this.validator,
+    required this.validator,
     this.labelText,
     this.prefixIcon,
     this.borderRadius,

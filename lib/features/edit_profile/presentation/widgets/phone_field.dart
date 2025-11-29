@@ -1,6 +1,7 @@
 // lib/features/sign_up/presentation/views/widgets/phone_field.dart
 
 import 'package:exams_app/core/app_router/app_router.dart';
+import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
@@ -17,7 +18,7 @@ class PhoneField extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppTextFormField(
       controller: controller,
-      labelText: AppStrings.phoneLabel,
+      labelText: AppStrings.phoneLabel, hintText: '', validator: (String? p1) {  },
     );
   }
 }
@@ -29,6 +30,9 @@ class PasswordField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppTextFormField(
+      hintText: AppStrings.phoneHint,
+      validator: (value) =>
+          FormValidators.validateRequired(value, AppStrings.phoneRequired),
       controller: controller,
       labelText: AppStrings.passwordLabel,
       isObscureText: true,
@@ -40,9 +44,9 @@ class PasswordField extends StatelessWidget {
           },
           child: Text(
             AppStrings.change,
-            style: TextStyles.font14GrayLight.copyWith(
-              color: ColorsManager.mainBlue,
-            ),
+            style: TextStyles.font14GrayLight(
+              context,
+            ).copyWith(color: ColorsManager.mainBlue),
           ),
         ),
       ),
