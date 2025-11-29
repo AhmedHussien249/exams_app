@@ -4,33 +4,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 @lazySingleton
 class AppPreferences {
-  static const String _keyHasSeenOnboarding = 'hasSeenOnboarding';
   static const String _keyToken = 'token';
   static const String _keyIsLoggedIn = 'isLoggedIn';
   static const String _keyUserName = 'userName';
   static const String _keyUserEmail = 'userEmail';
-  static const String _keyIsDarkMode = 'isDarkMode';
   static const String _keyLanguage = 'language';
   static const String _keyRememberMe = 'rememberMe';
   static const String _keyUserId = 'userId';
   static const String _keyProfileImage = 'profileImage';
-  static const String _keySavedJobs = 'savedJobs';
   static const String _keySearchHistory = 'searchHistory';
   static const String _keyCachedResults = 'cachedExamResults';
 
   final SharedPreferences _prefs;
 
   AppPreferences(this._prefs);
-
-  // 🔹 Save onboarding status
-  Future<void> setOnboardingSeen() async {
-    await _prefs.setBool(_keyHasSeenOnboarding, true);
-  }
-
-  // 🔹 Check if onboarding was seen
-  bool hasSeenOnboarding() {
-    return _prefs.getBool(_keyHasSeenOnboarding) ?? false;
-  }
 
   // 🔹 Save auth token after login
   Future<void> setToken(String token) async {
@@ -79,15 +66,6 @@ class AppPreferences {
     return _prefs.getString(_keyUserEmail);
   }
 
-  // 🔹 Save dark mode preference
-  Future<void> setDarkMode(bool isDark) async {
-    await _prefs.setBool(_keyIsDarkMode, isDark);
-  }
-
-  bool isDarkMode() {
-    return _prefs.getBool(_keyIsDarkMode) ?? false;
-  }
-
   // 🔹 Save selected language
   Future<void> setLanguage(String langCode) async {
     await _prefs.setString(_keyLanguage, langCode);
@@ -131,30 +109,17 @@ class AppPreferences {
     await _prefs.remove(_keySearchHistory);
   }
 
-  // 🔹 Saved Jobs
-  List<String> getSavedJobsRaw() {
-    return _prefs.getStringList(_keySavedJobs) ?? [];
-  }
-
-  Future<void> setSavedJobsRaw(List<String> jobs) async {
-    await _prefs.setStringList(_keySavedJobs, jobs);
-  }
-
-  Future<void> clearSavedJobs() async {
-    await _prefs.remove(_keySavedJobs);
-  }
-
   // 🔹 Profile Image
-  Future<void> setProfileImage(String path) async {
-    await _prefs.setString(_keyProfileImage, path);
+  Future<void> setProfileImage(String path, String userId) async {
+    await _prefs.setString('${_keyProfileImage}_$userId', path);
   }
 
-  String? getProfileImage() {
-    return _prefs.getString(_keyProfileImage);
+  String? getProfileImage(String userId) {
+    return _prefs.getString('${_keyProfileImage}_$userId');
   }
 
-  Future<void> clearProfileImage() async {
-    await _prefs.remove(_keyProfileImage);
+  Future<void> clearProfileImage(String userId) async {
+    await _prefs.remove('${_keyProfileImage}_$userId');
   }
 
   // 🔹 Save Exam Result (Add to existing list)

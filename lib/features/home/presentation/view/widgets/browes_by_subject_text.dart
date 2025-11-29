@@ -7,6 +7,9 @@ class TextBrowseBySubject extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(HomeStrings.browseBySubject, style: TextStyles.font18Black);
+    return Text(
+      HomeStrings.browseBySubject,
+      style: TextStyles.font18Black(context),
+    );
   }
 }

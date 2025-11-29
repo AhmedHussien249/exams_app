@@ -1,6 +1,5 @@
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextButton extends StatelessWidget {
   final double? borderRadius;
@@ -42,12 +41,12 @@ class AppTextButton extends StatelessWidget {
         ),
         padding: WidgetStateProperty.all<EdgeInsets>(
           EdgeInsets.symmetric(
-            horizontal: horizontalPadding?.w ?? 12.w,
-            vertical: verticalPadding?.h ?? 14.h,
+            horizontal: horizontalPadding ?? 12,
+            vertical: verticalPadding ?? 14,
           ),
         ),
         fixedSize: WidgetStateProperty.all(
-          Size(buttonWidth?.w ?? double.maxFinite, buttonHeight ?? 50.h),
+          Size(buttonWidth ?? double.maxFinite, buttonHeight ?? 50),
         ),
       ),
       onPressed: onPressed,

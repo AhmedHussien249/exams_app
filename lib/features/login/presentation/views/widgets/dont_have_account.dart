@@ -14,14 +14,17 @@ class DontHaveAccountText extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(AppStrings.dontHaveAccount, style: TextStyles.font14GrayLight),
+        Text(
+          AppStrings.dontHaveAccount,
+          style: TextStyles.font14GrayLight(context),
+        ),
         GestureDetector(
           onTap: () {
             context.pushNamed(Routes.signupName);
           },
           child: Text(
             AppStrings.signUp,
-            style: TextStyles.font14GrayLight.copyWith(
+            style: TextStyles.font14GrayLight(context).copyWith(
               color: ColorsManager.mainBlue,
               fontWeight: FontWeightHelper.semiBold,
             ),

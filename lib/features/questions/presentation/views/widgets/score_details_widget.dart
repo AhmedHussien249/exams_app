@@ -24,7 +24,7 @@ class ScoreDetailsWidget extends StatelessWidget {
           count: correctAnswers,
           color: ColorsManager.mainBlue,
         ),
-        verticalSpace(16),
+        verticalSpace(context, 16),
         ScoreInfoRow(
           title: AppStrings.incorrect,
           count: incorrectAnswers,

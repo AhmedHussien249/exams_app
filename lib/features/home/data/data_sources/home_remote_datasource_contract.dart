@@ -3,5 +3,4 @@ import 'package:exams_app/features/home/data/models/subject_response/subject.dar
 
 abstract class HomeRemoteDatasourceContract {
   Future<BaseResponse<List<Subject>>> getAllSubjects();
-  
 }

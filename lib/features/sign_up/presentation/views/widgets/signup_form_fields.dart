@@ -1,5 +1,3 @@
-// lib/features/sign_up/presentation/views/widgets/signup_form_fields.dart
-
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/features/sign_up/presentation/models/password_field_model.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/email_field.dart';
@@ -32,16 +30,16 @@ class SignupFormFields extends StatelessWidget {
     return Column(
       children: [
         UserNameField(controller: userNameController),
-        verticalSpace(24),
+        verticalSpace(context, 24),
         NameFieldsRow(
           firstNameController: firstNameController,
           lastNameController: lastNameController,
         ),
-        verticalSpace(24),
+        verticalSpace(context, 24),
         EmailField(controller: emailController),
-        verticalSpace(24),
+        verticalSpace(context, 24),
         PasswordFieldsRow(data: passwordData),
-        verticalSpace(24),
+        verticalSpace(context, 24),
         PhoneField(controller: phoneController),
       ],
     );

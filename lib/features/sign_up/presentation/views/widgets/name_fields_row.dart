@@ -1,18 +1,17 @@
-// ============= Name Fields Row =============
+import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
-import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:flutter/material.dart';
 
 class NameFieldsRow extends StatelessWidget {
-  final TextEditingController firstNameController;
-  final TextEditingController lastNameController;
+  final TextEditingController? firstNameController;
+  final TextEditingController? lastNameController;
 
   const NameFieldsRow({
     super.key,
-    required this.firstNameController,
-    required this.lastNameController,
+    this.firstNameController,
+    this.lastNameController,
   });
 
   @override
@@ -30,7 +29,7 @@ class NameFieldsRow extends StatelessWidget {
             ),
           ),
         ),
-        horizontalSpace(12),
+        horizontalSpace(context, 12),
         Expanded(
           child: AppTextFormField(
             controller: lastNameController,

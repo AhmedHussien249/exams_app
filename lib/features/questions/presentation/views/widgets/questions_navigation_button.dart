@@ -4,7 +4,6 @@ import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/core/widgets/app_text_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionsNavigationButtons extends StatelessWidget {
   final int currentPage;
@@ -32,27 +31,26 @@ class QuestionsNavigationButtons extends StatelessWidget {
             opacity: isFirstPage ? 0.5 : 1.0,
             child: AppTextButton(
               buttonText: AppStrings.back,
-              textStyle: TextStyles.font16White.copyWith(
+              textStyle: TextStyles.font16White(context).copyWith(
                 color: isFirstPage
                     ? ColorsManager.textGrayDark
                     : ColorsManager.mainBlue,
               ),
               backgroundColor: isFirstPage ? Colors.grey[200] : Colors.white,
               onPressed: isFirstPage ? () {} : onPrevPage,
-              borderRadius: 12.r,
+              borderRadius: 12,
               borderColor: isFirstPage ? Colors.grey : ColorsManager.mainBlue,
             ),
           ),
         ),
-        horizontalSpace(16),
-
+        horizontalSpace(context, 16),
         Expanded(
           child: AppTextButton(
             buttonText: isLastPage ? AppStrings.finish : AppStrings.next,
-            textStyle: TextStyles.font16White,
+            textStyle: TextStyles.font16White(context),
             backgroundColor: ColorsManager.mainBlue,
             onPressed: onNextOrSubmit,
-            borderRadius: 12.r,
+            borderRadius: 12,
           ),
         ),
       ],

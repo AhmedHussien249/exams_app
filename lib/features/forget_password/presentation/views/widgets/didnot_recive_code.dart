@@ -1,6 +1,7 @@
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class DidnotReciveCode extends StatelessWidget {
@@ -11,12 +12,15 @@ class DidnotReciveCode extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(AppStrings.didntReceiveCode, style: TextStyles.font16Black),
+        Text(
+          AppStrings.didntReceiveCode,
+          style: TextStyles.font16Black(context),
+        ),
         GestureDetector(
           onTap: onTap,
           child: Text(
             AppStrings.resend,
-            style: TextStyles.font16Black.copyWith(
+            style: TextStyles.font16Black(context).copyWith(
               color: ColorsManager.mainBlue,
               decoration: TextDecoration.underline,
               decorationColor: ColorsManager.mainBlue,

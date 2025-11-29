@@ -30,7 +30,7 @@ class EmailAndPasswordFields extends StatelessWidget {
           labelText: AppStrings.emailLabel,
           validator: FormValidators.validateEmail,
         ),
-        verticalSpace(24),
+        verticalSpace(context, 24),
         // Password Field
         AppTextFormField(
           controller: passwordController,

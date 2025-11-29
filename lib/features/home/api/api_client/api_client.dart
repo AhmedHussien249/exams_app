@@ -1,4 +1,3 @@
-
 import 'package:dio/dio.dart';
 import 'package:exams_app/core/constants/api_constants.dart';
 import 'package:exams_app/features/home/data/models/subject_response/subject_response.dart';
@@ -16,5 +15,4 @@ abstract class ApiClient {
   @GET(ApiConstants.subjects)
   Future<SubjectResponse> getAllSubjects();
   //
- 
 }

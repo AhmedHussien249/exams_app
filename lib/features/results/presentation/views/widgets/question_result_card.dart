@@ -2,7 +2,6 @@ import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/results/presentation/views/widgets/answer_result_row.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionResultCard extends StatelessWidget {
   final String questionText;
@@ -21,10 +20,10 @@ class QuestionResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -38,15 +37,17 @@ class QuestionResultCard extends StatelessWidget {
         children: [
           Text(
             questionText,
-            style: TextStyles.font16Black.copyWith(fontWeight: FontWeight.w600),
+            style: TextStyles.font16Black(
+              context,
+            ).copyWith(fontWeight: FontWeight.w600),
           ),
-          verticalSpace(16),
+          verticalSpace(context, 16),
           ...options.map((optionText) {
             final isCorrect = (optionText == correctAnswer);
             final isSelected = (optionText == selectedAnswer);
 
             return Padding(
-              padding: EdgeInsets.only(bottom: 10.h),
+              padding: const EdgeInsets.only(bottom: 10),
               child: AnswerResultRow(
                 text: optionText,
                 isCorrect: isCorrect,

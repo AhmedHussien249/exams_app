@@ -3,17 +3,27 @@ import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({super.key});
+  final VoidCallback? onBack;
+  const CustomAppBar({super.key, this.onBack});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: const Icon(Icons.arrow_back),
+        InkWell(
+          onTap: () {
+            if (onBack != null) {
+              onBack!();
+            } else {
+              Navigator.of(context).pop();
+            }
+          },
+          child: const Padding(
+            padding: EdgeInsets.only(right: 8),
+            child: Icon(Icons.arrow_back),
+          ),
         ),
-        Text(AppStrings.passwordLabel, style: TextStyles.font20Black),
+        Text(AppStrings.passwordLabel, style: TextStyles.font20Black(context)),
       ],
     );
   }

@@ -1,7 +1,6 @@
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextFormField extends StatelessWidget {
   final EdgeInsetsGeometry? contentPadding;
@@ -48,43 +47,39 @@ class AppTextFormField extends StatelessWidget {
         isDense: true,
         contentPadding:
             contentPadding ??
-            EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
 
         labelText: labelText,
-        labelStyle: TextStyles.font12GrayDark,
+        labelStyle: TextStyles.font12GrayDark(context),
         floatingLabelBehavior: FloatingLabelBehavior.always,
 
         focusedBorder:
             focusedBorder ??
             OutlineInputBorder(
-              borderSide: BorderSide(
+              borderSide: const BorderSide(
                 color: ColorsManager.mainBlue,
-                width: 1.3.w,
+                width: 1.3,
               ),
-              //   borderRadius: BorderRadius.circular(12.r),
             ),
 
         enabledBorder:
             enabledBorder ??
             OutlineInputBorder(
-              borderSide: BorderSide(
+              borderSide: const BorderSide(
                 color: ColorsManager.textGrayLight,
-                width: 1.3.w,
+                width: 1.3,
               ),
-              //    borderRadius: BorderRadius.circular(12.r),
             ),
 
-        errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.red, width: 1.3.w),
-          //   borderRadius: BorderRadius.circular(12.r),
+        errorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 1.3),
         ),
 
-        focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.red, width: 1.3.w),
-          //  borderRadius: BorderRadius.circular(12.r),
+        focusedErrorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 1.3),
         ),
 
-        hintStyle: hintStyle ?? TextStyles.font14GrayLight,
+        hintStyle: hintStyle ?? TextStyles.font14GrayLight(context),
         hintText: hintText,
         suffixIcon: suffixIcon,
         prefixIcon: prefixIcon,
@@ -93,7 +88,9 @@ class AppTextFormField extends StatelessWidget {
         filled: true,
       ),
       obscureText: isObscureText ?? false,
-      style: inputTextStyle ?? TextStyles.font16Black.copyWith(fontSize: 14.sp),
+      style:
+          inputTextStyle ??
+          TextStyles.font16Black(context).copyWith(fontSize: 14),
       validator: (value) {
         return validator(value);
       },

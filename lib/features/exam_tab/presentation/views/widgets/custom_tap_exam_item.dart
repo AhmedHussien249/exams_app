@@ -5,14 +5,14 @@ import 'package:exams_app/core/theming/assets.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTapExamItem extends StatelessWidget {
   const CustomTapExamItem({
     super.key,
     required this.title,
     required this.duration,
-    required this.numberOfQuestions, this.onTap,
+    required this.numberOfQuestions,
+    this.onTap,
   });
   final String title;
   final num numberOfQuestions;
@@ -24,73 +24,68 @@ class CustomTapExamItem extends StatelessWidget {
     return Card(
       elevation: 4,
       color: ColorsManager.textWhite,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: SizedBox(
-        height: 120.h,
+        height: 120,
         width: double.infinity,
         child: InkWell(
-          onTap:  onTap,
-
+          onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.only(top: 12.h, bottom: 12.h),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                horizontalSpace(12.w),
+                horizontalSpace(context, 12),
                 SizedBox(
-                  width: 42.w,
-                  height: 47.h,
+                  width: 42,
+                  height: 47,
                   child: Image.asset(Assets.examTabImage),
                 ),
-
-                horizontalSpace(8.w),
+                horizontalSpace(context, 8),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(title, style: TextStyles.font16Black),
-                    verticalSpace(4.h),
+                    Text(title, style: TextStyles.font16Black(context)),
+                    verticalSpace(context, 4),
                     Text(
                       "$numberOfQuestions ${AppStrings.question}",
-                      style: TextStyles.font12GrayDark.copyWith(
-                        fontSize: 13.sp,
+                      style: TextStyles.font12GrayDark(context).copyWith(
+                        fontSize: 13,
                         color: ColorsManager.textGrayLight,
                       ),
                     ),
-                    verticalSpace(16.h),
+                    verticalSpace(context, 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
-
                       children: [
-                        horizontalSpace(16.w),
-
+                        horizontalSpace(context, 16),
                         Text(
                           '${AppStrings.from} ${formatTimeOnly(getFromTime())}',
-                          style: TextStyles.font14GrayLight.copyWith(
-                            fontSize: 13.sp,
-                          ),
+                          style: TextStyles.font14GrayLight(
+                            context,
+                          ).copyWith(fontSize: 13),
                         ),
-                        horizontalSpace(8.w),
+                        horizontalSpace(context, 8),
                         Text(
                           '${AppStrings.to}${formatTimeOnly(getToTime(duration))}',
-                          style: TextStyles.font14GrayLight.copyWith(
-                            fontSize: 13.sp,
-                          ),
+                          style: TextStyles.font14GrayLight(
+                            context,
+                          ).copyWith(fontSize: 13),
                         ),
                       ],
                     ),
                   ],
                 ),
-                horizontalSpace(40.w),
+                horizontalSpace(context, 40),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       "$duration ${AppStrings.minutes}",
-                      style: TextStyles.font14GrayLight.copyWith(
-                        fontSize: 13.sp,
-                        color: ColorsManager.mainBlue,
-                      ),
+                      style: TextStyles.font14GrayLight(
+                        context,
+                      ).copyWith(fontSize: 13, color: ColorsManager.mainBlue),
                     ),
                   ],
                 ),

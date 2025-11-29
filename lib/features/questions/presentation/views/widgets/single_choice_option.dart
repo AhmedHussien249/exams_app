@@ -2,7 +2,6 @@ import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SingleChoiceOption extends StatelessWidget {
   final String optionText;
@@ -27,13 +26,13 @@ class SingleChoiceOption extends StatelessWidget {
     return GestureDetector(
       onTap: () => onAnswerSelected(index),
       child: Container(
-        margin: EdgeInsets.only(bottom: 16.h),
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        margin: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: isSelected
               ? ColorsManager.mainBlue.withValues(alpha: 0.1)
               : Colors.grey[100],
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? ColorsManager.mainBlue : Colors.transparent,
             width: 1.5,
@@ -44,14 +43,20 @@ class SingleChoiceOption extends StatelessWidget {
             Radio<String>(
               value: optionKey,
               activeColor: ColorsManager.mainBlue,
+              groupValue: selectedAnswerKey,
+              onChanged: (value) {
+                if (value != null) {
+                  onAnswerSelected(index);
+                }
+              },
             ),
-            horizontalSpace(8),
+            horizontalSpace(context, 8),
             Expanded(
               child: Text(
                 optionText,
-                style: TextStyles.font14GrayLight.copyWith(
-                  color: ColorsManager.textBlack,
-                ),
+                style: TextStyles.font14GrayLight(
+                  context,
+                ).copyWith(color: ColorsManager.textBlack),
               ),
             ),
           ],

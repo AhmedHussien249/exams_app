@@ -2,7 +2,6 @@ import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AnswerResultRow extends StatelessWidget {
   final String text;
@@ -33,10 +32,10 @@ class AnswerResultRow extends StatelessWidget {
     }
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: isSelected || isCorrect ? borderColor : Colors.transparent,
         ),
@@ -44,8 +43,8 @@ class AnswerResultRow extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 24.w,
-            height: 24.w,
+            width: 24,
+            height: 24,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isCorrect
@@ -58,15 +57,15 @@ class AnswerResultRow extends StatelessWidget {
                 width: 2,
               ),
             ),
-            child: Icon(icon, color: Colors.white, size: 16.sp),
+            child: Icon(icon, color: Colors.white, size: 16),
           ),
-          horizontalSpace(12),
+          horizontalSpace(context, 12),
           Expanded(
             child: Text(
               text,
-              style: TextStyles.font14GrayLight.copyWith(
-                color: ColorsManager.textBlack,
-              ),
+              style: TextStyles.font14GrayLight(
+                context,
+              ).copyWith(color: ColorsManager.textBlack),
             ),
           ),
         ],

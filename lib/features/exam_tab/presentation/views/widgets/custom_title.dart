@@ -8,7 +8,7 @@ class CustomTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: TextStyles.font18Black,
+      style: TextStyles.font18Black(context),
       textAlign: TextAlign.start,
     );
   }

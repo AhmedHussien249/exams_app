@@ -1,7 +1,6 @@
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RowItems extends StatelessWidget {
   const RowItems({super.key, required this.title, required this.imagePath});
@@ -11,15 +10,15 @@ class RowItems extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        horizontalSpace(24),
+        horizontalSpace(context, 24),
         Padding(
-          padding: EdgeInsets.only(top: 30.h, bottom: 30.h),
-          child: Image.network(imagePath, width: 50.w, height: 50.h),
+          padding: const EdgeInsets.symmetric(vertical: 30),
+          child: Image.network(imagePath, width: 50, height: 50),
         ),
-        horizontalSpace(8),
+        horizontalSpace(context, 8),
         Padding(
-          padding: EdgeInsets.only(top: 30.h, bottom: 30.h),
-          child: Text(title, style: TextStyles.font16Black),
+          padding: const EdgeInsets.symmetric(vertical: 30),
+          child: Text(title, style: TextStyles.font16Black(context)),
         ),
       ],
     );

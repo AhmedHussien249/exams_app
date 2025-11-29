@@ -6,7 +6,6 @@ import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/results/domain/entity/exam_result_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ResultCardItem extends StatelessWidget {
@@ -20,10 +19,10 @@ class ResultCardItem extends StatelessWidget {
         context.pushNamed(Routes.resultDetailsName, extra: result);
       },
       child: Container(
-        padding: EdgeInsets.all(16.r),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
@@ -38,15 +37,15 @@ class ResultCardItem extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 60.w,
-              height: 60.w,
-              padding: EdgeInsets.all(8.r),
+              width: 60,
+              height: 60,
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10.r),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Image.asset(Assets.examTabImage),
             ),
-            horizontalSpace(16),
+            horizontalSpace(context, 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,30 +55,30 @@ class ResultCardItem extends StatelessWidget {
                     children: [
                       Text(
                         result.examTitle,
-                        style: TextStyles.font16Black.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyles.font16Black(
+                          context,
+                        ).copyWith(fontWeight: FontWeight.bold),
                       ),
                       Text(
                         '${result.duration} ${AppStrings.minutes}',
-                        style: TextStyles.font12GrayDark.copyWith(
-                          color: ColorsManager.mainBlue,
-                        ),
+                        style: TextStyles.font12GrayDark(
+                          context,
+                        ).copyWith(color: ColorsManager.mainBlue),
                       ),
                     ],
                   ),
-                  verticalSpace(4),
+                  verticalSpace(context, 4),
                   Text(
                     '${result.totalQuestions} ${AppStrings.question}',
-                    style: TextStyles.font14GrayLight,
+                    style: TextStyles.font14GrayLight(context),
                   ),
-                  verticalSpace(8),
+                  verticalSpace(context, 8),
                   Text(
                     '${result.correctAnswersCount} ${AppStrings.correctedAnswers}',
-                    style: TextStyles.font14GrayLight.copyWith(
+                    style: TextStyles.font14GrayLight(context).copyWith(
                       color: ColorsManager.mainBlue,
                       fontWeight: FontWeight.bold,
-                      fontSize: 12.sp,
+                      fontSize: 12,
                     ),
                   ),
                 ],

@@ -15,7 +15,6 @@ import 'package:exams_app/features/login/presentation/views/widgets/forget_passw
 import 'package:exams_app/features/login/presentation/views/widgets/login_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -79,48 +78,57 @@ class _LoginScreenBody extends StatelessWidget {
             _handleLoginState(context, state.loginState);
           },
           builder: (context, state) {
-            return SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: Form(
-                key: viewModel.formKey,
-                autovalidateMode: state.autovalidateMode,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const CustomAppBar(
-                      title: AppStrings.login,
-                      showBackButton: true,
-                    ),
-                    verticalSpace(32),
-                    EmailAndPasswordFields(
-                      emailController: viewModel.emailController,
-                      passwordController: viewModel.passwordController,
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 24,
+                  ),
+                  child: Form(
+                    key: viewModel.formKey,
+                    autovalidateMode: state.autovalidateMode,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomAppBar(
+                          title: AppStrings.login,
+                          showBackButton: true,
+                        ),
+                        verticalSpace(context, 32),
+                        EmailAndPasswordFields(
+                          emailController: viewModel.emailController,
+                          passwordController: viewModel.passwordController,
 
-                      isPasswordObscure: state.isPasswordObscure,
+                          isPasswordObscure: state.isPasswordObscure,
 
-                      onPasswordVisibilityToggle: () {
-                        viewModel.doIntent(TogglePasswordVisibility());
-                      },
-                    ),
-                    verticalSpace(16),
-                    ForgetPasswordAndRememberRow(
-                      rememberMe: state.isRememberMe,
+                          onPasswordVisibilityToggle: () {
+                            viewModel.doIntent(TogglePasswordVisibility());
+                          },
+                        ),
+                        verticalSpace(context, 16),
+                        ForgetPasswordAndRememberRow(
+                          rememberMe: state.isRememberMe,
 
-                      onRememberMeChanged: (value) {
-                        viewModel.doIntent(SetRememberMe(value));
-                      },
-                    ),
-                    verticalSpace(48),
-                    LoginButton(
-                      isEnabled: state.isButtonEnabled,
+                          onRememberMeChanged: (value) {
+                            viewModel.doIntent(SetRememberMe(value));
+                          },
+                        ),
+                        verticalSpace(context, 48),
+                        LoginButton(
+                          isEnabled: state.isButtonEnabled,
 
-                      onPressed: () {
-                        viewModel.doIntent(ValidateAndSubmit());
-                      },
+                          onPressed: () {
+                            viewModel.doIntent(ValidateAndSubmit());
+                          },
+                        ),
+                        verticalSpace(context, 16),
+                        const DontHaveAccountText(),
+                      ],
                     ),
-                    verticalSpace(16),
-                    const DontHaveAccountText(),
-                  ],
+                  ),
                 ),
               ),
             );

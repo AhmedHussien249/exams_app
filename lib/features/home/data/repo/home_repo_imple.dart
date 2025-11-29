@@ -27,6 +27,4 @@ class HomeRepoImple implements HomeRepoContract {
         );
     }
   }
-
-  
 }

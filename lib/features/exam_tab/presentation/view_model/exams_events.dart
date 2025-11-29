@@ -1,3 +1,3 @@
+sealed class ExamsEvents {}
 
-sealed class ExamsEvents{}
-class GetAllExamsEvents extends ExamsEvents{}
+class GetAllExamsEvents extends ExamsEvents {}

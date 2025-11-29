@@ -1,10 +1,8 @@
-// lib/features/sign_up/presentation/views/widgets/password_field_row.dart
-
+import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
-import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/features/sign_up/presentation/models/password_field_model.dart';
 import 'package:flutter/material.dart';
 
@@ -35,7 +33,7 @@ class PasswordFieldsRow extends StatelessWidget {
             validator: FormValidators.validatePassword,
           ),
         ),
-        horizontalSpace(12),
+        horizontalSpace(context, 12),
         Expanded(
           child: AppTextFormField(
             controller: data.confirmPasswordController,

@@ -7,7 +7,6 @@ import 'package:exams_app/features/questions/presentation/views/widgets/question
 import 'package:exams_app/features/questions/presentation/views/widgets/question_progress_indicator.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/questions_navigation_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuestionsBodyContent extends StatelessWidget {
   final QuestionsStates state;
@@ -33,7 +32,7 @@ class QuestionsBodyContent extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text("${AppStrings.errorLabel}${state.examState!.errorMessage}"),
-            verticalSpace(16),
+            verticalSpace(context, 16),
             ElevatedButton(
               onPressed: () => viewModel.doIntent(LoadExamEvent(examId)),
               child: const Text(AppStrings.tryagain),
@@ -44,44 +43,49 @@ class QuestionsBodyContent extends StatelessWidget {
     }
 
     if (state.examState?.data != null) {
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Column(
-          children: [
-            verticalSpace(16),
-            QuestionProgressIndicator(
-              currentPage: state.currentPage,
-              totalQuestions: state.questions.length,
+      return Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              children: [
+                verticalSpace(context, 16),
+                QuestionProgressIndicator(
+                  currentPage: state.currentPage,
+                  totalQuestions: state.questions.length,
+                ),
+                verticalSpace(context, 24),
+                QuestionPageView(
+                  pageController: viewModel.pageController,
+                  questions: state.questions,
+                  userAnswers: state.userAnswers,
+                  onAnswerSelected: (questionId, answerIndex) {
+                    viewModel.doIntent(
+                      AnswerQuestionEvent(
+                        questionId: questionId,
+                        answerIndex: answerIndex,
+                      ),
+                    );
+                  },
+                ),
+                verticalSpace(context, 24),
+                QuestionsNavigationButtons(
+                  currentPage: state.currentPage,
+                  totalQuestions: state.questions.length,
+                  onPrevPage: () => viewModel.doIntent(PrevPageEvent()),
+                  onNextOrSubmit: () {
+                    if (state.isLastPage) {
+                      viewModel.doIntent(SubmitExamEvent());
+                    } else {
+                      viewModel.doIntent(NextPageEvent());
+                    }
+                  },
+                ),
+                verticalSpace(context, 32),
+              ],
             ),
-            verticalSpace(24),
-            QuestionPageView(
-              pageController: viewModel.pageController,
-              questions: state.questions,
-              userAnswers: state.userAnswers,
-              onAnswerSelected: (questionId, answerIndex) {
-                viewModel.doIntent(
-                  AnswerQuestionEvent(
-                    questionId: questionId,
-                    answerIndex: answerIndex,
-                  ),
-                );
-              },
-            ),
-            verticalSpace(24),
-            QuestionsNavigationButtons(
-              currentPage: state.currentPage,
-              totalQuestions: state.questions.length,
-              onPrevPage: () => viewModel.doIntent(PrevPageEvent()),
-              onNextOrSubmit: () {
-                if (state.isLastPage) {
-                  viewModel.doIntent(SubmitExamEvent());
-                } else {
-                  viewModel.doIntent(NextPageEvent());
-                }
-              },
-            ),
-            verticalSpace(32),
-          ],
+          ),
         ),
       );
     }

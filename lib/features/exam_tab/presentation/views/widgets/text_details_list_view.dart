@@ -7,10 +7,10 @@ class DetailsListViewBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-  itemCount: 5,
-  itemBuilder: (context, index) {
-    return Text(AppStrings.textdetails);
-  },
-);
+      itemCount: 5,
+      itemBuilder: (context, index) {
+        return Text(AppStrings.textdetails);
+      },
+    );
   }
 }

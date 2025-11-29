@@ -28,7 +28,7 @@ class ErrorHandler {
 
     return switch (statusCode) {
       400 => _extractErrorMessage(error, ApiErrorsConstants.badRequestError),
-      401 => ApiErrorsConstants.unauthorizedError,
+      401 => _extractErrorMessage(error, ApiErrorsConstants.unauthorizedError),
       403 => ApiErrorsConstants.forbiddenError,
       404 => ApiErrorsConstants.notFoundError,
       500 => ApiErrorsConstants.internalServerError,
@@ -45,8 +45,8 @@ class ErrorHandler {
       final data = error.response?.data;
       if (data is Map<String, dynamic>) {
         return data['message']?.toString() ??
-               data['error']?.toString() ??
-               defaultMessage;
+            data['error']?.toString() ??
+            defaultMessage;
       }
       return defaultMessage;
     } catch (e) {
