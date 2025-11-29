@@ -43,12 +43,6 @@ class SingleChoiceOption extends StatelessWidget {
             Radio<String>(
               value: optionKey,
               activeColor: ColorsManager.mainBlue,
-              groupValue: selectedAnswerKey,
-              onChanged: (value) {
-                if (value != null) {
-                  onAnswerSelected(index);
-                }
-              },
             ),
             horizontalSpace(context, 8),
             Expanded(

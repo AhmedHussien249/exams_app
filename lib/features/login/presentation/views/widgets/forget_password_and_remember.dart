@@ -22,43 +22,51 @@ class ForgetPasswordAndRememberRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         // Remember Me
-        Row(
-          children: [
-            SizedBox(
-              height: 20,
-              width: 20,
-              child: Checkbox(
-                value: rememberMe,
-                onChanged: (value) => onRememberMeChanged(value ?? false),
-                activeColor: ColorsManager.mainBlue,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                side: const BorderSide(
-                  color: ColorsManager.textGrayDark,
-                  width: 1.5,
+        Flexible(
+          child: Row(
+            children: [
+              SizedBox(
+                height: 20,
+                width: 20,
+                child: Checkbox(
+                  value: rememberMe,
+                  onChanged: (value) => onRememberMeChanged(value ?? false),
+                  activeColor: ColorsManager.mainBlue,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  side: const BorderSide(
+                    color: ColorsManager.textGrayDark,
+                    width: 1.5,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              AppStrings.rememberMe,
-              style: TextStyles.font14GrayLight(
-                context,
-              ).copyWith(color: ColorsManager.textBlack),
-            ),
-          ],
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  AppStrings.rememberMe,
+                  style: TextStyles.font14GrayLight(
+                    context,
+                  ).copyWith(color: ColorsManager.textBlack),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
         // Forget Password
-        GestureDetector(
-          onTap: () {
-            context.pushNamed(Routes.forgetPasswordFlowName);
-          },
-          child: Text(
-            AppStrings.forgetPassword,
-            style: TextStyles.font14GrayLight(context).copyWith(
-              color: ColorsManager.textBlack,
-              fontWeight: FontWeightHelper.medium,
+        Flexible(
+          child: GestureDetector(
+            onTap: () {
+              context.pushNamed(Routes.forgetPasswordFlowName);
+            },
+            child: Text(
+              AppStrings.forgetPassword,
+              style: TextStyles.font14GrayLight(context).copyWith(
+                color: ColorsManager.textBlack,
+                fontWeight: FontWeightHelper.medium,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ),

@@ -21,16 +21,19 @@ class ScoreInfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(
-          title,
-          style: TextStyles.font16Black(context).copyWith(
-            color: title == AppStrings.incorrect
-                ? ColorsManager.red
-                : ColorsManager.mainBlue,
-            fontWeight: FontWeightHelper.medium,
+        Flexible(
+          child: Text(
+            title,
+            style: TextStyles.font16Black(context).copyWith(
+              color: title == AppStrings.incorrect
+                  ? ColorsManager.red
+                  : ColorsManager.mainBlue,
+              fontWeight: FontWeightHelper.medium,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
-        horizontalSpace(context, 12),
+        horizontalSpace(context, 6),
         Container(
           width: 28,
           height: 28,

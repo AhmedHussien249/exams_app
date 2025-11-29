@@ -20,8 +20,8 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
 
     return switch (response) {
       SuccessResponse<api.QuestionsResponse>() => _mapSuccessResponse(
-          response.data,
-        ),
+        response.data,
+      ),
       ErrorResponse<api.QuestionsResponse>() =>
         ErrorResponse<QuestionsDataEntity>(errorMessage: response.errorMessage),
     };
@@ -51,10 +51,13 @@ class QuestionsRepoImpl implements QuestionsRepoContract {
           .map(_mapApiQuestionToEntity)
           .toList();
 
+      final id = firstQuestion.exam?.id ?? "unknown";
+
       final entity = QuestionsDataEntity(
         questions: questionEntities,
         durationInMinutes: duration,
         examTitle: title,
+        id: id,
       );
       return SuccessResponse<QuestionsDataEntity>(data: entity);
     } catch (e) {

@@ -3,6 +3,7 @@ import 'package:exams_app/core/theming/font_weight_helper.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/features/questions/presentation/views/widgets/score_circle_painter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ScoreCircleWidget extends StatelessWidget {
   const ScoreCircleWidget({super.key, required this.scorePercentage});
@@ -31,7 +32,7 @@ class ScoreCircleWidget extends StatelessWidget {
             "$scorePercentage%",
             style: TextStyles.font20Black(
               context,
-            ).copyWith(fontSize: 32, fontWeight: FontWeightHelper.bold),
+            ).copyWith(fontSize: 32.sp, fontWeight: FontWeightHelper.bold),
           ),
         ],
       ),

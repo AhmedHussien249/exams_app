@@ -11,6 +11,7 @@ import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_ho
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_vertical_divider.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/text_details_list_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ExamDetailsViewBody extends StatelessWidget {
@@ -35,9 +36,7 @@ class ExamDetailsViewBody extends StatelessWidget {
                   /// Back button
                   CustomAppBarr(
                     onBackPressed: () {
-                      GoRouter.of(
-                        context,
-                      ).pushReplacementNamed(Routes.examTapName);
+                      context.pushReplacementNamed(Routes.examTapName);
                     },
                   ),
 
@@ -66,9 +65,10 @@ class ExamDetailsViewBody extends StatelessWidget {
 
                       Text(
                         "${exam.duration} ${AppStrings.minutes}",
-                        style: TextStyles.font12GrayDark(
-                          context,
-                        ).copyWith(color: ColorsManager.mainBlue, fontSize: 13),
+                        style: TextStyles.font12GrayDark(context).copyWith(
+                          color: ColorsManager.mainBlue,
+                          fontSize: 13.sp,
+                        ),
                       ),
                     ],
                   ),

@@ -8,6 +8,7 @@ import 'package:exams_app/features/questions/domain/entities/question_data_entit
 import 'package:exams_app/features/questions/domain/use_case/get_questions_use_case.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_events.dart';
 import 'package:exams_app/features/questions/presentation/view_model/questions_states.dart';
+import 'package:exams_app/features/results/data/mappers/exam_result_mapper.dart';
 import 'package:exams_app/features/results/data/models/cached_exam_result.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -202,13 +203,13 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
     final incorrect = total - correct;
     final scorePercent = total == 0 ? 0 : ((correct / total) * 100).toInt();
     String examTitle = state.examState?.data?.examTitle ?? "Unknown Exam";
-    final currentUserId = _appPreferences.getUserId() ?? '';
-    log("Saving Exam for User ID: $currentUserId", name: "QuestionsViewModel");
+    final currentUserId = _appPreferences.getUserId();
+
     final cachedResult = CachedExamResult(
-      userId: currentUserId,
-      examId: state.questions.firstOrNull?.id ?? 'unknown',
+      userId: currentUserId ?? '',
+      examId: state.examState?.data?.id ?? 'unknown',
       examTitle: examTitle,
-      date: DateFormat('dd/MM/yyyy - hh:mm a').format(DateTime.now()),
+      date: DateFormat('dd/MM/yyyy - HH:mm').format(DateTime.now()),
       duration: state.examState?.data?.durationInMinutes ?? 0,
       score: scorePercent,
       totalQuestions: total,
@@ -216,12 +217,24 @@ class QuestionsViewModel extends Cubit<QuestionsStates> {
       questions: cachedQuestions,
     );
 
-    _appPreferences.saveExamResult(cachedResult);
+    if (currentUserId == null || currentUserId.isEmpty) {
+      log(
+        "Error: User ID is null or empty. Cannot save exam result.",
+        name: "QuestionsViewModel",
+      );
+    } else {
+      log(
+        "Saving Exam for User ID: $currentUserId",
+        name: "QuestionsViewModel",
+      );
+      _appPreferences.saveExamResult(cachedResult);
+    }
 
     final result = QuestionsResult(
       scorePercentage: scorePercent,
       correctAnswers: correct,
       incorrectAnswers: incorrect,
+      resultEntity: cachedResult.toEntity(),
     );
 
     emit(

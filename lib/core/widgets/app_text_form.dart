@@ -1,6 +1,7 @@
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextFormField extends StatelessWidget {
   final EdgeInsetsGeometry? contentPadding;
@@ -35,7 +36,7 @@ class AppTextFormField extends StatelessWidget {
     this.labelText,
     this.prefixIcon,
     this.borderRadius,
-    this.autovalidateMode,
+    this.autovalidateMode = AutovalidateMode.disabled,
   });
 
   @override
@@ -90,7 +91,7 @@ class AppTextFormField extends StatelessWidget {
       obscureText: isObscureText ?? false,
       style:
           inputTextStyle ??
-          TextStyles.font16Black(context).copyWith(fontSize: 14),
+          TextStyles.font16Black(context).copyWith(fontSize: 14.sp),
       validator: (value) {
         return validator(value);
       },
