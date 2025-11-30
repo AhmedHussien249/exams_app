@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/widgets/app_text_button.dart';
+import 'package:flutter/material.dart';
 
 Future<void> showSessionExpiredDialog({
   required BuildContext context,
@@ -13,12 +14,10 @@ Future<void> showSessionExpiredDialog({
       return AlertDialog(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
 
         title: const Text(
-          "Session Expired",
+          AppStrings.sessionExpired,
           style: TextStyle(
             color: ColorsManager.textBlack,
             fontWeight: FontWeight.bold,
@@ -26,16 +25,13 @@ Future<void> showSessionExpiredDialog({
         ),
 
         content: const Text(
-          "Your session has expired. Please log in again to continue.",
-          style: TextStyle(
-            color: ColorsManager.textGrayDark,
-            fontSize: 14,
-          ),
+          AppStrings.sessionExpiredMessage,
+          style: TextStyle(color: ColorsManager.textGrayDark, fontSize: 14),
         ),
 
         actions: [
           AppTextButton(
-            buttonText: "Log In",
+            buttonText: AppStrings.login,
             textStyle: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
