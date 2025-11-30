@@ -109,6 +109,9 @@ class AppStrings {
   static const String errorUnknown = "Something went wrong. Please try again";
   static const String errorEmailNotFound = "Email not found";
   static const String errorUnauthorized = "Unauthorized access"; // Added
+  static const String sessionExpired = "Session Expired";
+  static const String sessionExpiredMessage =
+      "Your session has expired. Please log in again to continue.";
   static const String errorMapping = "Data mapping error"; // Added
   static const String timeOut = "Time Out!";
   static const String initializing = "Initializing...";
