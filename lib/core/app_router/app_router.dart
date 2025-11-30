@@ -53,6 +53,7 @@ class Routes {
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: _getInitialRoute(),
+    navigatorKey: getIt<GlobalKey<NavigatorState>>(),
     routes: [
       /// ====== LOGIN SCREEN ======
       GoRoute(

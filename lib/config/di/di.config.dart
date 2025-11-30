@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:dio/dio.dart' as _i361;
+import 'package:flutter/material.dart' as _i409;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -148,6 +149,7 @@ import '../../features/sign_up/domain/repos/sign_up_repo_contract.dart'
 import '../../features/sign_up/domain/use_cases/sign_up_use_case.dart' as _i743;
 import '../../features/sign_up/presentation/view_model/sign_up_view_model.dart'
     as _i553;
+import '../modules/app_module.dart' as _i781;
 import '../modules/dio_module.dart' as _i948;
 import '../modules/preferences_module.dart' as _i721;
 
@@ -158,8 +160,12 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final appModule = _$AppModule();
     final preferencesModule = _$PreferencesModule();
     final dioModule = _$DioModule();
+    gh.singleton<_i409.GlobalKey<_i409.NavigatorState>>(
+      () => appModule.navigatorKey,
+    );
     await gh.lazySingletonAsync<_i460.SharedPreferences>(
       () => preferencesModule.prefs,
       preResolve: true,
@@ -170,34 +176,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1037.ResultsLocalDataSourceContract>(
       () => _i923.ResultsLocalDataSourceImpl(gh<_i59.AppPreferences>()),
     );
-    gh.factory<_i91.ProfileImageLocalDataSourceContract>(
-      () => _i856.ProfileImageLocalDataSourceImpl(gh<_i59.AppPreferences>()),
-    );
-    gh.factory<_i779.ResultsRepoContract>(
-      () => _i47.ResultsRepoImpl(gh<_i1037.ResultsLocalDataSourceContract>()),
-    );
     gh.factory<_i41.AuthInterceptor>(
-      () => _i41.AuthInterceptor(gh<_i59.AppPreferences>()),
-    );
-    gh.factory<_i1044.ProfileImageRepoContract>(
-      () => _i333.ProfileImageRepoImpl(
-        gh<_i91.ProfileImageLocalDataSourceContract>(),
+      () => _i41.AuthInterceptor(
         gh<_i59.AppPreferences>(),
-      ),
-    );
-    gh.factory<_i1022.GetSavedProfileImageUseCase>(
-      () => _i1022.GetSavedProfileImageUseCase(
-        gh<_i1044.ProfileImageRepoContract>(),
-      ),
-    );
-    gh.factory<_i106.PickProfileImageUseCase>(
-      () =>
-          _i106.PickProfileImageUseCase(gh<_i1044.ProfileImageRepoContract>()),
-    );
-    gh.factory<_i241.ProfileImageViewModel>(
-      () => _i241.ProfileImageViewModel(
-        gh<_i106.PickProfileImageUseCase>(),
-        gh<_i1022.GetSavedProfileImageUseCase>(),
+        gh<_i409.GlobalKey<_i409.NavigatorState>>(),
       ),
     );
     gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i41.AuthInterceptor>()));
@@ -217,11 +199,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i447.ForgetPasswordRemoteDataSourceContract>(
       () => _i742.ForgetPasswordRemoteDatasourceImple(gh<_i421.ApiClient>()),
     );
-    gh.factory<_i780.GetResultsUseCase>(
-      () => _i780.GetResultsUseCase(gh<_i779.ResultsRepoContract>()),
+    gh.factory<_i91.ProfileImageLocalDataSourceContract>(
+      () => _i856.ProfileImageLocalDataSourceImpl(gh<_i59.AppPreferences>()),
+    );
+    gh.factory<_i779.ResultsRepoContract>(
+      () => _i47.ResultsRepoImpl(gh<_i1037.ResultsLocalDataSourceContract>()),
     );
     gh.factory<_i970.QuestionsRemoteDataSourceContract>(
       () => _i709.QuestionsRemoteDataSourceImpl(gh<_i849.QuestionsApiClient>()),
+    );
+    gh.factory<_i1044.ProfileImageRepoContract>(
+      () => _i333.ProfileImageRepoImpl(
+        gh<_i91.ProfileImageLocalDataSourceContract>(),
+        gh<_i59.AppPreferences>(),
+      ),
     );
     gh.factory<_i880.ForgetPasswordRepoContract>(
       () => _i880.ForgetPasswordRepoImple(
@@ -237,6 +228,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i46.QuestionsRepoContract>(
       () =>
           _i92.QuestionsRepoImpl(gh<_i970.QuestionsRemoteDataSourceContract>()),
+    );
+    gh.factory<_i1022.GetSavedProfileImageUseCase>(
+      () => _i1022.GetSavedProfileImageUseCase(
+        gh<_i1044.ProfileImageRepoContract>(),
+      ),
+    );
+    gh.factory<_i106.PickProfileImageUseCase>(
+      () =>
+          _i106.PickProfileImageUseCase(gh<_i1044.ProfileImageRepoContract>()),
     );
     gh.factory<_i334.ForgetPasswordUseCase>(
       () => _i334.ForgetPasswordUseCase(gh<_i880.ForgetPasswordRepoContract>()),
@@ -262,14 +262,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i155.GetAllExamsRemoteDataSourceContract>(
       () => _i343.GetAllExamsRemoteDataSourceImple(gh<_i776.ApiClient>()),
     );
+    gh.factory<_i241.ProfileImageViewModel>(
+      () => _i241.ProfileImageViewModel(
+        gh<_i106.PickProfileImageUseCase>(),
+        gh<_i1022.GetSavedProfileImageUseCase>(),
+      ),
+    );
     gh.factory<_i523.UpdateProfileRemoteDataSourceContract>(
       () => _i169.UpdateProfileRemoteDataSourceImple(gh<_i531.ApiClient>()),
     );
     gh.factory<_i815.LoginRemoteDatasourceContract>(
       () => _i927.LoginRemoteDatasourceImpl(gh<_i427.LoginApiClient>()),
     );
-    gh.factory<_i245.ResultsViewModel>(
-      () => _i245.ResultsViewModel(gh<_i780.GetResultsUseCase>()),
+    gh.factory<_i780.GetResultsUseCase>(
+      () => _i780.GetResultsUseCase(gh<_i779.ResultsRepoContract>()),
     );
     gh.factory<_i684.GetUserInfoUseCase>(
       () => _i684.GetUserInfoUseCase(gh<_i45.GetUserInfoRepoContract>()),
@@ -322,6 +328,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i49.GetUserInfoViewModel>(
       () => _i49.GetUserInfoViewModel(gh<_i684.GetUserInfoUseCase>()),
     );
+    gh.factory<_i245.ResultsViewModel>(
+      () => _i245.ResultsViewModel(gh<_i780.GetResultsUseCase>()),
+    );
     gh.factory<_i553.SignUpViewModel>(
       () => _i553.SignUpViewModel(gh<_i743.SignUpUseCase>()),
     );
@@ -352,6 +361,8 @@ extension GetItInjectableX on _i174.GetIt {
     return this;
   }
 }
+
+class _$AppModule extends _i781.AppModule {}
 
 class _$PreferencesModule extends _i721.PreferencesModule {}
 
