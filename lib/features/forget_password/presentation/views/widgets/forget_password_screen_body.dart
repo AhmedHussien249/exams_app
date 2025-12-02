@@ -3,11 +3,11 @@ import 'dart:developer';
 import 'package:exams_app/core/form_validator/form_validators.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
+import 'package:exams_app/core/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_events.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_states.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/containue_button.dart';
-import 'package:exams_app/features/forget_password/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/email_field.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/password_sub_tittle_text.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/password_title_text.dart';
@@ -122,7 +122,10 @@ class _ForgetPasswordScreenBodyState extends State<ForgetPasswordScreenBody> {
                       children: [
                         const Padding(
                           padding: EdgeInsets.only(left: 8, top: 16),
-                          child: CustomAppBar(),
+                          child: CustomAppBar(
+                            title: AppStrings.passwordLabel,
+                         
+                          ),
                         ),
                         verticalSpace(context, 40),
                         const PasswordTitleText(),

@@ -5,8 +5,8 @@ import 'package:exams_app/core/theming/assets.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
 import 'package:exams_app/core/widgets/app_text_button.dart';
+import 'package:exams_app/core/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/exam_tab/domain/entities/exam_entity.dart';
-import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_horizontal_divider.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_vertical_divider.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/text_details_list_view.dart';
@@ -34,7 +34,8 @@ class ExamDetailsViewBody extends StatelessWidget {
                   verticalSpace(context, 20),
 
                   /// Back button
-                  CustomAppBarr(
+                  CustomAppBar(
+                    title: exam.title,
                     onBackPressed: () {
                       context.pushReplacementNamed(Routes.examTapName);
                     },
@@ -42,7 +43,7 @@ class ExamDetailsViewBody extends StatelessWidget {
 
                   verticalSpace(context, 24),
 
-                  /// Exam Header Row
+              
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

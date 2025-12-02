@@ -23,7 +23,7 @@ class HomeScreenItem extends StatelessWidget {
         width: double.infinity,
         child: InkWell(
           onTap: () {
-            GoRouter.of(context).pushNamed(Routes.examTapName);
+            GoRouter.of(context).pushNamed(Routes.examTapName, extra: title);
           },
           child: RowItems(title: title, imagePath: imagePath),
         ),

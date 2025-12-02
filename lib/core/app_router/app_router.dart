@@ -88,10 +88,11 @@ class AppRouter {
         path: Routes.examTapPath,
         name: Routes.examTapName,
         builder: (context, state) {
+          final subjectTitle = state.extra as String? ?? 'Subject';
           return BlocProvider(
             create: (_) =>
                 getIt<ExamsViewModel>()..doIntent(GetAllExamsEvents()),
-            child: const ExamTapView(),
+            child: ExamTapView(subjectTitle: subjectTitle),
           );
         },
       ),

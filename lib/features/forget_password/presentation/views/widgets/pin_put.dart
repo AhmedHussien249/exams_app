@@ -16,10 +16,10 @@ class BuildPinPut extends StatelessWidget {
       controller: controller,
       length: 6,
       onCompleted: (pin) => log(pin),
-      separatorBuilder: (index) => horizontalSpace(context, 30),
+      separatorBuilder: (index) => horizontalSpace(context, 15),
       defaultPinTheme: PinTheme(
-        width: 74,
-        height: 68,
+        width: 110,
+        height: 60,
         textStyle: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w600),
         decoration: BoxDecoration(
           color: ColorsManager.pintPutColor,

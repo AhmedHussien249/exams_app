@@ -1,14 +1,17 @@
 import 'package:exams_app/core/helpers/spacing.dart';
+import 'package:exams_app/core/theming/app_strings.dart';
+import 'package:exams_app/core/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_states.dart';
 import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_model.dart';
-import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/custom_title.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/widgets/list_view_exam_tap_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ExamTapViewBody extends StatelessWidget {
-  const ExamTapViewBody({super.key});
+  const ExamTapViewBody({super.key, required this.subjectTitle});
+
+  final String subjectTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +25,9 @@ class ExamTapViewBody extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 verticalSpace(context, 20),
-                const CustomAppBarr(title: ""),
+                const CustomAppBar(title: AppStrings.exams),
                 verticalSpace(context, 40),
-                const CustomTitle(title: "English"),
+                CustomTitle(title: subjectTitle),
                 verticalSpace(context, 24),
                 Expanded(
                   child: BlocBuilder<ExamsViewModel, ExamsStates>(

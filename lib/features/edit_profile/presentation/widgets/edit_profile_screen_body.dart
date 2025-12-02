@@ -1,13 +1,14 @@
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
+import 'package:exams_app/core/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/get_user_info/get_user_info_events.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/get_user_info/get_user_info_states.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/get_user_info/get_user_info_view_model.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/update_profile/update_profile_events.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/update_profile/update_profile_states.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/update_profile/update_profile_view_model.dart';
-import 'package:exams_app/features/edit_profile/presentation/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/edit_profile/presentation/widgets/email_field.dart';
 import 'package:exams_app/features/edit_profile/presentation/widgets/phone_field.dart';
 import 'package:exams_app/features/edit_profile/presentation/widgets/profile_logo.dart';
@@ -16,6 +17,7 @@ import 'package:exams_app/features/edit_profile/presentation/widgets/user_name_f
 import 'package:exams_app/features/sign_up/presentation/views/widgets/name_fields_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class EditProfileScreenBody extends StatefulWidget {
   const EditProfileScreenBody({super.key});
@@ -33,14 +35,12 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
   final TextEditingController _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  // Store original values to track changes
   String _originalUsername = '';
   String _originalFirstName = '';
   String _originalLastName = '';
   String _originalEmail = '';
   String _originalPhone = '';
 
-  // Flag to track if data has been loaded
   bool _dataLoaded = false;
 
   @override
@@ -120,7 +120,7 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
     _lastNameController.text = userInfo.lastName;
     _emailController.text = userInfo.email;
     _phoneController.text = userInfo.phone;
-    _passwordController.text = "0000000";
+    _passwordController.text = "000000000";
     _updateOriginalValues();
     _dataLoaded = true;
   }
@@ -206,7 +206,9 @@ class _EditProfileScreenBodyState extends State<EditProfileScreenBody> {
                         child: Column(
                           children: [
                             verticalSpace(context, 16),
-                            CustomAppBar(name: AppStrings.profile),
+                            CustomAppBar(title: AppStrings.profile,onBackPressed: () {
+                              context.pushNamed(Routes.homeName);
+                            },),
                             verticalSpace(context, 35),
                             ProfileLogo(userId: userInfo!.id),
                             verticalSpace(context, 24),
