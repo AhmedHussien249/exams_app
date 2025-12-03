@@ -20,6 +20,8 @@ import '../../core/storage/app_preferences.dart' as _i59;
 import '../../features/edit_profile/api/api_client/api_client.dart' as _i531;
 import '../../features/edit_profile/api/data_source/change_password_remote_data_source_imple.dart'
     as _i102;
+import '../../features/edit_profile/api/data_source/logout_remote_data_source.dart'
+    as _i644;
 import '../../features/edit_profile/api/data_source/profile_image_local_data_source_impl.dart'
     as _i856;
 import '../../features/edit_profile/api/data_source/update_profile_remote_data_source_imple.dart'
@@ -38,6 +40,7 @@ import '../../features/edit_profile/data/repo/change_password_repo_imple.dart'
     as _i1006;
 import '../../features/edit_profile/data/repo/get_user_info_repo_imple.dart'
     as _i495;
+import '../../features/edit_profile/data/repo/logout_repo_impl.dart' as _i21;
 import '../../features/edit_profile/data/repo/profile_image_repo_impl.dart'
     as _i333;
 import '../../features/edit_profile/data/repo/update_profile_repo_imple.dart'
@@ -46,6 +49,8 @@ import '../../features/edit_profile/domain/repo/change_password_repo_contract.da
     as _i338;
 import '../../features/edit_profile/domain/repo/get_user_info_repo_contract.dart'
     as _i45;
+import '../../features/edit_profile/domain/repo/logout_repo_contract.dart'
+    as _i186;
 import '../../features/edit_profile/domain/repo/profile_image_repo_contract.dart'
     as _i1044;
 import '../../features/edit_profile/domain/repo/update_profile_repo_contract.dart'
@@ -56,6 +61,8 @@ import '../../features/edit_profile/domain/use_cases/get_saved_profile_image_use
     as _i1022;
 import '../../features/edit_profile/domain/use_cases/get_user_info_use_case.dart'
     as _i684;
+import '../../features/edit_profile/domain/use_cases/logout_use_case.dart'
+    as _i1021;
 import '../../features/edit_profile/domain/use_cases/pick_profile_image_use_case.dart'
     as _i106;
 import '../../features/edit_profile/domain/use_cases/update_profile_use_case.dart'
@@ -64,6 +71,8 @@ import '../../features/edit_profile/presentation/view_model/change_password/chan
     as _i1057;
 import '../../features/edit_profile/presentation/view_model/get_user_info/get_user_info_view_model.dart'
     as _i49;
+import '../../features/edit_profile/presentation/view_model/logout/logout_view_model.dart'
+    as _i1033;
 import '../../features/edit_profile/presentation/view_model/profie_image/profile_image_view_model.dart'
     as _i241;
 import '../../features/edit_profile/presentation/view_model/update_profile/update_profile_view_model.dart'
@@ -202,6 +211,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i91.ProfileImageLocalDataSourceContract>(
       () => _i856.ProfileImageLocalDataSourceImpl(gh<_i59.AppPreferences>()),
     );
+    gh.factory<_i644.LogoutRemoteDataSource>(
+      () => _i644.LogoutRemoteDataSourceImpl(gh<_i531.ApiClient>()),
+    );
     gh.factory<_i779.ResultsRepoContract>(
       () => _i47.ResultsRepoImpl(gh<_i1037.ResultsLocalDataSourceContract>()),
     );
@@ -224,6 +236,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i396.HomeRepoContract>(
       () => _i14.HomeRepoImple(gh<_i480.HomeRemoteDatasourceContract>()),
+    );
+    gh.factory<_i186.LogoutRepoContract>(
+      () => _i21.LogoutRepoImpl(gh<_i644.LogoutRemoteDataSource>()),
     );
     gh.factory<_i46.QuestionsRepoContract>(
       () =>
@@ -303,6 +318,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i523.UpdateProfileRemoteDataSourceContract>(),
       ),
     );
+    gh.factory<_i1021.LogoutUseCase>(
+      () => _i1021.LogoutUseCase(gh<_i186.LogoutRepoContract>()),
+    );
     gh.factory<_i338.ChangePasswordRepoContract>(
       () => _i1006.ChangePasswordRepoImple(
         gh<_i749.ChangePasswordRemoteDataSourceContract>(),
@@ -336,6 +354,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i134.UpdateProfileUseCase>(
       () => _i134.UpdateProfileUseCase(gh<_i254.UpdateProfileRepoContract>()),
+    );
+    gh.factory<_i1033.LogoutViewModel>(
+      () => _i1033.LogoutViewModel(
+        gh<_i1021.LogoutUseCase>(),
+        gh<_i59.AppPreferences>(),
+      ),
     );
     gh.factory<_i421.LoginViewModel>(
       () => _i421.LoginViewModel(
