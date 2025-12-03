@@ -14,4 +14,5 @@ class ApiConstants {
   static const String getAllExams = "exams";
   static const String getLoggedUserInfo = "auth/profileData";
   static const String updateProfile = "auth/editProfile";
+  static const String logout = "auth/logout";
 }

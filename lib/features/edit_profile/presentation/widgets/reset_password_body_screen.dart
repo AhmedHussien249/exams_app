@@ -2,10 +2,10 @@ import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/widgets/app_text_form.dart';
+import 'package:exams_app/core/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/change_password/change_password_events.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/change_password/change_password_states.dart';
 import 'package:exams_app/features/edit_profile/presentation/view_model/change_password/change_password_view_model.dart';
-import 'package:exams_app/features/edit_profile/presentation/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/edit_profile/presentation/widgets/update_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -114,7 +114,7 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
                   child: Column(
                     children: [
                       verticalSpace(context, 20),
-                      CustomAppBar(name: AppStrings.resetPasswordTitle),
+                      CustomAppBar(title: AppStrings.resetPasswordTitle),
                       verticalSpace(context, 32),
                       AppTextFormField(
                         controller: _currentPasswordController,
