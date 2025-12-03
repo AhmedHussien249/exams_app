@@ -1,6 +1,6 @@
 import 'package:exams_app/features/home/domain/entities/buttom_navigation_bar_entity.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/active_item_buttom_navigation_bar.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/inactive_item_buttom_navigation_bar.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/active_item_buttom_navigation_bar.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/inactive_item_buttom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 
 class NavigationBarItem extends StatelessWidget {

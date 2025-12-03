@@ -1,5 +1,5 @@
 import 'package:exams_app/features/home/domain/entities/subject_entity.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/home_screen_item.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/home_screen_item.dart';
 import 'package:flutter/material.dart';
 
 class ListViewItemsBuilder extends StatelessWidget {

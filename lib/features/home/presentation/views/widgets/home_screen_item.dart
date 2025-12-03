@@ -1,6 +1,6 @@
 import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/row_item.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/row_item.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

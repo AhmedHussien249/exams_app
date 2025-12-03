@@ -1,8 +1,8 @@
 import 'package:exams_app/config/di/di.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/features/edit_profile/presentation/views/screens/edit_profile_screen.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/custom_buttom_navigation_bar.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/home_screen_body.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/custom_buttom_navigation_bar.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/home_screen_body.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_events.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_view_model.dart';
 import 'package:exams_app/features/results/presentation/views/screens/results_screen.dart';

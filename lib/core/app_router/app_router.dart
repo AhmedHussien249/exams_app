@@ -8,7 +8,7 @@ import 'package:exams_app/features/exam_tab/presentation/view_model/exams_view_m
 import 'package:exams_app/features/exam_tab/presentation/views/screens/exam_details_view.dart';
 import 'package:exams_app/features/exam_tab/presentation/views/screens/exam_tap_view.dart';
 import 'package:exams_app/features/forget_password/presentation/views/screen/forget_password_page_view.dart';
-import 'package:exams_app/features/home/presentation/view/screens/home_screen.dart';
+import 'package:exams_app/features/home/presentation/views/screens/home_screen.dart';
 import 'package:exams_app/features/login/presentation/views/screens/login_screen.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/exam_score.dart';
 import 'package:exams_app/features/questions/presentation/views/screens/questions_screen.dart';

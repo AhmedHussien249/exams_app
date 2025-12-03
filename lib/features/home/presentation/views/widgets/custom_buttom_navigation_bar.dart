@@ -1,5 +1,5 @@
 import 'package:exams_app/features/home/domain/entities/buttom_navigation_bar_entity.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/navigation_bar_item.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/navigation_bar_item.dart';
 import 'package:flutter/material.dart';
 
 class CustomButtomNavigationBar extends StatelessWidget {

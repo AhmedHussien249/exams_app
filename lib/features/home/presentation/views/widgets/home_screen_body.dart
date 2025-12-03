@@ -1,8 +1,8 @@
 import 'package:exams_app/core/helpers/spacing.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/browes_by_subject_text.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/custom_search.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/list_view_items_builder.dart';
-import 'package:exams_app/features/home/presentation/view/widgets/logo_text.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/browes_by_subject_text.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/custom_search.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/list_view_items_builder.dart';
+import 'package:exams_app/features/home/presentation/views/widgets/logo_text.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_states.dart';
 import 'package:exams_app/features/home/presentation/view_model/home_view_model.dart';
 import 'package:flutter/material.dart';
