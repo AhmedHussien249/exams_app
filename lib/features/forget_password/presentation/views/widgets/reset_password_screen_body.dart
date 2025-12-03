@@ -11,7 +11,6 @@ import 'package:exams_app/features/forget_password/presentation/view_model/forge
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_states.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/containue_button.dart';
-import 'package:exams_app/features/forget_password/presentation/views/widgets/password_sub_tittle_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -154,7 +153,7 @@ class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
                             controller: viewModel.passwordController,
                           ),
                           verticalSpace(context, 16),
-                          const PasswordSubTittleText(),
+
                           verticalSpace(context, 16),
                           AppTextFormField(
                             hintText: AppStrings.confirmPasswordHint,
