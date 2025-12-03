@@ -10,12 +10,13 @@ import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_event
 import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_states.dart';
 import 'package:exams_app/features/sign_up/presentation/view_model/sign_up_view_model.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/already_have_account_text.dart';
-import 'package:exams_app/features/sign_up/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_button.dart';
 import 'package:exams_app/features/sign_up/presentation/views/widgets/signup_form_fields.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../../core/widgets/custom_app_bar.dart';
 
 class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});

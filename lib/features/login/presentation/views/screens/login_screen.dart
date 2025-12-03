@@ -8,7 +8,6 @@ import 'package:exams_app/features/login/domain/entity/user_entity.dart';
 import 'package:exams_app/features/login/presentation/view_model/login_event.dart';
 import 'package:exams_app/features/login/presentation/view_model/login_states.dart';
 import 'package:exams_app/features/login/presentation/view_model/login_viewmodel.dart';
-import 'package:exams_app/features/login/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/dont_have_account.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/email_and_password_fields.dart';
 import 'package:exams_app/features/login/presentation/views/widgets/forget_password_and_remember.dart';
@@ -16,6 +15,8 @@ import 'package:exams_app/features/login/presentation/views/widgets/login_button
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../../core/widgets/custom_app_bar.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -56,7 +57,9 @@ class _LoginScreenBody extends StatelessWidget {
         }
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!)));
+        ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!),
+            backgroundColor: Colors.red,
+            duration: const Duration(seconds: 2)));
       } else if (loginState.data != null) {
         if (context.canPop()) {
           context.pop();
@@ -95,7 +98,8 @@ class _LoginScreenBody extends StatelessWidget {
                       children: [
                         const CustomAppBar(
                           title: AppStrings.login,
-                          showBackButton: true,
+                          showBackButton: false,
+                        
                         ),
                         verticalSpace(context, 32),
                         EmailAndPasswordFields(

@@ -1,14 +1,15 @@
 import 'dart:developer';
 
+import 'package:exams_app/core/app_router/app_router.dart';
 import 'package:exams_app/core/helpers/spacing.dart';
 import 'package:exams_app/core/theming/app_strings.dart';
 import 'package:exams_app/core/theming/colors_manger.dart';
 import 'package:exams_app/core/theming/styles.dart';
+import 'package:exams_app/core/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_events.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_states.dart';
 import 'package:exams_app/features/forget_password/presentation/view_model/forget_password_view_model.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/containue_button.dart';
-import 'package:exams_app/features/forget_password/presentation/views/widgets/custom_app_bar.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/didnot_recive_code.dart';
 import 'package:exams_app/features/forget_password/presentation/views/widgets/pin_put.dart';
 import 'package:flutter/material.dart';
@@ -113,7 +114,11 @@ class _EmailVerificationScreenBodyState
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(left: 8, top: 16),
-                          child: CustomAppBar(onBack: widget.onBack),
+                          child: CustomAppBar(
+                            title: AppStrings.emailVerification,
+                            onBackPressed: () => Navigator.pushNamed(context, Routes.forgetPasswordFlowName),
+                           
+                          ),
                         ),
                         verticalSpace(context, 40),
                         Text(

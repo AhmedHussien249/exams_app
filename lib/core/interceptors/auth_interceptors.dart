@@ -45,28 +45,32 @@ class AuthInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
     if (err.response?.statusCode == 401) {
-      log("AuthInterceptor: 401 Unauthorized detected.");
+      bool isPublicPath = _publicPaths.any(
+        (path) => err.requestOptions.path.endsWith(path),
+      );
 
-      if (!_isSessionExpiredDialogShown) {
-        _isSessionExpiredDialogShown = true;
+      if (!isPublicPath) {
+        log("AuthInterceptor: 401 Unauthorized detected on protected path.");
 
-        final context = _navigatorKey.currentState?.overlay?.context ??
-            _navigatorKey.currentState?.context;
+        if (!_isSessionExpiredDialogShown) {
+          _isSessionExpiredDialogShown = true;
 
-        if (context != null && context.mounted) {
-          await showSessionExpiredDialog(
-            context: context,
-            onLoginPressed: () async {
+          final context =
+              _navigatorKey.currentState?.overlay?.context ??
+              _navigatorKey.currentState?.context;
 
-              await _appPreferences.clearAll();
-
-              _isSessionExpiredDialogShown = false;
-
-              if (context.mounted) {
-                GoRouter.of(context).go(Routes.loginPath);
-              }
-            },
-          );
+          if (context != null && context.mounted) {
+            await showSessionExpiredDialog(
+              context: context,
+              onLoginPressed: () async {
+                await _appPreferences.clearAll();
+                _isSessionExpiredDialogShown = false;
+                if (context.mounted) {
+                  GoRouter.of(context).go(Routes.loginPath);
+                }
+              },
+            );
+          }
         }
       }
     }
