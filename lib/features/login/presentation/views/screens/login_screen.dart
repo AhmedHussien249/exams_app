@@ -51,7 +51,7 @@ class _LoginScreenBody extends StatelessWidget {
         ),
       );
     } else {
-      if (loginState.errorMessage != null) {
+      if (loginState.errorMessage != null&& loginState.errorMessage!.isNotEmpty&& !(loginState.isLoading ?? false)) {
         if (context.canPop()) {
           context.pop();
         }
@@ -60,6 +60,9 @@ class _LoginScreenBody extends StatelessWidget {
         ).showSnackBar(SnackBar(content: Text(loginState.errorMessage!),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 2)));
+            context.read<LoginViewModel>().clearLoginError();
+
+            
       } else if (loginState.data != null) {
         if (context.canPop()) {
           context.pop();

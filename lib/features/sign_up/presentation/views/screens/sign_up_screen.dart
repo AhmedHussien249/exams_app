@@ -38,6 +38,7 @@ class _SignupScreenView extends StatelessWidget {
     final viewModel = context.read<SignUpViewModel>();
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: ColorsManager.textWhite,
       body: SafeArea(
         child: BlocConsumer<SignUpViewModel, SignUpStates>(

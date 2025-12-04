@@ -22,108 +22,104 @@ class ExamDetailsViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  verticalSpace(context, 20),
-
-                  /// Back button
-                  CustomAppBar(
-                    title: exam.title,
-                    onBackPressed: () {
-                      context.pushReplacementNamed(Routes.examTapName);
-                    },
-                  ),
-
-                  verticalSpace(context, 24),
-
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              verticalSpace(context,20 ),
               
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 42,
-                            height: 47,
-                            child: Image.asset(Assets.examTabImage),
-                          ),
-                          horizontalSpace(context, 10),
-                          Text(
-                            exam.title,
-                            style: TextStyles.font20Black(
-                              context,
-                            ).copyWith(fontWeight: FontWeight.w600),
-                          ),
-                        ],
-                      ),
-
-                      Text(
-                        "${exam.duration} ${AppStrings.minutes}",
-                        style: TextStyles.font12GrayDark(context).copyWith(
-                          color: ColorsManager.mainBlue,
-                          fontSize: 13.sp,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  verticalSpace(context, 8),
-
-                  /// Exam Basic Info
+              /// Back button
+              CustomAppBar(
+                title: exam.title,
+                onBackPressed: () {
+                  context.pushReplacementNamed(Routes.examTapName);
+                },
+              ),
+              
+              verticalSpace(context, 24),
+              
+          
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
                   Row(
                     children: [
-                      Text(exam.title, style: TextStyles.font18Black(context)),
-                      horizontalSpace(context, 6),
-                      const CustomVerticalDivider(),
-                      horizontalSpace(context, 6),
+                      SizedBox(
+                        width: 42,
+                        height: 47,
+                        child: Image.asset(Assets.examTabImage),
+                      ),
+                      horizontalSpace(context, 10),
                       Text(
-                        "${exam.numberOfQuestions} ${AppStrings.question}",
-                        style: TextStyles.font16Black(
+                        exam.title,
+                        style: TextStyles.font20Black(
                           context,
-                        ).copyWith(color: ColorsManager.textGrayLight),
+                        ).copyWith(fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
-
-                  const CustomHorizontalDivider(),
-
-                  verticalSpace(context, 40),
-
-                  /// Instructions title
+              
                   Text(
-                    AppStrings.instructions,
-                    style: TextStyles.font18Black(context),
-                  ),
-
-                  /// Instructions List
-                  SizedBox(
-                    height: 200,
-                    width: double.infinity,
-                    child: DetailsListViewBuilder(),
-                  ),
-
-                  verticalSpace(context, 40),
-
-                  /// Start Exam Button
-                  AppTextButton(
-                    buttonText: AppStrings.start,
-                    textStyle: TextStyles.font16Black(
-                      context,
-                    ).copyWith(color: Colors.white),
-                    onPressed: () {
-                      context.pushNamed(Routes.questionName, extra: exam.id);
-                    },
+                    "${exam.duration} ${AppStrings.minutes}",
+                    style: TextStyles.font12GrayDark(context).copyWith(
+                      color: ColorsManager.mainBlue,
+                      fontSize: 13.sp,
+                    ),
                   ),
                 ],
               ),
-            ),
+              
+              verticalSpace(context, 8),
+              
+              /// Exam Basic Info
+              Row(
+                children: [
+                  Text(exam.title, style: TextStyles.font18Black(context)),
+                  horizontalSpace(context, 6),
+                  const CustomVerticalDivider(),
+                  horizontalSpace(context, 6),
+                  Text(
+                    "${exam.numberOfQuestions} ${AppStrings.question}",
+                    style: TextStyles.font16Black(
+                      context,
+                    ).copyWith(color: ColorsManager.textGrayLight),
+                  ),
+                ],
+              ),
+              
+              const CustomHorizontalDivider(),
+              
+              verticalSpace(context, 40),
+              
+              /// Instructions title
+              Text(
+                AppStrings.instructions,
+                style: TextStyles.font18Black(context),
+              ),
+              
+              /// Instructions List
+              SizedBox(
+                height: 200,
+                width: double.infinity,
+                child: DetailsListViewBuilder(),
+              ),
+              
+              verticalSpace(context, 40),
+              
+              /// Start Exam Button
+              AppTextButton(
+                buttonText: AppStrings.start,
+                textStyle: TextStyles.font16Black(
+                  context,
+                ).copyWith(color: Colors.white),
+                onPressed: () {
+                  context.pushNamed(Routes.questionName, extra: exam.id);
+                },
+              ),
+            ],
           ),
         ),
       ),

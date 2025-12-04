@@ -21,6 +21,7 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (_, child) {
         return MaterialApp.router(
+          debugShowCheckedModeBanner: false,
           title: 'Exams App',
           theme: ThemeData(),
           routerConfig: AppRouter.router,

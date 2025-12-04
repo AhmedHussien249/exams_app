@@ -156,4 +156,15 @@ class LoginViewModel extends Cubit<LoginStates> {
     doIntent(DisposeLogin());
     return super.close();
   }
+  void clearLoginError() {
+  emit(
+    state.copyWith(
+      loginState: BaseState<UserEntity>(
+        errorMessage: null,
+        data: state.loginState?.data,
+        isLoading: false,
+      ),
+    ),
+  );
+  }
 }

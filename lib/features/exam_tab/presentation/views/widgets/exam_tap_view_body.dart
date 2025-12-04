@@ -16,45 +16,43 @@ class ExamTapViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                verticalSpace(context, 20),
-                const CustomAppBar(title: AppStrings.exams),
-                verticalSpace(context, 40),
-                CustomTitle(title: subjectTitle),
-                verticalSpace(context, 24),
-                Expanded(
-                  child: BlocBuilder<ExamsViewModel, ExamsStates>(
-                    builder: (context, state) {
-                      if (!(state.getAllExams?.isLoading ?? false) &&
-                          state.getAllExams?.data != null &&
-                          state.getAllExams!.data!.isNotEmpty) {
-                        return ListViewTapExamBuilder(
-                          exams: state.getAllExams?.data ?? [],
-                        );
-                      } else if (state.getAllExams?.errorMessage != null &&
-                          state.getAllExams!.errorMessage!.isNotEmpty &&
-                          !(state.getAllExams?.isLoading ?? false)) {
-                        return Center(
-                          child: Text(
-                            state.getAllExams!.errorMessage!,
-                            style: const TextStyle(color: Colors.red),
-                          ),
-                        );
-                      } else {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                    },
-                  ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              verticalSpace(context, 20),
+              const CustomAppBar(title: AppStrings.exams),
+              verticalSpace(context, 40),
+              CustomTitle(title: subjectTitle),
+              verticalSpace(context, 24),
+              Expanded(
+                child: BlocBuilder<ExamsViewModel, ExamsStates>(
+                  builder: (context, state) {
+                    if (!(state.getAllExams?.isLoading ?? false) &&
+                        state.getAllExams?.data != null &&
+                        state.getAllExams!.data!.isNotEmpty) {
+                      return ListViewTapExamBuilder(
+                        exams: state.getAllExams?.data ?? [],
+                      );
+                    } else if (state.getAllExams?.errorMessage != null &&
+                        state.getAllExams!.errorMessage!.isNotEmpty &&
+                        !(state.getAllExams?.isLoading ?? false)) {
+                      return Center(
+                        child: Text(
+                          state.getAllExams!.errorMessage!,
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                      );
+                    } else {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                  },
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

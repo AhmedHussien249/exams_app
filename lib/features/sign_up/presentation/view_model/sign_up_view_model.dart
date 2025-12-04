@@ -103,12 +103,12 @@ class SignUpViewModel extends Cubit<SignUpStates> {
   void _validateAndSignUp() {
     if (formKey.currentState?.validate() ?? false) {
       final event = DoSignUpEvent(
-        username: userNameController.text,
-        firstName: firstNameController.text,
-        lastName: lastNameController.text,
-        email: emailController.text,
-        phone: phoneController.text,
-        password: passwordController.text,
+        username: userNameController.text.trim(),
+        firstName: firstNameController.text.trim(),
+        lastName: lastNameController.text.trim(),
+        email: emailController.text.trim(),
+        phone: phoneController.text.trim(),
+        password: passwordController.text.trim(),
       );
 
       _doSignUp(event);
